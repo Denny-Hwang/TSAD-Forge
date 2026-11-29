@@ -18,6 +18,7 @@ DOCS = Path(__file__).resolve().parents[1] / "docs"
 # 언어 쌍을 요구하지 않는 경로 (자동 생성물 / 숫자 표)
 EXEMPT = {
     "leaderboard/lite.md",  # results에서 재생성되는 숫자 표 (언어 중립)
+    "leaderboard/full.md",  # 동일 (full 스냅샷 숫자 표)
     "models.md",  # cards.yaml에서 재생성되는 모델 카탈로그 표
     "archive.md",  # archive/papers.yaml에서 재생성되는 연구 아카이브 표
 }

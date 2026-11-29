@@ -62,6 +62,21 @@ def test_leaderboard_build_and_save(results, tmp_path):
     assert "pa_f1" not in text  # PA는 리더보드에 절대 등장하지 않는다
 
 
+def test_leaderboard_full_profile(results, tmp_path):
+    from tsad_forge.viz.leaderboard import _dataset_of, leaderboard_markdown
+
+    lite = leaderboard_markdown(results)
+    full = leaderboard_markdown(results, profile="full")
+    assert "Lite profile" in lite and "dataset-macro" not in lite
+    # full 페이지: 프로파일 문구·macro 열·스냅샷 링크가 있고, lite 문구는 없다
+    assert "Full profile" in full and "Lite profile" not in full
+    assert "dataset-macro" in full and "results-full-cpu" in full
+    assert "pa_f1" not in full
+    assert _dataset_of("ucr/42") == "ucr" and _dataset_of("synthetic#ab12cd") == "synthetic"
+    with pytest.raises(ValueError):
+        leaderboard_markdown(results, profile="medium")
+
+
 def test_leaderboard_missing_results_raises(tmp_path):
     with pytest.raises(FileNotFoundError):
         build_leaderboard(tmp_path / "none")

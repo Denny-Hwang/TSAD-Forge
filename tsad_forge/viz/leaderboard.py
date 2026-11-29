@@ -177,7 +177,12 @@ def build_leaderboard(
     return pivot.round(4), summary
 
 
-def _summary_html(summary: pd.DataFrame, metric: str) -> str:
+def _summary_html(
+    summary: pd.DataFrame,
+    metric: str,
+    config_link: str | None = None,
+    macro: bool = False,
+) -> str:
     head_cells = "".join(
         f'<th style="{_TH}">{h}</th>'
         for h in [
@@ -185,6 +190,7 @@ def _summary_html(summary: pd.DataFrame, metric: str) -> str:
             "model",
             "fidelity",
             f"mean {metric} [95% CI]",
+            *([f"dataset-macro {metric}"] if macro else []),
             f"shared-entity {metric}",
             "norm. rank",
             "entities",
@@ -210,13 +216,18 @@ def _summary_html(summary: pd.DataFrame, metric: str) -> str:
             f'<td style="{_TD}">{_fidelity_badge(str(r["fidelity"]))}</td>'
             f'<td style="{_TD}{_shade(r[f"mean_{metric}"])}text-align:right;white-space:nowrap;">'
             f"{r[f'mean_{metric}']:.3f}{ci}</td>"
-            f'<td style="{_TD}text-align:right;">'
+            + (
+                f'<td style="{_TD}{_shade(r["macro"])}text-align:right;">{r["macro"]:.3f}</td>'
+                if macro
+                else ""
+            )
+            + f'<td style="{_TD}text-align:right;">'
             + ("–" if pd.isna(r[f"shared_{metric}"]) else f'{r[f"shared_{metric}"]:.3f}')
             + "</td>"
             f'<td style="{_TD}text-align:right;">{r["norm_rank"]:.2f}</td>'
             f'<td style="{_TD}text-align:right;">{int(r["n_entities"])}</td>'
             f'<td style="{_TD}text-align:right;">{r["mean_runtime_s"]:.2f}</td>'
-            f'<td style="{_TD}"><a href="{_RESULTS_BLOB_URL}/{r["example_run"]}.json" '
+            f'<td style="{_TD}"><a href="{config_link or _RESULTS_BLOB_URL + "/" + r["example_run"] + ".json"}" '
             f'title="example run JSON (full config + metrics)">'
             f'<code style="font-size:0.72rem;">{cfg}</code></a></td>'
             "</tr>"
@@ -308,14 +319,42 @@ def _has_dl_rows(summary: pd.DataFrame) -> bool:
     return bool(gens & {"gen3", "gen4", "gen5"})
 
 
-def leaderboard_markdown(results_dir: str | Path, metric: str = PRIMARY_METRIC) -> str:
+FULL_SNAPSHOT_TAG = "results-full-cpu-20261124"
+_RELEASE_URL = "https://github.com/Denny-Hwang/TSAD-Forge/releases/tag"
+
+
+def _dataset_of(entity: str) -> str:
+    return str(entity).split("/")[0].split("#")[0]
+
+
+def _dataset_pivot(pivot: pd.DataFrame) -> pd.DataFrame:
+    """entity 열을 데이터셋 단위로 평균낸 pivot (full 프로파일의 표 폭 축소용)."""
+    groups = [_dataset_of(c) for c in pivot.columns]
+    return pivot.T.groupby(groups).mean().T.round(4)
+
+
+def _macro_by_dataset(pivot: pd.DataFrame) -> pd.Series:
+    """데이터셋별 평균을 다시 평균 — 엔티티 수가 큰 데이터셋(TSB-AD-U 등)의 지배를 제거."""
+    return _dataset_pivot(pivot).mean(axis=1)
+
+
+def _fmt_p(p: float) -> str:
+    return "p < 1e-300 (float underflow)" if p < 1e-300 else f"p = {p:.2e}"
+
+
+def leaderboard_markdown(
+    results_dir: str | Path, metric: str = PRIMARY_METRIC, profile: str = "lite"
+) -> str:
+    if profile not in ("lite", "full"):
+        raise ValueError(f"profile must be 'lite' or 'full', got {profile!r}")
+    full = profile == "full"
     pivot, summary = build_leaderboard(results_dir, metric)
     # keep pivot rows in summary (rank) order
     pivot = pivot.loc[summary.index]
     fr = friedman_pvalue(pivot)
     friedman_line = (
         f"Friedman test across the {fr[1]} models with complete coverage of the"
-        f" {fr[2]} shared entities: **p = {fr[0]:.2e}** — "
+        f" {fr[2]} shared entities: **{_fmt_p(fr[0])}** — "
         + (
             "model ranking differences are statistically significant overall; see the"
             " critical-difference diagram for which pairs are separable."
@@ -326,16 +365,57 @@ def leaderboard_markdown(results_dir: str | Path, metric: str = PRIMARY_METRIC) 
         if fr
         else "Friedman test skipped: not enough models with complete shared-entity coverage."
     )
+    if full:
+        macro = _macro_by_dataset(pivot)
+        n_ds = pivot.columns.map(_dataset_of).nunique()
+        head_note = [
+            '!!! warning "Full profile — Gen0–2 on CPU only"',
+            f"    Snapshot [`{FULL_SNAPSHOT_TAG}`]({_RELEASE_URL}/{FULL_SNAPSHOT_TAG}):"
+            f" the CPU part of `configs/full.yaml` (21 models, Gen0–2) on {n_ds} datasets."
+            " **Gen3–5 (deep learning, SSM, foundation) are not part of this page** —"
+            " they await the GPU run, so this page says nothing about whether newer"
+            " generations beat older ones. SWaT/WADI are not included (redistribution"
+            " restricted). Pooled means are dominated by the datasets with the most"
+            " entities (TSB-AD-U, UCR); the `dataset-macro` column averages per-dataset"
+            " means instead. Per-entity numbers for each run are in the snapshot's"
+            " `results.parquet`.",
+            "",
+        ]
+        summary_view = summary.copy()
+        summary_view["macro"] = macro.reindex(summary_view.index).round(4)
+        link = f"{_RELEASE_URL}/{FULL_SNAPSHOT_TAG}"
+        summary_html = _summary_html(summary_view, metric, config_link=link, macro=True)
+        pivot_html = _pivot_html(_dataset_pivot(pivot))
+        pivot_title = "## Model × dataset (mean over the dataset's entities)"
+        repro = (
+            "Reproduce with `python benchmarks/run_all.py --profile configs/full.yaml"
+            " --models <Gen0–2 models>` or fetch the snapshot with `tsad-forge results fetch"
+            f" --base-url {_RELEASE_URL.replace('/tag', '/download')}/{FULL_SNAPSHOT_TAG}`"
+            " — each row's config hash resolves to the run JSON inside the snapshot."
+        )
+    else:
+        head_note = [
+            '!!! warning "Lite profile — preview"',
+            "    These numbers come from the **lite** subset (CI-sized: a handful of"
+            " entities per dataset), not the full benchmark matrix. Means are shown with"
+            " entity-bootstrap 95% CIs and an `entities` count — a mean over few entities"
+            " with a wide CI is weak evidence. Do not quote ranks from this page without"
+            " those qualifiers.",
+            "",
+        ]
+        summary_html = _summary_html(summary, metric)
+        pivot_html = _pivot_html(pivot)
+        pivot_title = "## Model × dataset"
+        repro = (
+            "Reproduce with `python benchmarks/run_all.py --profile configs/lite.yaml`"
+            " (Gen0–2) and `--profile configs/lite_dl.yaml` (Gen3–4)"
+            " — each row's config hash resolves to its full configuration in the results JSON."
+        )
     lines = [
-        f"# Leaderboard — {metric.upper().replace('_', '-')}",
+        f"# Leaderboard — {metric.upper().replace('_', '-')}"
+        + (" (full, Gen0–2 CPU)" if full else ""),
         "",
-        '!!! warning "Lite profile — preview"',
-        "    These numbers come from the **lite** subset (CI-sized: a handful of"
-        " entities per dataset), not the full benchmark matrix. Means are shown with"
-        " entity-bootstrap 95% CIs and an `entities` count — a mean over few entities"
-        " with a wide CI is weak evidence. Do not quote ranks from this page without"
-        " those qualifiers.",
-        "",
+        *head_note,
         *(_DL_BUDGET_NOTE if _has_dl_rows(summary) else []),
         *(_FOUNDATION_NOTE if _has_foundation_rows(summary) else []),
         "Primary metric: **VUS-PR** (Paparrizos et al., VLDB 2022). Values are seed"
@@ -351,23 +431,24 @@ def leaderboard_markdown(results_dir: str | Path, metric: str = PRIMARY_METRIC) 
         "",
         "## Model summary (sorted by normalized rank)",
         "",
-        _summary_html(summary, metric),
+        summary_html,
         "",
-        "## Model × dataset",
+        pivot_title,
         "",
-        _pivot_html(pivot),
+        pivot_html,
         "",
-        "Reproduce with `python benchmarks/run_all.py --profile configs/lite.yaml`"
-        " (Gen0–2) and `--profile configs/lite_dl.yaml` (Gen3–4)"
-        " — each row's config hash resolves to its full configuration in the results JSON.",
+        repro,
     ]
     return "\n".join(lines)
 
 
 def save_leaderboard(
-    results_dir: str | Path, out_path: str | Path, metric: str = PRIMARY_METRIC
+    results_dir: str | Path,
+    out_path: str | Path,
+    metric: str = PRIMARY_METRIC,
+    profile: str = "lite",
 ) -> Path:
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(leaderboard_markdown(results_dir, metric))
+    out_path.write_text(leaderboard_markdown(results_dir, metric, profile))
     return out_path
