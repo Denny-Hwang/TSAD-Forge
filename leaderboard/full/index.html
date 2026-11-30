@@ -1,0 +1,1635 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Reproducible Benchmarking and Learning Ecosystem for Time-Series Anomaly Detection">
+      
+      
+      
+      
+        <link rel="prev" href="../lite/">
+      
+      
+        <link rel="next" href="../../datasets/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../ko/leaderboard/full/" hreflang="ko">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Full table (Gen0–2 CPU) - TSAD-Forge</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#leaderboard-vus-pr-full-gen02-cpu" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="TSAD-Forge" class="md-header__button md-logo" aria-label="TSAD-Forge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TSAD-Forge
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Full table (Gen0–2 CPU)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ko/leaderboard/full/" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Denny-Hwang/TSAD-Forge" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="TSAD-Forge" class="md-nav__button md-logo" aria-label="TSAD-Forge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    TSAD-Forge
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Denny-Hwang/TSAD-Forge" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learn
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learn
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/ch01_problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch01 Problem definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/ch02_gen1_statistical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch02 Gen1 Statistical
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/ch03_gen2_classical_ml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch03 Gen2 Classical ML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/ch04_gen3_dl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch04 Gen3 Deep Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/ch05_gen4_graph_transformer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch05 Gen4 Graph/Transformer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/ch06_gen5_ssm_foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch06 Gen5 SSM/Foundation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/ch07_evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch07 Evaluation methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/ch08_thresholding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch08 Thresholding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/ch09_industrial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch09 Industrial practice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/ch10_reading_benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch10 Reading benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../headline-numbers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Headline numbers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research archive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmarks/forecasting-benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forecasting benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Leaderboard
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Leaderboard
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Charts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lite table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full table (Gen0–2 CPU)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full table (Gen0–2 CPU)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#model-summary-sorted-by-source-dataset-macro-vus-pr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model summary (sorted by source-dataset macro VUS-PR)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-dataset-mean-over-the-datasets-entities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model × dataset (mean over the dataset's entities)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rank-robustness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rank robustness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tsb-ad-protocol-track" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TSB-AD protocol track
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datasets
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Datasets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/smap_msl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMAP/MSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/smd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/ucr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/tsb_ad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TSB-AD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/nab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/psm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PSM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/skab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SKAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/mgab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MGAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/mba/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MBA (ECG)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/yahoo_s5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Yahoo S5 (apply)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/swat_wadi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SWaT/WADI (apply)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/secom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SECOM (reference)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#model-summary-sorted-by-source-dataset-macro-vus-pr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model summary (sorted by source-dataset macro VUS-PR)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-dataset-mean-over-the-datasets-entities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model × dataset (mean over the dataset's entities)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rank-robustness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rank robustness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tsb-ad-protocol-track" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TSB-AD protocol track
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="leaderboard-vus-pr-full-gen02-cpu">Leaderboard — VUS-PR (full, Gen0–2 CPU)</h1>
+<div class="admonition warning">
+<p class="admonition-title">Full profile — Gen0–2 on CPU only</p>
+<p>Snapshot <a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124"><code>results-full-cpu-20261124</code></a>: the CPU part of <code>configs/full.yaml</code> (21 models, Gen0–2). <strong>Gen3–5 (deep learning, SSM, foundation) are not part of this page</strong> — they await the GPU run, so this page says nothing about whether newer generations beat older ones. The standalone SWaT, WADI and Yahoo S5 loaders had no local data (access-restricted, see the dataset cards). <strong>Counting rules.</strong> License gate: 667 TSB-AD series from source datasets without a license documented in this repository (e.g. Yahoo S5, SWaT, WSD, Exathlon) are excluded until their terms are verified. Each underlying series is counted once: 369 further TSB-AD series that are value-identical copies of a standalone entity (UCR, SMD, NAB, SMAP, MSL, MGAB; <code>benchmarks/dataset_overlap.json</code>, a lower bound) are dropped and the standalone copy with its official split is kept. 1,521 entities with a defined metric before filtering, 485 after. The primary ordering is the mean VUS-PR macro-averaged over 9 source datasets (each source weighs the same, however many entities it has); pooled and rank-based aggregations are in the rank-robustness table.</p>
+</div>
+<p>Primary metric: <strong>VUS-PR</strong> (Paparrizos et al., VLDB 2022). Values are seed averages; cell shading follows the metric value, row tint and badge follow the generation. PA-F1 is intentionally not shown (CLAUDE.md §4).</p>
+<p>Friedman test across the 21 models with complete coverage of the 485 shared entities: <strong>p &lt; 1e-300 (float underflow)</strong> — model ranking differences are statistically significant overall; see the critical-difference diagram for which pairs are separable.</p>
+<p>Every model was run on the same 485 entities.</p>
+<p><code>fidelity</code> (see the <a href="../../models/">model catalog</a>): <strong>simplified</strong> rows measure this repository's simplified reimplementation, not the original method.</p>
+<h2 id="model-summary-sorted-by-source-dataset-macro-vus-pr">Model summary (sorted by source-dataset macro VUS-PR)</h2>
+<table style="border-collapse:collapse;width:100%;font-size:0.82rem;line-height:1.35;"><thead><tr><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">generation</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">model</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">fidelity</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">mean vus_pr [95% CI]</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">dataset-macro vus_pr</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">shared-entity vus_pr</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">norm. rank</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">entities</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">runtime (s)</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">config</th></tr></thead><tbody><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">sub_knn</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">reference</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;white-space:nowrap;">0.323 <span style="font-size:0.72rem;color:#5f5e5b;">[0.30, 0.35]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.17);text-align:right;">0.415</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.323</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.23</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">2.24</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">018a8c0ec8d3</code></a></td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">ewma</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">reference</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;white-space:nowrap;">0.200 <span style="font-size:0.72rem;color:#5f5e5b;">[0.17, 0.23]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.374</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.200</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.48</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.09</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">00d3164a0c5c</code></a></td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">sub_pca</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">reference</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;white-space:nowrap;">0.212 <span style="font-size:0.72rem;color:#5f5e5b;">[0.19, 0.23]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.365</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.212</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.46</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">1.85</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">006a9ef95371</code></a></td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">matrix_profile</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">library</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;white-space:nowrap;">0.319 <span style="font-size:0.72rem;color:#5f5e5b;">[0.29, 0.34]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.364</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.319</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.31</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">23.53</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">001b475dcbf4</code></a></td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">knn</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">library</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.10);text-align:right;white-space:nowrap;">0.174 <span style="font-size:0.72rem;color:#5f5e5b;">[0.15, 0.20]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.362</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.174</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.48</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.25</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">00f0a3955222</code></a></td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">pca_t2spe</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">reference</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.10);text-align:right;white-space:nowrap;">0.169 <span style="font-size:0.72rem;color:#5f5e5b;">[0.15, 0.19]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.356</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.169</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.53</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">0038ee1932f8</code></a></td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">hotelling_t2</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">reference</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.10);text-align:right;white-space:nowrap;">0.167 <span style="font-size:0.72rem;color:#5f5e5b;">[0.14, 0.19]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.356</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.167</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.53</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.01</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">00f1ea7f07ce</code></a></td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">stl_residual</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">library</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;white-space:nowrap;">0.226 <span style="font-size:0.72rem;color:#5f5e5b;">[0.20, 0.25]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.354</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.226</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.39</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">7.07</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">00a2f0c9b1e3</code></a></td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">lof</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">library</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;white-space:nowrap;">0.222 <span style="font-size:0.72rem;color:#5f5e5b;">[0.20, 0.24]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.352</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.222</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.34</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.90</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">00c94b1c3916</code></a></td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">zscore</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">baseline</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.10);text-align:right;white-space:nowrap;">0.168 <span style="font-size:0.72rem;color:#5f5e5b;">[0.15, 0.19]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.347</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.168</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.54</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">004e6c10ff4a</code></a></td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">ocsvm</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">library</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;white-space:nowrap;">0.184 <span style="font-size:0.72rem;color:#5f5e5b;">[0.17, 0.21]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.336</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.184</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.42</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.43</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">0017c929aa59</code></a></td></tr><tr style="background:rgba(82,81,78,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#52514e;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen0 baseline">Gen 0</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">ensemble_simple</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">baseline</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.10);text-align:right;white-space:nowrap;">0.157 <span style="font-size:0.72rem;color:#5f5e5b;">[0.14, 0.18]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.321</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.157</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.47</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">3.33</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">0178666b087a</code></a></td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">sesd</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">paper</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;white-space:nowrap;">0.199 <span style="font-size:0.72rem;color:#5f5e5b;">[0.18, 0.22]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.317</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.199</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.41</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">11.53</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">002a8395cc21</code></a></td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">cusum</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">reference</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.10);text-align:right;white-space:nowrap;">0.183 <span style="font-size:0.72rem;color:#5f5e5b;">[0.16, 0.21]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.306</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.183</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.55</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.12</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">000f2c3ff392</code></a></td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">poly</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#fdecc8;color:#7a4b00;">simplified</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.10);text-align:right;white-space:nowrap;">0.152 <span style="font-size:0.72rem;color:#5f5e5b;">[0.13, 0.17]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.299</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.152</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.55</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">00284dd9f25e</code></a></td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">iforest</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">library</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.09);text-align:right;white-space:nowrap;">0.138 <span style="font-size:0.72rem;color:#5f5e5b;">[0.12, 0.16]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.298</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.138</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.54</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.11</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">000dd45a47fc</code></a></td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">hbos</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">reference</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.09);text-align:right;white-space:nowrap;">0.138 <span style="font-size:0.72rem;color:#5f5e5b;">[0.12, 0.16]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.295</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.138</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.53</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.03</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">00aa4a3419f2</code></a></td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">online_cusum</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">reference</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.09);text-align:right;white-space:nowrap;">0.132 <span style="font-size:0.72rem;color:#5f5e5b;">[0.11, 0.15]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.244</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.132</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.67</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.37</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">00331285d6b9</code></a></td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">online_ewma</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">reference</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;white-space:nowrap;">0.094 <span style="font-size:0.72rem;color:#5f5e5b;">[0.08, 0.11]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.240</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.094</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.66</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.25</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">0064cdb85cb8</code></a></td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">spectral_residual</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">paper</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;white-space:nowrap;">0.089 <span style="font-size:0.72rem;color:#5f5e5b;">[0.08, 0.10]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.227</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.089</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.69</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.02</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">00142840734e</code></a></td></tr><tr style="background:rgba(82,81,78,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#52514e;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen0 baseline">Gen 0</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">dummy</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="../../models/" style="text-decoration:none;"><span style="padding:1px 7px;border-radius:9px;font-size:0.72rem;background:#eef2f7;color:#26425f;">baseline</span></a></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;white-space:nowrap;">0.076 <span style="font-size:0.72rem;color:#5f5e5b;">[0.07, 0.09]</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;">0.213</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.076</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.73</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">485</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;"><a href="https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124" title="example run JSON (full config + metrics)"><code style="font-size:0.72rem;">009880da3721</code></a></td></tr></tbody></table>
+
+<h2 id="model-dataset-mean-over-the-datasets-entities">Model × dataset (mean over the dataset's entities)</h2>
+<div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;font-size:0.82rem;line-height:1.35;"><thead><tr><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">generation</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">model</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;white-space:normal;min-width:86px;">mba</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;white-space:normal;min-width:86px;">mgab</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;white-space:normal;min-width:86px;">msl</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;white-space:normal;min-width:86px;">nab</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;white-space:normal;min-width:86px;">psm</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;white-space:normal;min-width:86px;">skab</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;white-space:normal;min-width:86px;">smap</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;white-space:normal;min-width:86px;">smd</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;white-space:normal;min-width:86px;">ucr</th></tr></thead><tbody><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">sub_knn</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.31);text-align:right;">0.859</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.110</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.298</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.351</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.325</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.29);text-align:right;">0.802</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.304</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.18);text-align:right;">0.436</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.13);text-align:right;">0.253</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">matrix_profile</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.30);text-align:right;">0.829</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.19);text-align:right;">0.474</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.13);text-align:right;">0.282</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.241</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.244</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.19);text-align:right;">0.463</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.296</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.099</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.347</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">lof</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.31);text-align:right;">0.863</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.061</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.249</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.232</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.321</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.29);text-align:right;">0.784</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.236</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.291</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.09);text-align:right;">0.131</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">stl_residual</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.33);text-align:right;">0.949</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.060</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.298</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.239</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.13);text-align:right;">0.273</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.20);text-align:right;">0.495</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.327</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.17);text-align:right;">0.415</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.09);text-align:right;">0.131</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">sesd</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.33);text-align:right;">0.950</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.060</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.236</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.238</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.240</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.19);text-align:right;">0.453</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.231</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.313</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.09);text-align:right;">0.131</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">ocsvm</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.32);text-align:right;">0.914</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.059</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.13);text-align:right;">0.265</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.249</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.318</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.19);text-align:right;">0.482</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.13);text-align:right;">0.260</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.17);text-align:right;">0.405</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.073</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">sub_pca</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.31);text-align:right;">0.877</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.062</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.311</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.297</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.375</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.20);text-align:right;">0.502</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.299</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.19);text-align:right;">0.470</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.089</td></tr><tr style="background:rgba(82,81,78,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#52514e;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen0 baseline">Gen 0</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">ensemble_simple</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.32);text-align:right;">0.894</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.066</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.227</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.242</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.372</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.22);text-align:right;">0.576</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.10);text-align:right;">0.168</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.287</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.055</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">ewma</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.31);text-align:right;">0.872</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.060</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.294</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.247</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.13);text-align:right;">0.277</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.31);text-align:right;">0.856</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.324</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.17);text-align:right;">0.408</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.06);text-align:right;">0.032</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">knn</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.32);text-align:right;">0.906</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.059</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.310</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;">0.212</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.345</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.29);text-align:right;">0.785</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.218</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.17);text-align:right;">0.389</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.06);text-align:right;">0.029</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">pca_t2spe</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.32);text-align:right;">0.898</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.060</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.284</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;">0.197</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.336</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.29);text-align:right;">0.785</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.230</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.17);text-align:right;">0.395</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.06);text-align:right;">0.023</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">hbos</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.32);text-align:right;">0.894</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.059</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.236</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.247</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.294</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.19);text-align:right;">0.471</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.10);text-align:right;">0.171</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.249</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.06);text-align:right;">0.034</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">hotelling_t2</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.32);text-align:right;">0.896</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.060</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.285</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;">0.197</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.366</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.28);text-align:right;">0.765</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.230</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.381</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.06);text-align:right;">0.023</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">zscore</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.32);text-align:right;">0.894</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.060</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.13);text-align:right;">0.250</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;">0.197</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.13);text-align:right;">0.282</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.29);text-align:right;">0.802</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.232</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.382</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.06);text-align:right;">0.023</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">iforest</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.32);text-align:right;">0.906</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.059</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.230</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.247</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.303</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.19);text-align:right;">0.460</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.10);text-align:right;">0.164</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.13);text-align:right;">0.281</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.06);text-align:right;">0.035</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">cusum</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.31);text-align:right;">0.855</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.059</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.314</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.234</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.231</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.21);text-align:right;">0.548</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.336</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.095</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.079</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">poly</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.34);text-align:right;">0.959</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.060</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;">0.195</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;">0.194</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.13);text-align:right;">0.267</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.17);text-align:right;">0.390</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;">0.191</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.362</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.069</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">online_ewma</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.33);text-align:right;">0.935</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.060</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.09);text-align:right;">0.150</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.09);text-align:right;">0.138</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;">0.216</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.17);text-align:right;">0.393</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.10);text-align:right;">0.173</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.077</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.05);text-align:right;">0.015</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">online_cusum</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.31);text-align:right;">0.856</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.059</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.101</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.13);text-align:right;">0.259</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;">0.185</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.20);text-align:right;">0.504</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.093</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.063</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.078</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">spectral_residual</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.32);text-align:right;">0.911</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.060</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.10);text-align:right;">0.153</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.09);text-align:right;">0.133</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;">0.214</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.354</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.09);text-align:right;">0.128</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.065</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.06);text-align:right;">0.026</td></tr><tr style="background:rgba(82,81,78,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#52514e;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen0 baseline">Gen 0</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">dummy</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.31);text-align:right;">0.858</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.061</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.09);text-align:right;">0.140</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.09);text-align:right;">0.129</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;">0.210</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.341</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.107</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.057</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.05);text-align:right;">0.013</td></tr></tbody></table></div>
+
+<h2 id="rank-robustness">Rank robustness</h2>
+<p>A rank is only meaningful together with how it was aggregated. Ranks (1 = best) under three aggregations, the range of the macro rank when each source dataset is dropped in turn, and a stratified bootstrap (entities resampled within each source dataset, 1,000 draws, seed 0) 95% interval. Wide ranges mean the ordering of that model is <strong>not</strong> established by these data.</p>
+<div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;font-size:0.82rem;line-height:1.35;"><thead><tr><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">generation</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">model</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">rank: pooled</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">rank: dataset-macro</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">rank: norm.</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">macro rank, leave-one-dataset-out</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">macro rank, bootstrap 95%</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">P(top-3)</th></tr></thead><tbody><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">sub_knn</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">1</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">1</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">1</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">1–1</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">1–1</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">1.00</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">ewma</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">6</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">2</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">9</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">2–6</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">2–5</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.91</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">sub_pca</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">5</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">3</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">7</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">3–8</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">2–8</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.37</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">matrix_profile</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">2</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">4</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">2</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">2–12</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">2–10</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.43</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">knn</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">10</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">5</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">10</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">3–7</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">2–7</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.20</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">pca_t2spe</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">11</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">6</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">11</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">5–9</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">4–9</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.01</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">hotelling_t2</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">13</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">7</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">13</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">6–10</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">4–10</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.02</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">stl_residual</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">3</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">8</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">4</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">4–10</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">3–11</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.06</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">lof</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">4</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">9</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">3</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">4–11</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">5–10</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">zscore</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">12</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">10</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">15</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">7–12</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">6–11</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">ocsvm</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">8</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">11</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">6</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">5–12</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">9–12</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td></tr><tr style="background:rgba(82,81,78,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#52514e;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen0 baseline">Gen 0</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">ensemble_simple</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">14</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">12</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">8</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">11–14</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">12–14</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">sesd</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">7</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">13</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">5</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">10–14</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">11–14</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">cusum</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">9</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">14</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">16</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">11–17</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">12–17</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">poly</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">15</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">15</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">17</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">14–17</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">14–17</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">iforest</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">16</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">16</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">14</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">14–16</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">14–17</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">hbos</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">17</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">17</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">12</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">15–17</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">14–17</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">online_cusum</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">18</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">18</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">19</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">18–19</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">18–19</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">online_ewma</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">19</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">19</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">18</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">18–19</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">18–19</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">spectral_residual</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">20</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">20</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">20</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">20–20</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">20–20</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td></tr><tr style="background:rgba(82,81,78,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#52514e;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen0 baseline">Gen 0</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">dummy</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">21</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">21</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">21</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">21–21</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">21–21</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;text-align:right;">0.00</td></tr></tbody></table></div>
+
+<h2 id="tsb-ad-protocol-track">TSB-AD protocol track</h2>
+<p>TSB-AD-U and TSB-AD-M series from license-verified sources only (no deduplication), mean VUS-PR per variant. This is a <strong>subset</strong> of TSB-AD, so it is not comparable with the TSB-AD paper's numbers. These series overlap the standalone datasets above, so do not add them to the primary aggregate.</p>
+<div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;font-size:0.82rem;line-height:1.35;"><thead><tr><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">generation</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">model</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">TSB-AD-U (331 series)</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #d5d5d2;background:#eef2f7;white-space:nowrap;">TSB-AD-M (66 series)</th></tr></thead><tbody><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">matrix_profile</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.347</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;">0.202</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">sub_knn</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.336</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.342</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">stl_residual</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.235</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.17);text-align:right;">0.408</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">sesd</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.235</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.13);text-align:right;">0.283</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">sub_pca</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.221</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.16);text-align:right;">0.380</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">lof</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.10);text-align:right;">0.175</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.239</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">ocsvm</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.10);text-align:right;">0.163</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.12);text-align:right;">0.248</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">poly</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.10);text-align:right;">0.152</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.13);text-align:right;">0.257</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">ewma</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.09);text-align:right;">0.122</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.15);text-align:right;">0.335</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">online_cusum</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.114</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.076</td></tr><tr style="background:rgba(82,81,78,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#52514e;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen0 baseline">Gen 0</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">ensemble_simple</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.110</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;">0.198</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">cusum</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.104</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;">0.188</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">iforest</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.102</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.11);text-align:right;">0.187</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">knn</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.100</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.310</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">pca_t2spe</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.093</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.14);text-align:right;">0.287</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">zscore</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.093</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.13);text-align:right;">0.264</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">hotelling_t2</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.093</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.13);text-align:right;">0.280</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">hbos</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.092</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.10);text-align:right;">0.183</td></tr><tr style="background:rgba(235,104,52,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#eb6834;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen2 Classical ML">Gen 2</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">spectral_residual</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.06);text-align:right;">0.047</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.077</td></tr><tr style="background:rgba(42,120,214,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#2a78d6;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen1 Statistical">Gen 1</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">online_ewma</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.06);text-align:right;">0.044</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.08);text-align:right;">0.102</td></tr><tr style="background:rgba(82,81,78,0.07)"><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;white-space:nowrap;"><span style="display:inline-block;padding:1px 8px;border-radius:10px;background:#52514e;color:#ffffff;font-size:0.72rem;font-weight:600;" title="Gen0 baseline">Gen 0</span></td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;font-weight:600;">dummy</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.06);text-align:right;">0.031</td><td style="padding:5px 10px;border-bottom:1px solid #e8e8e6;background:rgba(42,120,214,0.07);text-align:right;">0.067</td></tr></tbody></table></div>
+
+<p>Reproduce with <code>python benchmarks/run_all.py --profile configs/full.yaml --models &lt;Gen0–2 models&gt;</code> or fetch the snapshot with <code>tsad-forge results fetch --base-url https://github.com/Denny-Hwang/TSAD-Forge/releases/download/results-full-cpu-20261124</code> — each row's config hash resolves to the run JSON inside the snapshot.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
