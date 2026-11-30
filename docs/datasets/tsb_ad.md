@@ -16,3 +16,13 @@
 This repository adopts the TSB-AD evaluation protocol (official train/test splits,
 VUS-PR as primary metric) as its reference standard. The metric implementations in M2
 are verified for numerical agreement against the official TSB-AD implementation.
+
+## Overlap with standalone datasets
+
+TSB-AD is curated from datasets this repository also loads on their own. By value-level
+comparison, 369 of the 1,070 series are exact copies of standalone entities (UCR, SMD, NAB,
+SMAP, MSL, MGAB), under TSB-AD's own train/test split. The primary leaderboard keeps the
+standalone copy and reports TSB-AD as a separate track — see
+[methodology](../methodology.md#counting-each-underlying-series-once-full-profile).
+The archive also ships Yahoo (259 series) and a few SWaT series that are access-restricted
+as standalone datasets; they are used here only as TSB-AD entities.

@@ -98,6 +98,20 @@ def build_parser() -> argparse.ArgumentParser:
     ft.add_argument("--base-url", required=True, help=".../releases/download/<tag>")
     ft.add_argument("--dest", required=True, help="results dir to unpack into")
 
+    rc = rsub.add_parser(
+        "rescore",
+        help="recompute metrics from stored raw scores and compare with the stored values",
+    )
+    rc.add_argument("--results-dir", default="benchmarks/results")
+    rc.add_argument("--scores-dir", default=None, help="default: <results-dir>/scores")
+    rc.add_argument("--models", default=None, help="comma-separated model names")
+    rc.add_argument("--limit", type=int, default=None, help="only the first N runs")
+    rc.add_argument("--tol", type=float, default=1e-6)
+    rc.add_argument("--out", default=None, help="write the per-metric comparison here (parquet)")
+    rc.add_argument(
+        "--report-only", action="store_true", help="exit 0 even when stored metrics differ"
+    )
+
     ar = sub.add_parser("archive", help="research archive ledger (archive/papers.yaml)")
     asub = ar.add_subparsers(dest="action", required=True)
     asub.add_parser("validate", help="check ledger schema and model/card consistency")
@@ -118,6 +132,12 @@ def build_parser() -> argparse.ArgumentParser:
         choices=["lite", "full"],
         default="lite",
         help="leaderboard wording/aggregation (full: per-dataset table + macro mean)",
+    )
+    viz.add_argument(
+        "--overlap-file",
+        default=None,
+        help="benchmarks/dataset_overlap.json: count each underlying series once "
+        "(drops TSB-AD copies of standalone entities from charts and the primary aggregate)",
     )
     viz.add_argument("--catalog-out", default="docs/models.md", help="model catalog page")
 
@@ -171,6 +191,31 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "results":
         from tsad_forge.runner import snapshot as snap
 
+        if args.action == "rescore":
+            from tsad_forge.runner import rescore as rsc
+
+            models = set(args.models.split(",")) if args.models else None
+            report = rsc.rescore_dir(
+                args.results_dir, args.scores_dir, models, args.limit, args.tol
+            )
+            summary = rsc.summarize(report)
+            n_runs = report["run_id"].nunique() if len(report) else 0
+            print(f"rescored {n_runs} run(s) from stored scores (tolerance {args.tol:g})")
+            if not summary.empty:
+                print(summary.to_string(index=False))
+            if args.out and len(report):
+                Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+                report.to_parquet(args.out)
+                print(f"comparison written to {args.out}")
+            bad = int((~report["ok"]).sum()) if len(report) else 0
+            if n_runs == 0:
+                print("no runs with stored scores found", file=sys.stderr)
+                return 1
+            if bad and not args.report_only:
+                print(f"{bad} metric value(s) differ from the stored results", file=sys.stderr)
+                return 1
+            return 0
+
         if args.action == "pack":
             path = snap.pack_snapshot(
                 args.results_dir,
@@ -198,9 +243,19 @@ def main(argv: list[str] | None = None) -> int:
         from tsad_forge.viz.eda import generate_eda
         from tsad_forge.viz.leaderboard import save_leaderboard
 
-        generate_all(args.results_dir, args.out_dir, args.data_dir)
+        exclude = None
+        if args.overlap_file:
+            from tsad_forge.runner.aggregation import load_overlap_exclusions
+
+            exclude = load_overlap_exclusions(args.overlap_file)
+        generate_all(args.results_dir, args.out_dir, args.data_dir, exclude=exclude)
         generate_eda(Path(args.out_dir).parent / "eda", args.data_dir)
-        lb = save_leaderboard(args.results_dir, args.leaderboard_out, profile=args.profile)
+        lb = save_leaderboard(
+            args.results_dir,
+            args.leaderboard_out,
+            profile=args.profile,
+            overlap_file=args.overlap_file,
+        )
         print(f"leaderboard: {lb}")
         from tsad_forge.models.cards import save_catalog
 

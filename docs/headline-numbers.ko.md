@@ -1,0 +1,36 @@
+# 대표 수치: 정의와 집계 규칙
+
+README와 리더보드 페이지에 나오는 모든 수치는 여기서 정의한다: 무엇을 세고 무엇을 세지
+않는지, 기준일, 다시 계산하는 방법. 수치는 **날짜가 있는 스냅샷**이다. 행끼리 더하지 말고
+이름을 바꿔 쓰지 말 것.
+
+스냅샷: `results-full-cpu-20261124` (결과 일자 2026-11-24, 커밋 `112d4d6`, `725bbd6`).
+매니페스트: [릴리스 페이지](https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124).
+
+| 수치 | 값 | 집계 규칙 | 재계산 |
+|---|---:|---|---|
+| 등록된 탐지기 | **42**개 이름 | 모델 레지스트리의 이름 수. 변형(`mamba_tsad_faithful`/`fixed`, `timesfm`, `timesfm3`, `timesfm3_ci`, `timesfm3_prob`)과 `dummy` 기준선을 포함한다. 독립된 방법 42개가 아니다. README는 "40+"로 적는다. | `tsad-forge list models` |
+| 스냅샷의 탐지기 | **21**개 | Gen 0–2만(`configs/full.yaml`의 CPU 부분). Gen 3–5는 없다. | `MANIFEST.json` → `counts.models` |
+| 데이터셋 로더 | **14**개 | 등록된 실데이터 로더. 이 중 3개(SWaT, WADI, Yahoo S5)는 접근 제한이라 로컬 파일에서만 로드한다. 합성 생성기는 세지 않는다. | `tsad-forge list datasets` |
+| 스냅샷의 데이터셋 | **11**개 | 실행이 1건 이상인 데이터셋: TSB-AD-U, TSB-AD-M, UCR, NAB, SMAP, MSL, SMD, SKAB, MGAB, PSM, MBA. | `MANIFEST.json` → `counts.datasets` |
+| 실행(run) | **35,259**건, 실패 0 | 1 run = (탐지기, 엔티티, 시드) 1건. 결정적 탐지기는 시드 0만, IForest는 시드 0–2. | `MANIFEST.json` → `counts.runs`, `counts.failures` |
+| 실행이 있는 엔티티 | **1,533**개 | 1 엔티티 = 데이터셋의 시리즈·채널 묶음·머신·파일 하나. | `results.parquet`의 (dataset, channel) 고유 쌍 |
+| VUS-PR이 정의된 엔티티 | **1,521**개 | 12개는 test 구간에 이상 샘플이 없어(NAB "이상 없음" 시리즈, 이상이 train에 있는 TSB-AD 시리즈 등) VUS-PR이 정의되지 않으므로 모든 순위에서 제외한다. | 지표 `vus_pr` 행 |
+| **평가 시리즈**(대표 수치) | **1,152**개 | 1,521개에서 독립 엔티티와 값이 정확히 같은 TSB-AD 시리즈 **369**개를 뺀 수. 같은 시리즈를 한 번만 세고, 공식 분할을 가진 독립 사본을 남긴다. 겹침의 하한(정확 일치만). | [방법론](methodology.md#같은-시리즈를-한-번만-세기-full-프로파일), `benchmarks/dataset_overlap.json` |
+| 원천 데이터셋 | **30**개 | macro 평균에 쓰는 그룹. TSB-AD 파일은 파일명에 적힌 데이터셋(YAHOO, WSD, UCR ...)에 속한다. 시리즈가 아주 적은 그룹도 있다. | `tsad_forge/runner/aggregation.py` |
+| 지표 행 | 490,866 | 1행 = (run, 지표). 실험 수가 아니다. | `MANIFEST.json` → `counts.metric_rows` |
+| 학습 트랙 | **10**개 챕터 | `docs/learn/ch01`–`ch10`, 챕터마다 영어·한국어 페이지와 노트북 1개. | `docs/learn/`, `notebooks/` |
+
+## 일부러 대표 수치로 쓰지 않는 것
+
+- **독립 데이터셋 + TSB-AD 엔티티 합계.** 둘을 더하면 같은 시리즈를 두 번 센다(위의 1,152 참고).
+- **새 세대가 옛 세대를 이긴다는 내용.** 스냅샷에 Gen 3–5 행이 없다.
+- **집계 방식 없는 모델별 점수.** 순위는 엔티티를 묶는 방식에 따라 달라진다.
+  [순위 견고성 표](leaderboard/full.md)에 그 폭이 있다.
+
+## 갱신 절차
+
+새 스냅샷을 게시할 때: 위의 스냅샷 이름과 날짜를 고치고, 리더보드를 다시 만들고
+(`tsad-forge viz --profile full --overlap-file benchmarks/dataset_overlap.json`), 데이터셋이
+바뀌었으면 `scripts/check_dataset_overlap.py`를 다시 실행하고, README 그림
+(`scripts/make_readme_figure.py`)을 다시 만든다.

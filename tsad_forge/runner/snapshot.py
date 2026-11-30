@@ -68,12 +68,32 @@ def _plan_score_parts(files: list[Path], part_bytes: int) -> list[list[Path]]:
     return parts
 
 
+_DATA_DIR_OF = {"smap": "smap_msl", "msl": "smap_msl"}  # dataset name -> directory under data/
+
+
+def data_manifest_hashes(datasets: list[str], data_dir: str | Path | None = None) -> dict:
+    """sha256 of each dataset's local ``MANIFEST.json`` (the per-file checksum map).
+
+    A score is only comparable together with the data revision it was computed on. Datasets
+    without a local manifest (restricted data, not downloaded here) map to ``None``.
+    """
+    from tsad_forge.data.paths import resolve_data_dir
+
+    root = resolve_data_dir(data_dir)
+    out: dict[str, str | None] = {}
+    for ds in sorted(set(datasets)):
+        m = root / _DATA_DIR_OF.get(ds, ds) / "MANIFEST.json"
+        out[ds] = _sha256(m) if m.exists() else None
+    return out
+
+
 def pack_snapshot(
     results_dir: str | Path,
     out_dir: str | Path,
     name: str,
     with_scores: bool = False,
     part_bytes: int = DEFAULT_PART_BYTES,
+    data_dir: str | Path | None = None,
 ) -> Path:
     """results_dir를 스냅샷 디렉터리 out_dir/name 으로 묶는다. 반환: 스냅샷 경로.
 
@@ -151,6 +171,7 @@ def pack_snapshot(
             "scores": n_scores,
         },
         "score_parts": score_parts,
+        "data_manifests": data_manifest_hashes(list(df["dataset"].unique()), data_dir),
         "files": {
             p.name: {"sha256": _sha256(p), "bytes": p.stat().st_size}
             for p in sorted(snap.iterdir())

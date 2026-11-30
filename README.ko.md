@@ -1,0 +1,42 @@
+# TSAD-Forge (한국어 요약)
+
+**시계열 이상탐지(TSAD)를 정직하게 벤치마킹합니다.** 세대별 기법을 하나의 평가 프로토콜로 재현하고, 모든 수치를 config에서 다시 만들 수 있게 합니다.
+
+[English README](README.md) · [리더보드](https://denny-hwang.github.io/TSAD-Forge/leaderboard/) · [학습 트랙](https://denny-hwang.github.io/TSAD-Forge/learn/) · [결과 스냅샷](https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124)
+
+## 현재까지의 결과
+
+스냅샷 `results-full-cpu-20261124` (2026-11-24, **Gen 0–2만**, 탐지기 21개, CPU): 실행 35,259건, 실패 0건. TSB-AD 안의 독립 데이터셋 사본 369개를 빼고 시리즈를 한 번씩만 센 1,152개(원천 데이터셋 30개)에서, VUS-PR을 원천 데이터셋 단위로 macro 평균해 정렬했습니다(결정적 모델 시드 1개, IForest 3개).
+
+- **딥러닝·SSM·파운데이션(Gen 3–5)은 구현되어 있지만 full 프로파일 결과가 아직 없습니다**(CUDA 환경 대기). 이 결과로는 "세대가 오르면 성능이 오르는가"에 답할 수 없습니다.
+- 이 스냅샷에서는 Sub-KNN(Gen 2)과 Sub-PCA(Gen 1)가 상위입니다. 나머지 순위는 집계 방식(pooled, macro, 엔티티별 순위)에 따라 달라지며, [순위 견고성 표](https://denny-hwang.github.io/TSAD-Forge/leaderboard/full/)가 이를 그대로 보여 줍니다.
+- Point Adjustment(PA) F1은 성능을 부풀리므로(Kim et al., AAAI 2022) `--legacy-pa` 플래그로만 계산하고 경고를 붙입니다.
+
+## 빠른 시작
+
+```bash
+git clone https://github.com/Denny-Hwang/TSAD-Forge.git && cd TSAD-Forge
+pip install -e ".[dev]"
+tsad-forge run --model sub_pca --data synthetic
+```
+
+내 데이터(CSV/parquet): `tsad-forge run --model iforest --data path/to/your.csv`. 라벨 열이 없으면 점수와 임계값 결과만, 있으면 전체 지표를 냅니다. Apple Silicon 설치는 [문서 홈](docs/index.ko.md)을 보세요.
+
+## 어디서 시작할까
+
+| 대상 | 시작점 |
+| :--- | :--- |
+| TSAD 입문 | [학습 트랙](docs/learn/index.ko.md): 10개 챕터와 노트북(통계 관리도부터 Mamba·파운데이션 모델, 평가, 임계값까지) |
+| 기법 비교 | [리더보드](https://denny-hwang.github.io/TSAD-Forge/leaderboard/), [모델 카탈로그](docs/models.md), [방법론](docs/methodology.ko.md) |
+| 내 데이터에 적용 | `tsad-forge run --data your.csv`, [ch09 산업 적용](docs/learn/ch09_industrial.ko.md) |
+| 재현·기여 | [결과 스냅샷](https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124), [CONTRIBUTING](CONTRIBUTING.md) |
+
+## 원칙
+
+평가 방법론 우선(VUS-PR 주지표) · 단순 baseline 존중 · 같은 시리즈는 한 번만 집계 · permissive 라이선스 코드만 vendored · 성능 주장에는 지표·데이터셋·시드 수를 병기("SOTA"는 리더보드 근거 없이 사용 금지). 데이터셋은 저장소에 커밋하지 않고 SHA-256 체크섬이 있는 다운로드 스크립트만 둡니다.
+
+## 알려진 한계
+
+Gen 3–5 full 결과 미완. 재구현 모델은 원 논문과 다른 점이 있고 [모델 카탈로그](docs/models.md)에 명시합니다. TSB-AD 중복 수(369)는 값이 정확히 일치한 경우만 센 하한입니다. TSB-AD에는 독립 데이터셋으로는 접근이 제한된 Yahoo와 SWaT 일부가 들어 있어 TSB-AD 엔티티로만 사용합니다.
+
+라이선스: Apache-2.0. 인용: [CITATION.cff](CITATION.cff).

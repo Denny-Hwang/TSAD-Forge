@@ -1,0 +1,5692 @@
+{
+ "method": {
+  "window": 32,
+  "atol": 2e-06,
+  "min_equal_frac": 0.99,
+  "anchors": 3
+ },
+ "summary": {
+  "tsb_ad_m:CATSv2": {
+   "total": 6
+  },
+  "tsb_ad_m:CreditCard": {
+   "total": 1
+  },
+  "tsb_ad_m:Daphnet": {
+   "total": 1
+  },
+  "tsb_ad_m:Exathlon": {
+   "total": 27
+  },
+  "tsb_ad_m:GECCO": {
+   "total": 1
+  },
+  "tsb_ad_m:GHL": {
+   "total": 25
+  },
+  "tsb_ad_m:Genesis": {
+   "total": 1
+  },
+  "tsb_ad_m:LTDB": {
+   "total": 5,
+   "comparable": 5
+  },
+  "tsb_ad_m:MITDB": {
+   "total": 13,
+   "comparable": 13
+  },
+  "tsb_ad_m:MSL": {
+   "total": 16,
+   "comparable": 16,
+   "duplicated": 16
+  },
+  "tsb_ad_m:OPPORTUNITY": {
+   "total": 8
+  },
+  "tsb_ad_m:PSM": {
+   "total": 1,
+   "comparable": 1
+  },
+  "tsb_ad_m:SMAP": {
+   "total": 27,
+   "comparable": 27,
+   "duplicated": 14
+  },
+  "tsb_ad_m:SMD": {
+   "total": 22,
+   "comparable": 22,
+   "duplicated": 22
+  },
+  "tsb_ad_m:SVDB": {
+   "total": 31,
+   "comparable": 31
+  },
+  "tsb_ad_m:SWaT": {
+   "total": 2
+  },
+  "tsb_ad_m:TAO": {
+   "total": 13
+  },
+  "tsb_ad_u:CATSv2": {
+   "total": 1
+  },
+  "tsb_ad_u:Daphnet": {
+   "total": 1
+  },
+  "tsb_ad_u:Exathlon": {
+   "total": 32
+  },
+  "tsb_ad_u:IOPS": {
+   "total": 17
+  },
+  "tsb_ad_u:LTDB": {
+   "total": 9,
+   "comparable": 9
+  },
+  "tsb_ad_u:MGAB": {
+   "total": 9,
+   "comparable": 9,
+   "duplicated": 9
+  },
+  "tsb_ad_u:MITDB": {
+   "total": 8,
+   "comparable": 8
+  },
+  "tsb_ad_u:MSL": {
+   "total": 9,
+   "comparable": 9,
+   "duplicated": 8
+  },
+  "tsb_ad_u:NAB": {
+   "total": 28,
+   "comparable": 28,
+   "duplicated": 26
+  },
+  "tsb_ad_u:NEK": {
+   "total": 9
+  },
+  "tsb_ad_u:OPPORTUNITY": {
+   "total": 29
+  },
+  "tsb_ad_u:Power": {
+   "total": 1
+  },
+  "tsb_ad_u:SED": {
+   "total": 3
+  },
+  "tsb_ad_u:SMAP": {
+   "total": 19,
+   "comparable": 19,
+   "duplicated": 15
+  },
+  "tsb_ad_u:SMD": {
+   "total": 38,
+   "comparable": 38,
+   "duplicated": 34
+  },
+  "tsb_ad_u:SVDB": {
+   "total": 20,
+   "comparable": 20
+  },
+  "tsb_ad_u:SWaT": {
+   "total": 1
+  },
+  "tsb_ad_u:Stock": {
+   "total": 20
+  },
+  "tsb_ad_u:TAO": {
+   "total": 3
+  },
+  "tsb_ad_u:TODS": {
+   "total": 15
+  },
+  "tsb_ad_u:UCR": {
+   "total": 228,
+   "comparable": 228,
+   "duplicated": 225
+  },
+  "tsb_ad_u:WSD": {
+   "total": 111
+  },
+  "tsb_ad_u:YAHOO": {
+   "total": 259
+  }
+ },
+ "pairs": [
+  {
+   "tsb": "tsb_ad_u/001_NAB_id_1_Facility_tr_1007_1st_2014.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/ec2_request_latency_system_failure.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 4031,
+    "standalone_len": 4032,
+    "offset": 1,
+    "overlap": 4031,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/002_NAB_id_2_WebService_tr_1500_1st_4106.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/Twitter_volume_GOOG.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 6000,
+    "standalone_len": 15842,
+    "offset": 1,
+    "overlap": 6000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/004_NAB_id_4_Facility_tr_1007_1st_1437.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/ec2_network_in_257a54.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 4031,
+    "standalone_len": 4032,
+    "offset": 1,
+    "overlap": 4031,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/005_NAB_id_5_Traffic_tr_594_1st_1645.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/occupancy_6005.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 2379,
+    "standalone_len": 2380,
+    "offset": 1,
+    "overlap": 2379,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/006_NAB_id_6_Traffic_tr_2579_1st_5839.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/nyc_taxi.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 10319,
+    "standalone_len": 10320,
+    "offset": 1,
+    "overlap": 10319,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/007_NAB_id_7_Traffic_tr_624_1st_2087.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/occupancy_t4013.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 2499,
+    "standalone_len": 2500,
+    "offset": 1,
+    "overlap": 2499,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/009_NAB_id_9_Traffic_tr_500_1st_438.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/TravelTime_451.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 2161,
+    "standalone_len": 2162,
+    "offset": 1,
+    "overlap": 2161,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/010_NAB_id_10_WebService_tr_500_1st_271.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/exchange-3_cpc_results.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 1000,
+    "standalone_len": 1538,
+    "offset": 1,
+    "overlap": 1000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/011_NAB_id_11_Facility_tr_1007_1st_1526.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/ec2_cpu_utilization_825cc2.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 4031,
+    "standalone_len": 4032,
+    "offset": 1,
+    "overlap": 4031,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/012_NAB_id_12_Synthetic_tr_1007_1st_2787.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/art_daily_nojump.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 4031,
+    "standalone_len": 4032,
+    "offset": 1,
+    "overlap": 4031,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/013_NAB_id_13_Traffic_tr_623_1st_2084.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/speed_t4013.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 2494,
+    "standalone_len": 2495,
+    "offset": 1,
+    "overlap": 2494,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/014_NAB_id_14_WebService_tr_500_1st_1045.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/exchange-3_cpm_results.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 1537,
+    "standalone_len": 1538,
+    "offset": 1,
+    "overlap": 1537,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/015_NAB_id_15_Synthetic_tr_1007_1st_2787.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/art_daily_jumpsdown.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 4031,
+    "standalone_len": 4032,
+    "offset": 1,
+    "overlap": 4031,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/016_NAB_id_16_Environment_tr_1816_1st_3540.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/ambient_temperature_system_failure.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7266,
+    "standalone_len": 7267,
+    "offset": 1,
+    "overlap": 7266,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/017_NAB_id_17_Synthetic_tr_1007_1st_1805.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/art_increase_spike_density.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 4031,
+    "standalone_len": 4032,
+    "offset": 1,
+    "overlap": 4031,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/018_NAB_id_18_Facility_tr_500_1st_669.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/rogue_agent_key_hold.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 1881,
+    "standalone_len": 1882,
+    "offset": 1,
+    "overlap": 1881,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/019_NAB_id_19_Facility_tr_1007_1st_1171.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/ec2_cpu_utilization_5f5533.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 4031,
+    "standalone_len": 4032,
+    "offset": 1,
+    "overlap": 4031,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/020_NAB_id_20_Synthetic_tr_1007_1st_2679.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/art_daily_flatmiddle.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 4031,
+    "standalone_len": 4032,
+    "offset": 1,
+    "overlap": 4031,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/021_NAB_id_21_WebService_tr_500_1st_565.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/exchange-2_cpm_results.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 1623,
+    "standalone_len": 1624,
+    "offset": 1,
+    "overlap": 1623,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/022_NAB_id_22_Facility_tr_1007_1st_2980.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/rds_cpu_utilization_cc0c53.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 4031,
+    "standalone_len": 4032,
+    "offset": 1,
+    "overlap": 4031,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/023_NAB_id_23_Facility_tr_4512_1st_16551.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/cpu_utilization_asg_misconfiguration.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 18049,
+    "standalone_len": 18050,
+    "offset": 1,
+    "overlap": 18049,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/024_NAB_id_24_Synthetic_tr_1007_1st_2787.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/art_daily_jumpsup.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 4031,
+    "standalone_len": 4032,
+    "offset": 1,
+    "overlap": 4031,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/025_NAB_id_25_WebService_tr_3958_1st_4614.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/Twitter_volume_FB.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 15832,
+    "standalone_len": 15833,
+    "offset": 1,
+    "overlap": 15832,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/026_NAB_id_26_Traffic_tr_624_1st_2261.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/speed_6005.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 2499,
+    "standalone_len": 2500,
+    "offset": 1,
+    "overlap": 2499,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/027_NAB_id_27_Facility_tr_757_1st_2582.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/elb_request_count_8c0756.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 3031,
+    "standalone_len": 4032,
+    "offset": 1001,
+    "overlap": 3031,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/028_NAB_id_28_Facility_tr_1007_1st_3447.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/ec2_cpu_utilization_24ae8d.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 4031,
+    "standalone_len": 4032,
+    "offset": 1,
+    "overlap": 4031,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/140_MSL_id_1_Sensor_tr_530_1st_630.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/C-2",
+    "standalone_col": 9,
+    "tsb_col": 0,
+    "tsb_len": 2430,
+    "standalone_len": 2815,
+    "offset": 363,
+    "overlap": 2430,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/141_MSL_id_2_Sensor_tr_500_1st_550.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/C-1",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 2264,
+    "standalone_len": 4422,
+    "offset": 2158,
+    "overlap": 2264,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/142_MSL_id_3_Sensor_tr_1525_1st_4575.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/P-10",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 6100,
+    "standalone_len": 10408,
+    "offset": 4308,
+    "overlap": 6100,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/143_MSL_id_4_Sensor_tr_980_1st_3550.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/F-5",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 3922,
+    "standalone_len": 6520,
+    "offset": 2598,
+    "overlap": 3922,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/145_MSL_id_6_Sensor_tr_530_1st_630.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/T-12",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 2430,
+    "standalone_len": 3575,
+    "offset": 1145,
+    "overlap": 2430,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/146_MSL_id_7_Sensor_tr_554_1st_1172.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/T-4",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 2217,
+    "standalone_len": 4489,
+    "offset": 2272,
+    "overlap": 2217,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/147_MSL_id_8_Sensor_tr_590_1st_690.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/T-13",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 2430,
+    "standalone_len": 3575,
+    "offset": 1145,
+    "overlap": 2430,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/148_MSL_id_9_Sensor_tr_883_1st_1238.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/P-11",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 3535,
+    "standalone_len": 7504,
+    "offset": 3969,
+    "overlap": 3535,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/178_SMD_id_1_Facility_tr_6000_1st_10609.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-7",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 24000,
+    "standalone_len": 57410,
+    "offset": 28705,
+    "overlap": 24000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/179_SMD_id_2_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 34,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/181_SMD_id_4_Facility_tr_5000_1st_15144.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-8",
+    "standalone_col": 27,
+    "tsb_col": 0,
+    "tsb_len": 20000,
+    "standalone_len": 57407,
+    "offset": 28703,
+    "overlap": 20000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/182_SMD_id_5_Facility_tr_7174_1st_21230.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-11",
+    "standalone_col": 18,
+    "tsb_col": 0,
+    "tsb_len": 28696,
+    "standalone_len": 57391,
+    "offset": 28695,
+    "overlap": 28696,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/183_SMD_id_6_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 21,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/185_SMD_id_8_Facility_tr_5000_1st_15144.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-8",
+    "standalone_col": 2,
+    "tsb_col": 0,
+    "tsb_len": 20000,
+    "standalone_len": 57407,
+    "offset": 28703,
+    "overlap": 20000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/186_SMD_id_9_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 14,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/187_SMD_id_10_Facility_tr_5000_1st_15849.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-1-1",
+    "standalone_col": 18,
+    "tsb_col": 0,
+    "tsb_len": 20000,
+    "standalone_len": 56958,
+    "offset": 28479,
+    "overlap": 20000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/189_SMD_id_12_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 13,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/191_SMD_id_14_Facility_tr_4596_1st_4696.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-1",
+    "standalone_col": 30,
+    "tsb_col": 0,
+    "tsb_len": 22700,
+    "standalone_len": 57400,
+    "offset": 34700,
+    "overlap": 22700,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/192_SMD_id_15_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/193_SMD_id_16_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 18,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/194_SMD_id_17_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 12,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/195_SMD_id_18_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 30,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/196_SMD_id_19_Facility_tr_7174_1st_21230.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-11",
+    "standalone_col": 30,
+    "tsb_col": 0,
+    "tsb_len": 28696,
+    "standalone_len": 57391,
+    "offset": 28695,
+    "overlap": 28696,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/197_SMD_id_20_Facility_tr_5000_1st_15144.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-8",
+    "standalone_col": 18,
+    "tsb_col": 0,
+    "tsb_len": 20000,
+    "standalone_len": 57407,
+    "offset": 28703,
+    "overlap": 20000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/198_SMD_id_21_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 9,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/199_SMD_id_22_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 15,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/200_SMD_id_23_Facility_tr_7174_1st_21230.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-11",
+    "standalone_col": 1,
+    "tsb_col": 0,
+    "tsb_len": 28696,
+    "standalone_len": 57391,
+    "offset": 28695,
+    "overlap": 28696,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/201_SMD_id_24_Facility_tr_7174_1st_21230.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-11",
+    "standalone_col": 19,
+    "tsb_col": 0,
+    "tsb_len": 28696,
+    "standalone_len": 57391,
+    "offset": 28695,
+    "overlap": 28696,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/202_SMD_id_25_Facility_tr_6250_1st_21230.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-11",
+    "standalone_col": 34,
+    "tsb_col": 0,
+    "tsb_len": 25000,
+    "standalone_len": 57391,
+    "offset": 28695,
+    "overlap": 25000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/203_SMD_id_26_Facility_tr_7174_1st_21230.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-11",
+    "standalone_col": 2,
+    "tsb_col": 0,
+    "tsb_len": 28696,
+    "standalone_len": 57391,
+    "offset": 28695,
+    "overlap": 28696,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/204_SMD_id_27_Facility_tr_5000_1st_15144.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-8",
+    "standalone_col": 1,
+    "tsb_col": 0,
+    "tsb_len": 20000,
+    "standalone_len": 57407,
+    "offset": 28703,
+    "overlap": 20000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/205_SMD_id_28_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 20,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/206_SMD_id_29_Facility_tr_6250_1st_21230.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-11",
+    "standalone_col": 21,
+    "tsb_col": 0,
+    "tsb_len": 25000,
+    "standalone_len": 57391,
+    "offset": 28695,
+    "overlap": 25000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/207_SMD_id_30_Facility_tr_7174_1st_21230.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-11",
+    "standalone_col": 3,
+    "tsb_col": 0,
+    "tsb_len": 28696,
+    "standalone_len": 57391,
+    "offset": 28695,
+    "overlap": 28696,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/208_SMD_id_31_Facility_tr_5000_1st_15144.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-8",
+    "standalone_col": 3,
+    "tsb_col": 0,
+    "tsb_len": 20000,
+    "standalone_len": 57407,
+    "offset": 28703,
+    "overlap": 20000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/209_SMD_id_32_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 11,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/210_SMD_id_33_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 27,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/211_SMD_id_34_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 1,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/212_SMD_id_35_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 25,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/213_SMD_id_36_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 3,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/214_SMD_id_37_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 35,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/215_SMD_id_38_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 23,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/225_MGAB_id_1_Synthetic_tr_25000_1st_38478.csv",
+   "source": "MGAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "mgab/10",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 100000,
+    "standalone_len": 100000,
+    "offset": 0,
+    "overlap": 100000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/226_MGAB_id_2_Synthetic_tr_20000_1st_45134.csv",
+   "source": "MGAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "mgab/8",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 80000,
+    "standalone_len": 100000,
+    "offset": 0,
+    "overlap": 80000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/227_MGAB_id_3_Synthetic_tr_25000_1st_44340.csv",
+   "source": "MGAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "mgab/6",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 100000,
+    "standalone_len": 100000,
+    "offset": 0,
+    "overlap": 100000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/228_MGAB_id_4_Synthetic_tr_25000_1st_38948.csv",
+   "source": "MGAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "mgab/9",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 100000,
+    "standalone_len": 100000,
+    "offset": 0,
+    "overlap": 100000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/229_MGAB_id_5_Synthetic_tr_25000_1st_33098.csv",
+   "source": "MGAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "mgab/2",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 100000,
+    "standalone_len": 100000,
+    "offset": 0,
+    "overlap": 100000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/230_MGAB_id_6_Synthetic_tr_25000_1st_42441.csv",
+   "source": "MGAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "mgab/5",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 100000,
+    "standalone_len": 100000,
+    "offset": 0,
+    "overlap": 100000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/231_MGAB_id_7_Synthetic_tr_25000_1st_35544.csv",
+   "source": "MGAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "mgab/7",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 100000,
+    "standalone_len": 100000,
+    "offset": 0,
+    "overlap": 100000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/232_MGAB_id_8_Synthetic_tr_25000_1st_32708.csv",
+   "source": "MGAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "mgab/1",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 100000,
+    "standalone_len": 100000,
+    "offset": 0,
+    "overlap": 100000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/233_MGAB_id_9_Synthetic_tr_25000_1st_41300.csv",
+   "source": "MGAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "mgab/4",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 100000,
+    "standalone_len": 100000,
+    "offset": 0,
+    "overlap": 100000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/303_UCR_id_1_Medical_tr_2499_1st_8000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/173",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 9998,
+    "standalone_len": 10001,
+    "offset": 0,
+    "overlap": 9998,
+    "equal_frac": 0.9944
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/304_UCR_id_2_Medical_tr_2499_1st_7000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/173",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 9998,
+    "standalone_len": 10001,
+    "offset": 0,
+    "overlap": 9998,
+    "equal_frac": 0.9949
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/305_UCR_id_3_Medical_tr_3000_1st_5948.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/21",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 12000,
+    "standalone_len": 12000,
+    "offset": 0,
+    "overlap": 12000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/306_UCR_id_4_Medical_tr_2507_1st_8500.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/69",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 10028,
+    "standalone_len": 10028,
+    "offset": 0,
+    "overlap": 10028,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/307_UCR_id_5_Facility_tr_29895_1st_39240.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/211",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 119580,
+    "standalone_len": 119580,
+    "offset": 0,
+    "overlap": 119580,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/308_UCR_id_6_Facility_tr_20000_1st_56600.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/2",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 80001,
+    "standalone_len": 80001,
+    "offset": 0,
+    "overlap": 80001,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/309_UCR_id_7_Medical_tr_3000_1st_5948.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/127",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 12000,
+    "standalone_len": 12000,
+    "offset": 0,
+    "overlap": 12000,
+    "equal_frac": 0.9928
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/310_UCR_id_8_HumanActivity_tr_2631_1st_8285.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/249",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 10524,
+    "standalone_len": 10524,
+    "offset": 0,
+    "overlap": 10524,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/311_UCR_id_9_HumanActivity_tr_16000_1st_38400.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/172",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 64000,
+    "standalone_len": 64000,
+    "offset": 0,
+    "overlap": 64000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/312_UCR_id_10_Facility_tr_19948_1st_52000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/1",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 79795,
+    "standalone_len": 79795,
+    "offset": 0,
+    "overlap": 79795,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/313_UCR_id_11_Sensor_tr_2827_1st_4711.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/160",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 11308,
+    "standalone_len": 11308,
+    "offset": 0,
+    "overlap": 11308,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/314_UCR_id_12_HumanActivity_tr_16250_1st_38500.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/59",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 65000,
+    "standalone_len": 65000,
+    "offset": 0,
+    "overlap": 65000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/315_UCR_id_13_HumanActivity_tr_16000_1st_33070.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/170",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 64000,
+    "standalone_len": 64000,
+    "offset": 0,
+    "overlap": 64000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/316_UCR_id_14_Sensor_tr_2833_1st_5988.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/156",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 11334,
+    "standalone_len": 11334,
+    "offset": 0,
+    "overlap": 11334,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/317_UCR_id_15_HumanActivity_tr_16000_1st_38400.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/64",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 64000,
+    "standalone_len": 64000,
+    "offset": 0,
+    "overlap": 64000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/318_UCR_id_16_Medical_tr_2499_1st_7000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/107",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 9998,
+    "standalone_len": 9998,
+    "offset": 0,
+    "overlap": 9998,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/319_UCR_id_17_Environment_tr_6166_1st_19280.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/151",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 24667,
+    "standalone_len": 24667,
+    "offset": 0,
+    "overlap": 24667,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/320_UCR_id_18_Medical_tr_2500_1st_7000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/65",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 10001,
+    "standalone_len": 10001,
+    "offset": 0,
+    "overlap": 10001,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/321_UCR_id_19_Medical_tr_1875_1st_4485.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/29",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7500,
+    "standalone_len": 7500,
+    "offset": 0,
+    "overlap": 7500,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/322_UCR_id_20_Facility_tr_7482_1st_24005.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/47",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29931,
+    "standalone_len": 29931,
+    "offset": 0,
+    "overlap": 29931,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/323_UCR_id_21_HumanActivity_tr_48812_1st_128430.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/190",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 195250,
+    "standalone_len": 195250,
+    "offset": 0,
+    "overlap": 195250,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/324_UCR_id_22_Medical_tr_1875_1st_5865.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/143",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7501,
+    "standalone_len": 7501,
+    "offset": 0,
+    "overlap": 7501,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/325_UCR_id_23_Medical_tr_3000_1st_6168.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/127",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 12000,
+    "standalone_len": 12000,
+    "offset": 0,
+    "overlap": 12000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/326_UCR_id_24_Medical_tr_1875_1st_4187.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/135",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7501,
+    "standalone_len": 7501,
+    "offset": 0,
+    "overlap": 7501,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/327_UCR_id_25_Medical_tr_15000_1st_51370.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/195",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 60000,
+    "standalone_len": 60000,
+    "offset": 0,
+    "overlap": 60000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/328_UCR_id_26_Medical_tr_1913_1st_3474.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/142",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7654,
+    "standalone_len": 7654,
+    "offset": 0,
+    "overlap": 7654,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/329_UCR_id_27_Medical_tr_7500_1st_17210.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/100",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30001,
+    "standalone_len": 30001,
+    "offset": 0,
+    "overlap": 30001,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/330_UCR_id_28_Facility_tr_7482_1st_23405.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/153",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29931,
+    "standalone_len": 29931,
+    "offset": 0,
+    "overlap": 29931,
+    "equal_frac": 0.9907
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/332_UCR_id_30_Facility_tr_13750_1st_52600.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/180",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 55000,
+    "standalone_len": 55000,
+    "offset": 0,
+    "overlap": 55000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/333_UCR_id_31_Facility_tr_7500_1st_13400.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/183",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/334_UCR_id_32_HumanActivity_tr_1671_1st_2764.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/161",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 6684,
+    "standalone_len": 6684,
+    "offset": 0,
+    "overlap": 6684,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/335_UCR_id_33_Medical_tr_1875_1st_4526.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/132",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7501,
+    "standalone_len": 7501,
+    "offset": 0,
+    "overlap": 7501,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/336_UCR_id_34_Facility_tr_32191_1st_124159.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/90",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 128767,
+    "standalone_len": 128767,
+    "offset": 0,
+    "overlap": 128767,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/337_UCR_id_35_HumanActivity_tr_50000_1st_110260.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/78",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 200000,
+    "standalone_len": 200000,
+    "offset": 0,
+    "overlap": 200000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/338_UCR_id_36_Facility_tr_9000_1st_12400.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/182",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 36001,
+    "standalone_len": 36001,
+    "offset": 0,
+    "overlap": 36001,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/339_UCR_id_37_Sensor_tr_2750_1st_5400.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/112",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 11000,
+    "standalone_len": 11000,
+    "offset": 0,
+    "overlap": 11000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/340_UCR_id_38_Facility_tr_32500_1st_114283.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/89",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 130001,
+    "standalone_len": 130001,
+    "offset": 0,
+    "overlap": 130001,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/341_UCR_id_39_HumanActivity_tr_48812_1st_128430.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/82",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 195250,
+    "standalone_len": 195250,
+    "offset": 0,
+    "overlap": 195250,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/342_UCR_id_40_Medical_tr_7500_1st_17000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/121",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 0.9936
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/343_UCR_id_41_Facility_tr_14030_1st_52600.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/70",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 56123,
+    "standalone_len": 56123,
+    "offset": 0,
+    "overlap": 56123,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/344_UCR_id_42_Sensor_tr_2851_1st_5365.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/49",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 11406,
+    "standalone_len": 11406,
+    "offset": 0,
+    "overlap": 11406,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/345_UCR_id_43_Facility_tr_25000_1st_44630.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/242",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 100000,
+    "standalone_len": 286667,
+    "offset": 60000,
+    "overlap": 100000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/346_UCR_id_44_Medical_tr_7456_1st_17390.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/41",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29826,
+    "standalone_len": 29826,
+    "offset": 0,
+    "overlap": 29826,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/347_UCR_id_45_Sensor_tr_2851_1st_5365.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/157",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 11406,
+    "standalone_len": 11406,
+    "offset": 0,
+    "overlap": 11406,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/348_UCR_id_46_Facility_tr_9000_1st_12400.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/74",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 36001,
+    "standalone_len": 36001,
+    "offset": 0,
+    "overlap": 36001,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/349_UCR_id_47_Facility_tr_29954_1st_74900.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/210",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 119819,
+    "standalone_len": 119819,
+    "offset": 0,
+    "overlap": 119819,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/350_UCR_id_48_Facility_tr_7482_1st_23405.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/46",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29931,
+    "standalone_len": 29931,
+    "offset": 0,
+    "overlap": 29931,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/351_UCR_id_49_Medical_tr_7464_1st_12190.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/150",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29859,
+    "standalone_len": 29859,
+    "offset": 0,
+    "overlap": 29859,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/352_UCR_id_50_HumanActivity_tr_48750_1st_110800.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/123",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 195000,
+    "standalone_len": 200000,
+    "offset": 0,
+    "overlap": 195000,
+    "equal_frac": 0.9985
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/353_UCR_id_51_Medical_tr_1875_1st_3198.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/28",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7500,
+    "standalone_len": 7500,
+    "offset": 0,
+    "overlap": 7500,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/354_UCR_id_52_Facility_tr_7482_1st_18485.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/152",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29931,
+    "standalone_len": 29931,
+    "offset": 0,
+    "overlap": 29931,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/355_UCR_id_53_HumanActivity_tr_48750_1st_143411.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/83",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 195000,
+    "standalone_len": 195000,
+    "offset": 0,
+    "overlap": 195000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/356_UCR_id_54_Medical_tr_7500_1st_16000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/13",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/357_UCR_id_55_Facility_tr_12500_1st_46600.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/109",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 50000,
+    "standalone_len": 79795,
+    "offset": 0,
+    "overlap": 50000,
+    "equal_frac": 0.994
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/358_UCR_id_56_Facility_tr_10500_1st_29080.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/206",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 42000,
+    "standalone_len": 42000,
+    "offset": 0,
+    "overlap": 42000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/359_UCR_id_57_Medical_tr_1913_1st_3474.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/34",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7654,
+    "standalone_len": 7654,
+    "offset": 0,
+    "overlap": 7654,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/360_UCR_id_58_Facility_tr_14030_1st_52600.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/178",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 56123,
+    "standalone_len": 56123,
+    "offset": 0,
+    "overlap": 56123,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/361_UCR_id_59_Medical_tr_3000_1st_7175.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/128",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 12000,
+    "standalone_len": 12000,
+    "offset": 0,
+    "overlap": 12000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/362_UCR_id_60_HumanActivity_tr_16000_1st_31200.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/63",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 64000,
+    "standalone_len": 64000,
+    "offset": 0,
+    "overlap": 64000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/363_UCR_id_61_Medical_tr_7500_1st_16000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/121",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/364_UCR_id_62_Sensor_tr_2833_1st_5988.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/48",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 11334,
+    "standalone_len": 11334,
+    "offset": 0,
+    "overlap": 11334,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/365_UCR_id_63_Facility_tr_50000_1st_210720.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/213",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 299940,
+    "standalone_len": 300000,
+    "offset": 60,
+    "overlap": 299940,
+    "equal_frac": 0.9963
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/366_UCR_id_64_Medical_tr_2507_1st_8500.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/177",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 10028,
+    "standalone_len": 10028,
+    "offset": 0,
+    "overlap": 10028,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/367_UCR_id_65_Medical_tr_9567_1st_16000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/104",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 38269,
+    "standalone_len": 38269,
+    "offset": 0,
+    "overlap": 38269,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/368_UCR_id_66_Facility_tr_50000_1st_125720.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/214",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 299690,
+    "standalone_len": 299690,
+    "offset": 0,
+    "overlap": 299690,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/369_UCR_id_67_Sensor_tr_2750_1st_5400.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/4",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 11000,
+    "standalone_len": 11000,
+    "offset": 0,
+    "overlap": 11000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/370_UCR_id_68_Medical_tr_9625_1st_12240.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/58",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 38501,
+    "standalone_len": 38501,
+    "offset": 0,
+    "overlap": 38501,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/371_UCR_id_69_Medical_tr_1853_1st_6200.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/141",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7415,
+    "standalone_len": 7415,
+    "offset": 0,
+    "overlap": 7415,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/372_UCR_id_70_Medical_tr_7500_1st_17000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/121",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 0.9936
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/373_UCR_id_71_Sensor_tr_2827_1st_5988.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/50",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 11308,
+    "standalone_len": 11308,
+    "offset": 0,
+    "overlap": 11308,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/374_UCR_id_72_Medical_tr_2500_1st_7000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/173",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 10001,
+    "standalone_len": 10001,
+    "offset": 0,
+    "overlap": 10001,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/375_UCR_id_73_Medical_tr_47500_1st_123000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/226",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 190001,
+    "standalone_len": 190001,
+    "offset": 0,
+    "overlap": 190001,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/376_UCR_id_74_Medical_tr_7500_1st_17210.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/145",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30001,
+    "standalone_len": 30001,
+    "offset": 0,
+    "overlap": 30001,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/377_UCR_id_75_Medical_tr_1875_1st_6599.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/36",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7501,
+    "standalone_len": 7501,
+    "offset": 0,
+    "overlap": 7501,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/378_UCR_id_76_Medical_tr_9594_1st_11111.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/163",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 38379,
+    "standalone_len": 38501,
+    "offset": 122,
+    "overlap": 38379,
+    "equal_frac": 0.9935
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/379_UCR_id_77_Facility_tr_32191_1st_124159.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/197",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 128767,
+    "standalone_len": 130001,
+    "offset": 0,
+    "overlap": 128767,
+    "equal_frac": 0.9929
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/380_UCR_id_78_Medical_tr_1830_1st_4675.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/32",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7321,
+    "standalone_len": 7321,
+    "offset": 0,
+    "overlap": 7321,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/381_UCR_id_79_HumanActivity_tr_16000_1st_31200.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/106",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 64000,
+    "standalone_len": 64000,
+    "offset": 0,
+    "overlap": 64000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/382_UCR_id_80_Medical_tr_7500_1st_11800.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/11",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/383_UCR_id_81_Medical_tr_1875_1st_3198.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/136",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7500,
+    "standalone_len": 7500,
+    "offset": 0,
+    "overlap": 7500,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/385_UCR_id_83_Environment_tr_2046_1st_6006.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/10",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8184,
+    "standalone_len": 8184,
+    "offset": 0,
+    "overlap": 8184,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/386_UCR_id_84_Environment_tr_2046_1st_5703.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/6",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8184,
+    "standalone_len": 8184,
+    "offset": 0,
+    "overlap": 8184,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/387_UCR_id_85_Environment_tr_2046_1st_5549.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/113",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8184,
+    "standalone_len": 8184,
+    "offset": 0,
+    "overlap": 8184,
+    "equal_frac": 0.9939
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/388_UCR_id_86_Facility_tr_17500_1st_23355.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/243",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 70001,
+    "standalone_len": 250001,
+    "offset": 180000,
+    "overlap": 70001,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/389_UCR_id_87_Facility_tr_7482_1st_18485.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/44",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29931,
+    "standalone_len": 29931,
+    "offset": 0,
+    "overlap": 29931,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/390_UCR_id_88_Medical_tr_7500_1st_17000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/14",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/391_UCR_id_89_Medical_tr_1875_1st_5759.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/31",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7500,
+    "standalone_len": 7500,
+    "offset": 0,
+    "overlap": 7500,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/392_UCR_id_90_HumanActivity_tr_48750_1st_130700.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/123",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 195000,
+    "standalone_len": 200000,
+    "offset": 0,
+    "overlap": 195000,
+    "equal_frac": 0.9904
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/393_UCR_id_91_Environment_tr_2046_1st_4852.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/113",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8184,
+    "standalone_len": 8184,
+    "offset": 0,
+    "overlap": 8184,
+    "equal_frac": 0.9939
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/394_UCR_id_92_Medical_tr_9967_1st_28995.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/204",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 39870,
+    "standalone_len": 41999,
+    "offset": 2129,
+    "overlap": 39870,
+    "equal_frac": 0.9959
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/395_UCR_id_93_Medical_tr_7516_1st_17390.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/148",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30066,
+    "standalone_len": 30066,
+    "offset": 0,
+    "overlap": 30066,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/396_UCR_id_94_Medical_tr_1875_1st_5607.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/25",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7501,
+    "standalone_len": 7501,
+    "offset": 0,
+    "overlap": 7501,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/397_UCR_id_95_Medical_tr_1830_1st_4675.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/140",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7321,
+    "standalone_len": 7321,
+    "offset": 0,
+    "overlap": 7321,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/398_UCR_id_96_Medical_tr_1913_1st_3474.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/99",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7654,
+    "standalone_len": 7654,
+    "offset": 0,
+    "overlap": 7654,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/399_UCR_id_97_Facility_tr_19948_1st_52000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/109",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 79795,
+    "standalone_len": 79795,
+    "offset": 0,
+    "overlap": 79795,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/400_UCR_id_98_Environment_tr_2046_1st_5391.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/113",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8184,
+    "standalone_len": 8184,
+    "offset": 0,
+    "overlap": 8184,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/401_UCR_id_99_HumanActivity_tr_1671_1st_5920.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/162",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 6684,
+    "standalone_len": 6684,
+    "offset": 0,
+    "overlap": 6684,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/402_UCR_id_100_Medical_tr_7500_1st_19510.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/230",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 59000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/403_UCR_id_101_Medical_tr_1875_1st_4187.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/27",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7501,
+    "standalone_len": 7501,
+    "offset": 0,
+    "overlap": 7501,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/404_UCR_id_102_Facility_tr_13750_1st_52600.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/71",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 55000,
+    "standalone_len": 55000,
+    "offset": 0,
+    "overlap": 55000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/405_UCR_id_103_Sensor_tr_2827_1st_5988.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/158",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 11308,
+    "standalone_len": 11308,
+    "offset": 0,
+    "overlap": 11308,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/406_UCR_id_104_Facility_tr_20000_1st_67950.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/194",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 80000,
+    "standalone_len": 80000,
+    "offset": 0,
+    "overlap": 80000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/407_UCR_id_105_Medical_tr_7500_1st_16900.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/96",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/408_UCR_id_106_Medical_tr_9594_1st_11111.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/56",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 38379,
+    "standalone_len": 38379,
+    "offset": 0,
+    "overlap": 38379,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/409_UCR_id_107_Facility_tr_20000_1st_67950.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/86",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 80000,
+    "standalone_len": 80000,
+    "offset": 0,
+    "overlap": 80000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/410_UCR_id_108_Medical_tr_1875_1st_4187.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/138",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7500,
+    "standalone_len": 7500,
+    "offset": 0,
+    "overlap": 7500,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/411_UCR_id_109_Environment_tr_2046_1st_4852.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/9",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8184,
+    "standalone_len": 8184,
+    "offset": 0,
+    "overlap": 8184,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/412_UCR_id_110_Medical_tr_7500_1st_16900.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/121",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 0.9909
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/413_UCR_id_111_Facility_tr_12500_1st_46600.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/3",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 50000,
+    "standalone_len": 80000,
+    "offset": 0,
+    "overlap": 50000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/414_UCR_id_112_HumanActivity_tr_48750_1st_143411.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/123",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 195000,
+    "standalone_len": 200000,
+    "offset": 0,
+    "overlap": 195000,
+    "equal_frac": 0.9979
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/415_UCR_id_113_Medical_tr_3000_1st_8612.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/23",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 12000,
+    "standalone_len": 12000,
+    "offset": 0,
+    "overlap": 12000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/416_UCR_id_114_Medical_tr_50000_1st_91200.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/222",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 211502,
+    "standalone_len": 211502,
+    "offset": 0,
+    "overlap": 211502,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/417_UCR_id_115_Sensor_tr_2750_1st_5400.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/94",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 11000,
+    "standalone_len": 11000,
+    "offset": 0,
+    "overlap": 11000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/418_UCR_id_116_Facility_tr_10000_1st_35774.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/85",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 40000,
+    "standalone_len": 40000,
+    "offset": 0,
+    "overlap": 40000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/419_UCR_id_117_Facility_tr_3000_1st_6168.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/19",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 12000,
+    "standalone_len": 12000,
+    "offset": 0,
+    "overlap": 12000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/420_UCR_id_118_Facility_tr_13750_1st_52600.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/179",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 55000,
+    "standalone_len": 55000,
+    "offset": 0,
+    "overlap": 55000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/421_UCR_id_119_HumanActivity_tr_48750_1st_130700.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/76",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 195000,
+    "standalone_len": 195000,
+    "offset": 0,
+    "overlap": 195000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/422_UCR_id_120_Facility_tr_50000_1st_150720.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/214",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 299690,
+    "standalone_len": 299690,
+    "offset": 0,
+    "overlap": 299690,
+    "equal_frac": 0.9957
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/423_UCR_id_121_Facility_tr_13750_1st_52600.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/72",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 55000,
+    "standalone_len": 55000,
+    "offset": 0,
+    "overlap": 55000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/424_UCR_id_122_Medical_tr_7464_1st_12190.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/42",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29859,
+    "standalone_len": 29859,
+    "offset": 0,
+    "overlap": 29859,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/425_UCR_id_123_Medical_tr_16700_1st_16800.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/123",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 200000,
+    "standalone_len": 200000,
+    "offset": 0,
+    "overlap": 200000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/426_UCR_id_124_Sensor_tr_2827_1st_4711.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/103",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 11308,
+    "standalone_len": 11308,
+    "offset": 0,
+    "overlap": 11308,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/427_UCR_id_125_Medical_tr_10403_1st_10995.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/203",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 41612,
+    "standalone_len": 41612,
+    "offset": 0,
+    "overlap": 41612,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/428_UCR_id_126_Medical_tr_7487_1st_27862.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/38",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29950,
+    "standalone_len": 29950,
+    "offset": 0,
+    "overlap": 29950,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/429_UCR_id_127_Medical_tr_14825_1st_29000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/227",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 59302,
+    "standalone_len": 59302,
+    "offset": 0,
+    "overlap": 59302,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/430_UCR_id_128_HumanActivity_tr_12500_1st_46500.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/60",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 50000,
+    "standalone_len": 65000,
+    "offset": 0,
+    "overlap": 50000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/431_UCR_id_129_Facility_tr_32500_1st_114283.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/197",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 130001,
+    "standalone_len": 130001,
+    "offset": 0,
+    "overlap": 130001,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/432_UCR_id_130_Facility_tr_23000_1st_26970.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/209",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 92000,
+    "standalone_len": 92000,
+    "offset": 0,
+    "overlap": 92000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/433_UCR_id_131_Facility_tr_50000_1st_106720.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/215",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 299990,
+    "standalone_len": 299990,
+    "offset": 0,
+    "overlap": 299990,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/434_UCR_id_132_Medical_tr_14750_1st_57530.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/231",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 59000,
+    "standalone_len": 59000,
+    "offset": 0,
+    "overlap": 59000,
+    "equal_frac": 0.9913
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/435_UCR_id_133_Medical_tr_14750_1st_47830.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/228",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 59000,
+    "standalone_len": 59000,
+    "offset": 0,
+    "overlap": 59000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/436_UCR_id_134_Medical_tr_1875_1st_4526.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/24",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7501,
+    "standalone_len": 7501,
+    "offset": 0,
+    "overlap": 7501,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/437_UCR_id_135_Medical_tr_2499_1st_8000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/66",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 9998,
+    "standalone_len": 9998,
+    "offset": 0,
+    "overlap": 9998,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/438_UCR_id_136_Medical_tr_14750_1st_57960.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/229",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 59000,
+    "standalone_len": 59000,
+    "offset": 0,
+    "overlap": 59000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/439_UCR_id_137_HumanActivity_tr_48750_1st_110800.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/77",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 195000,
+    "standalone_len": 195000,
+    "offset": 0,
+    "overlap": 195000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/440_UCR_id_138_Medical_tr_16700_1st_16800.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/15",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 200000,
+    "standalone_len": 200000,
+    "offset": 0,
+    "overlap": 200000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/441_UCR_id_139_Facility_tr_7500_1st_13400.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/75",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/442_UCR_id_140_Medical_tr_1875_1st_4187.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/98",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7501,
+    "standalone_len": 7501,
+    "offset": 0,
+    "overlap": 7501,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/443_UCR_id_141_Medical_tr_7456_1st_17390.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/149",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29826,
+    "standalone_len": 29826,
+    "offset": 0,
+    "overlap": 29826,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/444_UCR_id_142_Medical_tr_10336_1st_17001.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/201",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 41347,
+    "standalone_len": 41347,
+    "offset": 0,
+    "overlap": 41347,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/445_UCR_id_143_Environment_tr_6166_1st_19280.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/43",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 24667,
+    "standalone_len": 24667,
+    "offset": 0,
+    "overlap": 24667,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/446_UCR_id_144_Medical_tr_7500_1st_17000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/17",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/447_UCR_id_145_Medical_tr_9625_1st_12240.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/163",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 38501,
+    "standalone_len": 38501,
+    "offset": 0,
+    "overlap": 38501,
+    "equal_frac": 0.9943
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/448_UCR_id_146_Facility_tr_7482_1st_23357.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/45",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29931,
+    "standalone_len": 29931,
+    "offset": 0,
+    "overlap": 29931,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/449_UCR_id_147_Sensor_tr_2847_1st_9330.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/51",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 11388,
+    "standalone_len": 11388,
+    "offset": 0,
+    "overlap": 11388,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/450_UCR_id_148_Medical_tr_7500_1st_16900.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/16",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/451_UCR_id_149_Medical_tr_3000_1st_7175.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/20",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 12000,
+    "standalone_len": 12000,
+    "offset": 0,
+    "overlap": 12000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/452_UCR_id_150_Facility_tr_10000_1st_35774.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/192",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 40000,
+    "standalone_len": 40000,
+    "offset": 0,
+    "overlap": 40000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/453_UCR_id_151_Facility_tr_32000_1st_67995.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/92",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 128001,
+    "standalone_len": 128001,
+    "offset": 0,
+    "overlap": 128001,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/454_UCR_id_152_Medical_tr_9625_1st_20950.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/55",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 38501,
+    "standalone_len": 38501,
+    "offset": 0,
+    "overlap": 38501,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/455_UCR_id_153_Facility_tr_50000_1st_163632.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/215",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 298340,
+    "standalone_len": 299990,
+    "offset": 1650,
+    "overlap": 298340,
+    "equal_frac": 0.9937
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/456_UCR_id_154_Facility_tr_22500_1st_72150.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/73",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 90000,
+    "standalone_len": 90000,
+    "offset": 0,
+    "overlap": 90000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/457_UCR_id_155_Medical_tr_49999_1st_143000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/225",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 199999,
+    "standalone_len": 199999,
+    "offset": 0,
+    "overlap": 199999,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/458_UCR_id_156_Facility_tr_20000_1st_56600.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/110",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 80001,
+    "standalone_len": 80001,
+    "offset": 0,
+    "overlap": 80001,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/459_UCR_id_157_HumanActivity_tr_50000_1st_110260.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/123",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 200000,
+    "standalone_len": 200000,
+    "offset": 0,
+    "overlap": 200000,
+    "equal_frac": 0.9958
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/460_UCR_id_158_Medical_tr_7487_1st_27862.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/146",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29950,
+    "standalone_len": 29950,
+    "offset": 0,
+    "overlap": 29950,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/461_UCR_id_159_Medical_tr_45096_1st_131200.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/223",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 180386,
+    "standalone_len": 180386,
+    "offset": 0,
+    "overlap": 180386,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/462_UCR_id_160_Medical_tr_1853_1st_6200.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/33",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7415,
+    "standalone_len": 7415,
+    "offset": 0,
+    "overlap": 7415,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/463_UCR_id_161_Environment_tr_2046_1st_6006.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/113",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8184,
+    "standalone_len": 8184,
+    "offset": 0,
+    "overlap": 8184,
+    "equal_frac": 0.9939
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/464_UCR_id_162_Medical_tr_7487_1st_16390.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/39",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29950,
+    "standalone_len": 29950,
+    "offset": 0,
+    "overlap": 29950,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/465_UCR_id_163_HumanActivity_tr_1671_1st_5920.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/54",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 6684,
+    "standalone_len": 6684,
+    "offset": 0,
+    "overlap": 6684,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/466_UCR_id_164_Medical_tr_1900_1st_5684.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/26",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7601,
+    "standalone_len": 7601,
+    "offset": 0,
+    "overlap": 7601,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/467_UCR_id_165_Environment_tr_6166_1st_19280.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/102",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 24667,
+    "standalone_len": 24667,
+    "offset": 0,
+    "overlap": 24667,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/468_UCR_id_166_Facility_tr_10000_1st_35774.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/84",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 40000,
+    "standalone_len": 40000,
+    "offset": 0,
+    "overlap": 40000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/469_UCR_id_167_Medical_tr_1875_1st_4187.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/30",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7500,
+    "standalone_len": 7500,
+    "offset": 0,
+    "overlap": 7500,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/470_UCR_id_168_Medical_tr_10447_1st_10998.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/202",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 41790,
+    "standalone_len": 41790,
+    "offset": 0,
+    "overlap": 41790,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/471_UCR_id_169_Facility_tr_10000_1st_35774.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/193",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 40000,
+    "standalone_len": 40000,
+    "offset": 0,
+    "overlap": 40000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/472_UCR_id_170_Facility_tr_32000_1st_67995.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/197",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 128001,
+    "standalone_len": 130001,
+    "offset": 0,
+    "overlap": 128001,
+    "equal_frac": 0.9995
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/473_UCR_id_171_HumanActivity_tr_2617_1st_7290.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/250",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 10468,
+    "standalone_len": 10468,
+    "offset": 0,
+    "overlap": 10468,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/474_UCR_id_172_Environment_tr_2046_1st_6520.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/7",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8184,
+    "standalone_len": 8184,
+    "offset": 0,
+    "overlap": 8184,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/475_UCR_id_173_Medical_tr_3000_1st_8612.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/131",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 12000,
+    "standalone_len": 12000,
+    "offset": 0,
+    "overlap": 12000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/476_UCR_id_174_Facility_tr_50000_1st_64632.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/213",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 299840,
+    "standalone_len": 300000,
+    "offset": 160,
+    "overlap": 299840,
+    "equal_frac": 0.9978
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/477_UCR_id_175_Medical_tr_7500_1st_17000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/121",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 0.9937
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/478_UCR_id_176_Medical_tr_7500_1st_17210.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/37",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30001,
+    "standalone_len": 30001,
+    "offset": 0,
+    "overlap": 30001,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/479_UCR_id_177_Medical_tr_2000_1st_7000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/67",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8000,
+    "standalone_len": 9998,
+    "offset": 0,
+    "overlap": 8000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/480_UCR_id_178_Facility_tr_50000_1st_160720.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/216",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 299890,
+    "standalone_len": 299890,
+    "offset": 0,
+    "overlap": 299890,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/481_UCR_id_179_Medical_tr_1900_1st_5684.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/134",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7601,
+    "standalone_len": 7601,
+    "offset": 0,
+    "overlap": 7601,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/482_UCR_id_180_Medical_tr_7500_1st_16000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/120",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/483_UCR_id_181_Medical_tr_2499_1st_6508.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/68",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 9998,
+    "standalone_len": 9998,
+    "offset": 0,
+    "overlap": 9998,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/484_UCR_id_182_Medical_tr_1875_1st_5759.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/139",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7500,
+    "standalone_len": 7500,
+    "offset": 0,
+    "overlap": 7500,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/485_UCR_id_183_Medical_tr_7516_1st_17390.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/40",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30066,
+    "standalone_len": 30066,
+    "offset": 0,
+    "overlap": 30066,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/486_UCR_id_184_Medical_tr_1875_1st_5607.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/132",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7501,
+    "standalone_len": 7501,
+    "offset": 0,
+    "overlap": 7501,
+    "equal_frac": 0.99
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/487_UCR_id_185_Medical_tr_49938_1st_191200.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/224",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 199753,
+    "standalone_len": 199753,
+    "offset": 0,
+    "overlap": 199753,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/488_UCR_id_186_Medical_tr_7500_1st_16000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/12",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/489_UCR_id_187_Medical_tr_1875_1st_4485.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/137",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7500,
+    "standalone_len": 7500,
+    "offset": 0,
+    "overlap": 7500,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/490_UCR_id_188_Medical_tr_14750_1st_47530.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/231",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 59000,
+    "standalone_len": 59000,
+    "offset": 0,
+    "overlap": 59000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/491_UCR_id_189_Facility_tr_32372_1st_114000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/197",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 129489,
+    "standalone_len": 130001,
+    "offset": 0,
+    "overlap": 129489,
+    "equal_frac": 0.997
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/492_UCR_id_190_HumanActivity_tr_12500_1st_46500.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/168",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 50000,
+    "standalone_len": 65000,
+    "offset": 0,
+    "overlap": 50000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/493_UCR_id_191_Sensor_tr_2847_1st_9330.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/159",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 11388,
+    "standalone_len": 11388,
+    "offset": 0,
+    "overlap": 11388,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/494_UCR_id_192_Facility_tr_22500_1st_72150.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/181",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 90000,
+    "standalone_len": 90000,
+    "offset": 0,
+    "overlap": 90000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/495_UCR_id_193_Environment_tr_2046_1st_6520.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/113",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8184,
+    "standalone_len": 8184,
+    "offset": 0,
+    "overlap": 8184,
+    "equal_frac": 0.9968
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/496_UCR_id_194_Environment_tr_2046_1st_5391.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/5",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8184,
+    "standalone_len": 8184,
+    "offset": 0,
+    "overlap": 8184,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/497_UCR_id_195_Facility_tr_32372_1st_114000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/91",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 129489,
+    "standalone_len": 129489,
+    "offset": 0,
+    "overlap": 129489,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/498_UCR_id_196_Medical_tr_15000_1st_51370.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/87",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 60000,
+    "standalone_len": 60000,
+    "offset": 0,
+    "overlap": 60000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/499_UCR_id_197_Environment_tr_2046_1st_5703.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/113",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8184,
+    "standalone_len": 8184,
+    "offset": 0,
+    "overlap": 8184,
+    "equal_frac": 0.9971
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/500_UCR_id_198_Facility_tr_7482_1st_23357.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/153",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29931,
+    "standalone_len": 29931,
+    "offset": 0,
+    "overlap": 29931,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/501_UCR_id_199_Facility_tr_7482_1st_29480.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/153",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29931,
+    "standalone_len": 29931,
+    "offset": 0,
+    "overlap": 29931,
+    "equal_frac": 0.9906
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/502_UCR_id_200_Medical_tr_7487_1st_16390.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/146",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29950,
+    "standalone_len": 29950,
+    "offset": 0,
+    "overlap": 29950,
+    "equal_frac": 0.9968
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/504_UCR_id_202_Environment_tr_2046_1st_5549.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/8",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8184,
+    "standalone_len": 8184,
+    "offset": 0,
+    "overlap": 8184,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/505_UCR_id_203_HumanActivity_tr_16000_1st_33070.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/62",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 64000,
+    "standalone_len": 64000,
+    "offset": 0,
+    "overlap": 64000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/506_UCR_id_204_Environment_tr_2046_1st_5549.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/95",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8184,
+    "standalone_len": 8184,
+    "offset": 0,
+    "overlap": 8184,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/507_UCR_id_205_HumanActivity_tr_16000_1st_31200.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/171",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 64000,
+    "standalone_len": 64000,
+    "offset": 0,
+    "overlap": 64000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/508_UCR_id_206_Medical_tr_9567_1st_16000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/57",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 38269,
+    "standalone_len": 38269,
+    "offset": 0,
+    "overlap": 38269,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/509_UCR_id_207_Medical_tr_1875_1st_6599.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/144",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7501,
+    "standalone_len": 7501,
+    "offset": 0,
+    "overlap": 7501,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/510_UCR_id_208_Facility_tr_50000_1st_126920.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/213",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 300000,
+    "standalone_len": 300000,
+    "offset": 0,
+    "overlap": 300000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/511_UCR_id_209_Medical_tr_7500_1st_11800.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/119",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/512_UCR_id_210_HumanActivity_tr_1671_1st_2764.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/53",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 6684,
+    "standalone_len": 6684,
+    "offset": 0,
+    "overlap": 6684,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/513_UCR_id_211_Medical_tr_9967_1st_26929.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/207",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 39870,
+    "standalone_len": 39870,
+    "offset": 0,
+    "overlap": 39870,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/514_UCR_id_212_Medical_tr_2499_1st_6508.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/173",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 9998,
+    "standalone_len": 10001,
+    "offset": 0,
+    "overlap": 9998,
+    "equal_frac": 0.9919
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/515_UCR_id_213_Medical_tr_10499_1st_15000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/204",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 41999,
+    "standalone_len": 41999,
+    "offset": 0,
+    "overlap": 41999,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/516_UCR_id_214_HumanActivity_tr_2108_1st_4702.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/248",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8432,
+    "standalone_len": 8432,
+    "offset": 0,
+    "overlap": 8432,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/517_UCR_id_215_Facility_tr_7482_1st_24005.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/154",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 29931,
+    "standalone_len": 29931,
+    "offset": 0,
+    "overlap": 29931,
+    "equal_frac": 0.9951
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/518_UCR_id_216_Medical_tr_9625_1st_20950.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/163",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 38501,
+    "standalone_len": 38501,
+    "offset": 0,
+    "overlap": 38501,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/519_UCR_id_217_Medical_tr_7516_1st_17390.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/101",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30066,
+    "standalone_len": 30066,
+    "offset": 0,
+    "overlap": 30066,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/520_UCR_id_218_Medical_tr_9567_1st_16000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/163",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 38269,
+    "standalone_len": 38501,
+    "offset": 232,
+    "overlap": 38269,
+    "equal_frac": 0.9926
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/521_UCR_id_219_Facility_tr_3000_1st_6527.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/22",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 12000,
+    "standalone_len": 12000,
+    "offset": 0,
+    "overlap": 12000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/522_UCR_id_220_Medical_tr_10217_1st_27929.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/208",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 40870,
+    "standalone_len": 40870,
+    "offset": 0,
+    "overlap": 40870,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/523_UCR_id_221_Facility_tr_3000_1st_6527.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/130",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 12000,
+    "standalone_len": 12000,
+    "offset": 0,
+    "overlap": 12000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/524_UCR_id_222_Medical_tr_1875_1st_5865.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/35",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7501,
+    "standalone_len": 7501,
+    "offset": 0,
+    "overlap": 7501,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/525_UCR_id_223_Facility_tr_50000_1st_250720.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/220",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 299790,
+    "standalone_len": 299790,
+    "offset": 0,
+    "overlap": 299790,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/526_UCR_id_224_Sensor_tr_2827_1st_4711.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/52",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 11308,
+    "standalone_len": 11308,
+    "offset": 0,
+    "overlap": 11308,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/527_UCR_id_225_Medical_tr_3000_1st_5948.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/97",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 12000,
+    "standalone_len": 12000,
+    "offset": 0,
+    "overlap": 12000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/528_UCR_id_226_Medical_tr_7500_1st_17000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/18",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 30000,
+    "standalone_len": 30000,
+    "offset": 0,
+    "overlap": 30000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/529_UCR_id_227_Facility_tr_19948_1st_52000.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/93",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 79795,
+    "standalone_len": 79795,
+    "offset": 0,
+    "overlap": 79795,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/530_UCR_id_228_HumanActivity_tr_16250_1st_38500.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/167",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 65000,
+    "standalone_len": 65000,
+    "offset": 0,
+    "overlap": 65000,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/532_SMAP_id_2_Sensor_tr_2075_1st_5550.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/E-9",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8302,
+    "standalone_len": 11182,
+    "offset": 2880,
+    "overlap": 8302,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/533_SMAP_id_3_Sensor_tr_2052_1st_5300.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/P-2",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8209,
+    "standalone_len": 11030,
+    "offset": 2821,
+    "overlap": 8209,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/535_SMAP_id_5_Sensor_tr_1113_1st_1890.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/A-6",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 4453,
+    "standalone_len": 5135,
+    "offset": 682,
+    "overlap": 4453,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/536_SMAP_id_6_Sensor_tr_2160_1st_5600.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/G-6",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8640,
+    "standalone_len": 11521,
+    "offset": 2881,
+    "overlap": 8640,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/537_SMAP_id_7_Sensor_tr_2077_1st_5394.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/E-7",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8310,
+    "standalone_len": 11079,
+    "offset": 2769,
+    "overlap": 8310,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/539_SMAP_id_9_Sensor_tr_1857_1st_4270.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/D-11",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7431,
+    "standalone_len": 10042,
+    "offset": 2611,
+    "overlap": 7431,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/540_SMAP_id_10_Sensor_tr_2051_1st_4575.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/A-3",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8205,
+    "standalone_len": 10941,
+    "offset": 2736,
+    "overlap": 8205,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/541_SMAP_id_11_Sensor_tr_1832_1st_5300.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/S-1",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7331,
+    "standalone_len": 10149,
+    "offset": 2818,
+    "overlap": 7331,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/543_SMAP_id_13_Sensor_tr_2020_1st_4550.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/A-4",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8080,
+    "standalone_len": 10770,
+    "offset": 2690,
+    "overlap": 8080,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/544_SMAP_id_14_Sensor_tr_1978_1st_4450.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/A-2",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7914,
+    "standalone_len": 10562,
+    "offset": 2648,
+    "overlap": 7914,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/545_SMAP_id_15_Sensor_tr_1173_1st_2750.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/A-5",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 4693,
+    "standalone_len": 5398,
+    "offset": 705,
+    "overlap": 4693,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/546_SMAP_id_16_Sensor_tr_2117_1st_4770.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/G-1",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8469,
+    "standalone_len": 11289,
+    "offset": 2820,
+    "overlap": 8469,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/547_SMAP_id_17_Sensor_tr_2133_1st_5400.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/E-8",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8532,
+    "standalone_len": 11412,
+    "offset": 2880,
+    "overlap": 8532,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/548_SMAP_id_18_Sensor_tr_2094_1st_5600.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/F-3",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8376,
+    "standalone_len": 11256,
+    "offset": 2880,
+    "overlap": 8376,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/549_SMAP_id_19_Sensor_tr_1998_1st_2098.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/T-3",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8579,
+    "standalone_len": 11455,
+    "offset": 2876,
+    "overlap": 8579,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/002_MSL_id_1_Sensor_tr_500_1st_900.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/S-2",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 1827,
+    "standalone_len": 2753,
+    "offset": 926,
+    "overlap": 1827,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/003_MSL_id_2_Sensor_tr_883_1st_1238.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/P-11",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 3535,
+    "standalone_len": 7504,
+    "offset": 3969,
+    "overlap": 3535,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/004_MSL_id_3_Sensor_tr_530_1st_630.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/C-2",
+    "standalone_col": 9,
+    "tsb_col": 23,
+    "tsb_len": 2430,
+    "standalone_len": 2815,
+    "offset": 320,
+    "overlap": 2430,
+    "equal_frac": 0.9996
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/005_MSL_id_4_Sensor_tr_855_1st_2700.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/F-4",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 3422,
+    "standalone_len": 5666,
+    "offset": 2244,
+    "overlap": 3422,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/006_MSL_id_5_Sensor_tr_1150_1st_1250.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/F-7",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 5054,
+    "standalone_len": 7565,
+    "offset": 2511,
+    "overlap": 5054,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/007_MSL_id_6_Sensor_tr_980_1st_3550.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/F-5",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 3922,
+    "standalone_len": 6520,
+    "offset": 2598,
+    "overlap": 3922,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/008_MSL_id_7_Sensor_tr_656_1st_1630.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/C-2",
+    "standalone_col": 31,
+    "tsb_col": 25,
+    "tsb_len": 2625,
+    "standalone_len": 2815,
+    "offset": 111,
+    "overlap": 2625,
+    "equal_frac": 0.9985
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/009_MSL_id_8_Sensor_tr_714_1st_1390.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/P-15",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 2856,
+    "standalone_len": 6538,
+    "offset": 3682,
+    "overlap": 2856,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/010_MSL_id_9_Sensor_tr_554_1st_1172.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/C-2",
+    "standalone_col": 9,
+    "tsb_col": 41,
+    "tsb_len": 2217,
+    "standalone_len": 2815,
+    "offset": 427,
+    "overlap": 2217,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/011_MSL_id_10_Sensor_tr_1525_1st_4590.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/P-10",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 6100,
+    "standalone_len": 10408,
+    "offset": 4308,
+    "overlap": 6100,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/012_MSL_id_11_Sensor_tr_539_1st_940.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/C-2",
+    "standalone_col": 31,
+    "tsb_col": 31,
+    "tsb_len": 2156,
+    "standalone_len": 2815,
+    "offset": 165,
+    "overlap": 2156,
+    "equal_frac": 0.9991
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/013_MSL_id_12_Sensor_tr_554_1st_1200.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/C-2",
+    "standalone_col": 9,
+    "tsb_col": 41,
+    "tsb_len": 2218,
+    "standalone_len": 2815,
+    "offset": 427,
+    "overlap": 2218,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/014_MSL_id_13_Sensor_tr_1525_1st_4575.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/P-10",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 6100,
+    "standalone_len": 10408,
+    "offset": 4308,
+    "overlap": 6100,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/015_MSL_id_14_Sensor_tr_575_1st_1250.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/C-2",
+    "standalone_col": 31,
+    "tsb_col": 43,
+    "tsb_len": 2303,
+    "standalone_len": 2815,
+    "offset": 323,
+    "overlap": 2303,
+    "equal_frac": 0.9991
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/016_MSL_id_15_Sensor_tr_500_1st_780.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/C-2",
+    "standalone_col": 9,
+    "tsb_col": 6,
+    "tsb_len": 1096,
+    "standalone_len": 2815,
+    "offset": 489,
+    "overlap": 1096,
+    "equal_frac": 0.9982
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/017_MSL_id_16_Sensor_tr_512_1st_1850.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/C-2",
+    "standalone_col": 9,
+    "tsb_col": 29,
+    "tsb_len": 2049,
+    "standalone_len": 2815,
+    "offset": 648,
+    "overlap": 2049,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/057_SMD_id_1_Facility_tr_4529_1st_4629.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-1-2",
+    "standalone_col": 1,
+    "tsb_col": 1,
+    "tsb_len": 23694,
+    "standalone_len": 47388,
+    "offset": 23694,
+    "overlap": 23694,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/058_SMD_id_2_Facility_tr_1087_1st_1187.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-6",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 28726,
+    "standalone_len": 57452,
+    "offset": 28726,
+    "overlap": 28726,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/059_SMD_id_3_Facility_tr_757_1st_857.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-3",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 23689,
+    "standalone_len": 47377,
+    "offset": 23688,
+    "overlap": 23689,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/060_SMD_id_4_Facility_tr_7176_1st_10609.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-7",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 28705,
+    "standalone_len": 57410,
+    "offset": 28705,
+    "overlap": 28705,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/061_SMD_id_5_Facility_tr_7176_1st_15144.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-8",
+    "standalone_col": 1,
+    "tsb_col": 1,
+    "tsb_len": 28704,
+    "standalone_len": 57407,
+    "offset": 28703,
+    "overlap": 28704,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/062_SMD_id_6_Facility_tr_7180_1st_15131.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-9",
+    "standalone_col": 1,
+    "tsb_col": 1,
+    "tsb_len": 28722,
+    "standalone_len": 57444,
+    "offset": 28722,
+    "overlap": 28722,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/063_SMD_id_7_Facility_tr_5923_1st_6506.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-1",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 23694,
+    "standalone_len": 47387,
+    "offset": 23693,
+    "overlap": 23694,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/064_SMD_id_8_Facility_tr_2272_1st_2372.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-1-3",
+    "standalone_col": 1,
+    "tsb_col": 1,
+    "tsb_len": 21203,
+    "standalone_len": 47405,
+    "offset": 26202,
+    "overlap": 21203,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/065_SMD_id_9_Facility_tr_737_1st_837.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-1-7",
+    "standalone_col": 1,
+    "tsb_col": 1,
+    "tsb_len": 23697,
+    "standalone_len": 47394,
+    "offset": 23697,
+    "overlap": 23697,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/066_SMD_id_10_Facility_tr_2634_1st_2734.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-4",
+    "standalone_col": 1,
+    "tsb_col": 1,
+    "tsb_len": 23687,
+    "standalone_len": 47374,
+    "offset": 23687,
+    "overlap": 23687,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/067_SMD_id_11_Facility_tr_1980_1st_2080.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-2",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 22703,
+    "standalone_len": 47405,
+    "offset": 24702,
+    "overlap": 22703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/068_SMD_id_12_Facility_tr_1099_1st_1199.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-9",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 28713,
+    "standalone_len": 57426,
+    "offset": 28713,
+    "overlap": 28713,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/069_SMD_id_13_Facility_tr_5925_1st_12760.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-2",
+    "standalone_col": 1,
+    "tsb_col": 1,
+    "tsb_len": 23700,
+    "standalone_len": 47399,
+    "offset": 23699,
+    "overlap": 23700,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/070_SMD_id_14_Facility_tr_1070_1st_1170.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-6",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 28743,
+    "standalone_len": 57486,
+    "offset": 28743,
+    "overlap": 28743,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/071_SMD_id_15_Facility_tr_1109_1st_1209.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-1",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 28700,
+    "standalone_len": 57400,
+    "offset": 28700,
+    "overlap": 28700,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/072_SMD_id_16_Facility_tr_7119_1st_15849.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-1-1",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 28479,
+    "standalone_len": 56958,
+    "offset": 28479,
+    "overlap": 28479,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/073_SMD_id_17_Facility_tr_5926_1st_10620.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-1-5",
+    "standalone_col": 1,
+    "tsb_col": 1,
+    "tsb_len": 23706,
+    "standalone_len": 47411,
+    "offset": 23705,
+    "overlap": 23706,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/074_SMD_id_18_Facility_tr_7174_1st_21230.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-11",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 28696,
+    "standalone_len": 57391,
+    "offset": 28695,
+    "overlap": 28696,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/075_SMD_id_19_Facility_tr_564_1st_664.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-7",
+    "standalone_col": 1,
+    "tsb_col": 1,
+    "tsb_len": 23696,
+    "standalone_len": 47392,
+    "offset": 23696,
+    "overlap": 23696,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/076_SMD_id_20_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/077_SMD_id_21_Facility_tr_3026_1st_3126.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-1-4",
+    "standalone_col": 1,
+    "tsb_col": 1,
+    "tsb_len": 21207,
+    "standalone_len": 47413,
+    "offset": 26206,
+    "overlap": 21207,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/078_SMD_id_22_Facility_tr_500_1st_326.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-3-10",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 23693,
+    "standalone_len": 47385,
+    "offset": 23692,
+    "overlap": 23693,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/144_SMAP_id_1_Sensor_tr_2052_1st_5300.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/P-2",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8209,
+    "standalone_len": 11030,
+    "offset": 2821,
+    "overlap": 8209,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/145_SMAP_id_2_Sensor_tr_2133_1st_5400.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/E-8",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8532,
+    "standalone_len": 11412,
+    "offset": 2880,
+    "overlap": 8532,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/147_SMAP_id_4_Sensor_tr_2160_1st_6449.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/E-13",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8640,
+    "standalone_len": 11520,
+    "offset": 2880,
+    "overlap": 8640,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/150_SMAP_id_7_Sensor_tr_2077_1st_5394.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/E-7",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8310,
+    "standalone_len": 11079,
+    "offset": 2769,
+    "overlap": 8310,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/151_SMAP_id_8_Sensor_tr_1971_1st_4870.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/D-6",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7884,
+    "standalone_len": 10478,
+    "offset": 2594,
+    "overlap": 7884,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/154_SMAP_id_11_Sensor_tr_2117_1st_4770.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/G-1",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8469,
+    "standalone_len": 11289,
+    "offset": 2820,
+    "overlap": 8469,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/155_SMAP_id_12_Sensor_tr_1907_1st_4800.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/D-5",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7628,
+    "standalone_len": 10189,
+    "offset": 2561,
+    "overlap": 7628,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/156_SMAP_id_13_Sensor_tr_1173_1st_2750.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/A-5",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 4693,
+    "standalone_len": 5398,
+    "offset": 705,
+    "overlap": 4693,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/160_SMAP_id_17_Sensor_tr_1832_1st_5300.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/S-1",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 7331,
+    "standalone_len": 10149,
+    "offset": 2818,
+    "overlap": 7331,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/161_SMAP_id_18_Sensor_tr_2075_1st_5550.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/A-1",
+    "standalone_col": 8,
+    "tsb_col": 19,
+    "tsb_len": 8302,
+    "standalone_len": 11520,
+    "offset": 180,
+    "overlap": 8302,
+    "equal_frac": 0.9904
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/163_SMAP_id_20_Sensor_tr_2051_1st_4575.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/A-3",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8205,
+    "standalone_len": 10941,
+    "offset": 2736,
+    "overlap": 8205,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/166_SMAP_id_23_Sensor_tr_1113_1st_1890.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/A-6",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 4453,
+    "standalone_len": 5135,
+    "offset": 682,
+    "overlap": 4453,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/167_SMAP_id_24_Sensor_tr_2094_1st_5600.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/F-3",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8376,
+    "standalone_len": 11256,
+    "offset": 2880,
+    "overlap": 8376,
+    "equal_frac": 1.0
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/168_SMAP_id_25_Sensor_tr_1998_1st_2098.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/T-3",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "tsb_len": 8579,
+    "standalone_len": 11455,
+    "offset": 2876,
+    "overlap": 8579,
+    "equal_frac": 1.0
+   }
+  }
+ ]
+}

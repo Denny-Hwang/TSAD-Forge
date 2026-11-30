@@ -1,0 +1,24 @@
+# mini 프로파일: 몇 분 안에 끝나는 smoke 매트릭스 (CI·튜토리얼·"내 환경이 맞는지" 확인용).
+# 합성 데이터 2종은 항상 실행되고, 실데이터 2종(UCR 1번, SMD machine-1-1)은 로컬에 있을 때만
+# 실행된다 (없으면 no_data로 보고). 결정적 모델은 seed 0만, IForest는 전체 시드.
+#
+#   python benchmarks/run_all.py --profile configs/mini.yaml
+results_dir: benchmarks/results_mini
+seeds: [0, 1, 2]
+defaults:
+  normalize: zscore
+  threshold: { method: quantile, q: 0.99 }
+  sliding_window: 100
+
+models:
+  - dummy
+  - zscore
+  - sub_pca
+  - { model: iforest, stochastic: true }
+  - sub_knn
+
+datasets:
+  - synthetic
+  - { data: synthetic, data_params: { n_dims: 5, n_events: 8 } }
+  - { data: ucr, data_params: { series: 1 } }
+  - { data: smd, data_params: { machine: machine-1-1 } }

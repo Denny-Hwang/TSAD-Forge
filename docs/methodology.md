@@ -41,6 +41,18 @@ including the policies that could bias results if left implicit.
   JSON also records an environment fingerprint (Python/library versions, CUDA,
   GPU name — no host identity) and `git_dirty`.
 
+## Profiles
+
+| Profile | Purpose | Size | Needs |
+|---|---|---|---|
+| `mini` | smoke test of the whole pipeline (CI, first run on a new machine) | 5 detectors, 2 synthetic + 2 optional real entities; ~30 s | nothing (real entities run only if downloaded) |
+| `lite` | CI-sized benchmark, notebooks | 21 detectors on 21 entities | public downloads |
+| `open` | everything anyone can reproduce without an access application | `full` models on all openly downloadable datasets (no SWaT / WADI / Yahoo S5) | public downloads |
+| `full` | complete matrix (adds access-restricted datasets when placed locally) | all detectors on all entities | GPU for Gen 3–5 |
+
+`open` extends `full` and only narrows the dataset list, so the model matrix, normalization and
+thresholds are identical (`tests/test_profiles.py` enforces that no restricted dataset can enter it).
+
 ## Hyperparameter policy
 
 **All models run with paper/library defaults. No per-dataset tuning is
@@ -112,6 +124,39 @@ run (`diag_epochs_run`).
 - Missing data (restricted datasets, blocked mirrors) is reported as `no_data`,
   never silently dropped.
 
+### Counting each underlying series once (full profile)
+
+TSB-AD-U/M are curated from public datasets that the full profile also evaluates as
+standalone datasets with their official train/test splits. A value-level comparison
+(`scripts/check_dataset_overlap.py`, result in `benchmarks/dataset_overlap.json`; 32-sample
+anchor windows at three positions, ≥ 99% of the overlapping samples equal) found **369 of
+the 1,070 TSB-AD series to be exact copies of 279 standalone entities** (UCR 191 of 250,
+SMD 22 of 28, NAB 26 of 58, SMAP 19 of 54, MSL 12 of 27, MGAB 9 of 10). TSB-AD copies of
+the MIT-BIH databases (SVDB, MITDB, LTDB) and PSM are *not* value-identical to our MBA/PSM
+loaders. The count is a lower bound: near-copies (rescaled, relabeled) are not detected.
+
+Rules for the primary leaderboard, chosen so that no series is weighted twice and no
+protocol is silently replaced:
+
+1. **Keep the standalone copy.** It follows the dataset's official train/test split
+   (CLAUDE.md §4); TSB-AD re-splits each series. The matched TSB-AD copies are dropped from
+   the primary aggregate and the charts.
+2. **Macro-average over source datasets.** Entities are grouped by source dataset (a TSB-AD
+   file belongs to the group of the dataset named in its file name, so a TSB-AD NAB series and
+   a standalone NAB series share one group). The primary ordering is the mean VUS-PR over
+   groups, each group weighing the same however many entities it has; a pooled entity mean
+   would be set by whichever source has the most series (YAHOO 259, UCR 250, WSD 111, ...).
+3. **Show how much the ranking depends on 1 and 2.** The rank-robustness table lists pooled,
+   macro and normalized-rank positions, the range of the macro rank when each source is left
+   out, and a stratified bootstrap interval. In the Gen0–2 snapshot the pooled and macro
+   orderings differ a lot (e.g. `stl_residual` is 1st pooled and 6th macro), so a bare rank
+   without its aggregation is not reported.
+4. **TSB-AD stays a separate track.** All TSB-AD-U/M series (no deduplication) are reported
+   per variant for comparison with the TSB-AD paper; they are never added to the primary
+   aggregate.
+
+Never add entity counts across a standalone dataset and TSB-AD.
+
 ## Online track (experimental)
 
 `online_*` models are **prequential**: each point is scored using only the
@@ -120,6 +165,25 @@ set after seeing all of it. The two families appear in the same tables, but
 this asymmetry favors batch models; read online rows as a harder setting.
 `mean_detection_delay` (steps from event start to first alarm; missed events
 are charged the full event length) is reported for threshold-based runs.
+
+## Label sensitivity
+
+Event boundaries in anomaly labels are a judgment call (Wu & Keogh, TKDE 2021). To see how much
+a ranking depends on them, `scripts/label_sensitivity.py` re-scores the stored raw scores after
+moving every labeled event by ±25 or ±100 samples (random sign per event, event length kept) and
+compares the model ranking with the unshifted one. Setup: 60 UCR series (every fourth of 250,
+one event each), 21 Gen 0–2 detectors, seed 0; result in `benchmarks/label_sensitivity.json`.
+
+| Shift | Spearman ρ vs unshifted ranking, VUS-PR | Spearman ρ, AUC-PR |
+|---:|---:|---:|
+| ±25 samples | 0.948 | 0.841 |
+| ±100 samples | 0.876 | 0.776 |
+
+The tolerance built into VUS keeps the ranking more stable than a plain AUC-PR does, but a
+±100-sample shift still reorders mid-table detectors, while the top two on this subset
+(`matrix_profile`, `sub_knn`) keep their places. Absolute scores fall a lot (e.g. `matrix_profile`
+0.329 → 0.166 at ±100), so compare scores only under the same labels. Limits: UCR only, one
+event per series, 60 series; it says nothing about datasets with many short events.
 
 ## Known limitations
 

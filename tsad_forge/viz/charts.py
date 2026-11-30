@@ -28,6 +28,7 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
+from tsad_forge.runner.aggregation import drop_duplicated_entities, group_of_entity
 from tsad_forge.runner.results import (
     add_entity_column,
     config_hash,
@@ -99,10 +100,13 @@ def _short(label: str, limit: int = 26) -> str:
     return out if len(out) <= limit else out[: limit - 1] + "…"
 
 
-def _metric_frame(results_dir: str | Path) -> pd.DataFrame:
+def _metric_frame(
+    results_dir: str | Path, exclude: set[tuple[str, str]] | None = None
+) -> pd.DataFrame:
     df = load_all_results(results_dir)
     if df.empty:
         raise FileNotFoundError(f"no results under {results_dir}")
+    df = drop_duplicated_entities(df, exclude)  # (dataset, channel) pairs counted elsewhere
     df = add_entity_column(df)
     df["entity"] = df["entity"].map(_short)
     return df
@@ -685,6 +689,97 @@ def dataset_cards(out_dir: Path, data_dir: str | Path = "data") -> Path:
     return _write(fig, out_dir, "dataset_cards")
 
 
+def failure_modes(results_dir: str | Path, df: pd.DataFrame, out_dir: Path) -> Path:
+    """What kind of anomaly does each detector fail on? (from stored scores, seed 0)
+
+    Left: share of labeled events hit, by event length (point / short / long).
+    All three panels average per-source-dataset values, so a dataset with thousands of tiny
+    events does not set the picture.
+    Middle: median delay to the first alarm inside a detected event, as a fraction of the
+    event length. Right: alarm segments that overlap no labeled event, per 10,000 samples.
+    Uses each run's stored threshold, so it describes the thresholded behavior, not VUS-PR.
+    """
+    from tsad_forge.evaluation.events import event_outcomes
+
+    thr = df[(df["metric"] == "threshold") & (df["seed"] == df["seed"].min())].copy()
+    thr["run_id"] = frame_run_ids(thr)
+    rows, fa = [], []
+    for r in thr.itertuples():
+        npz = Path(results_dir) / "scores" / f"{r.run_id}.npz"
+        if not npz.exists() or pd.isna(r.value):
+            continue
+        z = np.load(npz)
+        out = event_outcomes(z["scores"], z["labels"], float(r.value))
+        group = group_of_entity(f"{r.dataset}/{r.channel}")
+        for e in out["events"]:
+            rows.append({"model": r.model, "generation": r.generation, "group": group, **e})
+        fa.append((r.model, group, out["false_alarm_segments"], out["n"]))
+    ev = pd.DataFrame(rows)
+    if ev.empty:
+        raise ValueError("failure_modes: no stored scores with labeled events")
+    # fixed length classes (quantile cuts collapse: many events are single points)
+    names = ["point (1)", "short (2–100)", "long (>100)"]
+    ev["bucket"] = pd.cut(ev["length"], bins=[0, 1, 100, np.inf], labels=names)
+    gen = ev.drop_duplicates("model").set_index("model")["generation"]
+    order = sorted(gen.index, key=lambda m: (gen[m], m))
+    # macro over source datasets: a dataset with thousands of tiny events must not set the picture
+    hit = (
+        ev.groupby(["model", "group", "bucket"], observed=True)["hit"].mean()
+        .groupby(["model", "bucket"], observed=False).mean().unstack("bucket")
+    )  # fmt: skip
+    delay = ev[ev["hit"]].groupby(["model", "group"])["delay_frac"].median().groupby("model").mean()
+    fa_df = (
+        pd.DataFrame(fa, columns=["model", "group", "fa", "n"]).groupby(["model", "group"]).sum()
+    )
+    fa_rate = (fa_df["fa"] / fa_df["n"] * 1e4).groupby("model").mean()
+
+    fig = make_subplots(
+        rows=1,
+        cols=3,
+        shared_yaxes=True,
+        column_widths=[0.46, 0.27, 0.27],
+        horizontal_spacing=0.03,
+        subplot_titles=(
+            "events hit, by event length",
+            "median delay / event length",
+            "false alarms per 10k samples",
+        ),
+    )
+    fig.add_trace(
+        go.Heatmap(
+            z=hit.loc[order].to_numpy(),
+            x=names,
+            y=order,
+            zmin=0,
+            zmax=1,
+            colorscale="Blues",
+            colorbar={"title": "hit rate", "len": 0.5},
+            hovertemplate="%{y}, %{x}: %{z:.2f}<extra></extra>",
+        ),
+        row=1,
+        col=1,
+    )
+    colors = [GEN_COLOR.get(str(gen[m]), _INK2) for m in order]
+    fig.add_trace(
+        go.Bar(x=delay.reindex(order), y=order, orientation="h", marker_color=colors,
+               hovertemplate="%{y}: %{x:.2f}<extra></extra>", showlegend=False),
+        row=1, col=2,
+    )  # fmt: skip
+    fig.add_trace(
+        go.Bar(x=fa_rate.reindex(order), y=order, orientation="h", marker_color=colors,
+               hovertemplate="%{y}: %{x:.1f}<extra></extra>", showlegend=False),
+        row=1, col=3,
+    )  # fmt: skip
+    _base_layout(
+        fig,
+        f"Failure modes at each run's threshold — {ev['model'].nunique()} detectors, "
+        f"mean over {ev['group'].nunique()} source datasets (seed 0)",
+        height=170 + 24 * len(order),
+    )
+    fig.update_yaxes(categoryorder="array", categoryarray=order[::-1], row=1, col=1)
+    return _write(fig, out_dir, "failure_modes")
+
+
 # aggregate -------------------------------------------------------------------
 
 
@@ -692,9 +787,10 @@ def generate_all(
     results_dir: str | Path = "benchmarks/results",
     out_dir: str | Path = "docs/assets/charts",
     data_dir: str | Path = "data",
+    exclude: set[tuple[str, str]] | None = None,
 ) -> list[Path]:
     out_dir = Path(out_dir)
-    df = _metric_frame(results_dir)
+    df = _metric_frame(results_dir, exclude)
     paths = [
         generation_evolution(df, out_dir),
         leaderboard_table(df, out_dir),
@@ -704,6 +800,7 @@ def generate_all(
         metric_divergence(results_dir, df, out_dir),
         case_viewer(results_dir, df, out_dir),
         dataset_cards(out_dir, data_dir),
+        failure_modes(results_dir, df, out_dir),
     ]
     print(f"generated {len(paths)} charts under {out_dir}")
     return paths

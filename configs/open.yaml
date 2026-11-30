@@ -1,0 +1,25 @@
+# open 프로파일: 신청 없이 누구나 내려받을 수 있는 데이터만 사용한다 (SWaT/WADI/Yahoo S5 제외).
+# full과 모델 매트릭스·정규화·임계값은 같고 (extends), 데이터셋 목록만 재배포·접근 제약이
+# 없는 것으로 한정한다. "git clone → 공식 데이터 재현" 경로가 신청 없이 닫힌다는 것을
+# 이 파일이 보장한다 (tests/test_profiles.py).
+#
+# 주의: tsb_ad_u/m은 독립 데이터셋(ucr, smd, nab, smap, msl, mgab)과 시리즈가 겹친다.
+# 결과를 집계할 때는 같은 시리즈를 한 번만 세는 규칙을 따른다 (docs/methodology.md,
+# `tsad-forge viz --overlap-file benchmarks/dataset_overlap.json`).
+#
+#   python benchmarks/run_all.py --profile configs/open.yaml --dry-run
+extends: full.yaml
+results_dir: benchmarks/results_open
+
+datasets:
+  - { data: smd, entities: all }
+  - { data: smap, entities: all }
+  - { data: msl, entities: all }
+  - { data: ucr, entities: all }
+  - { data: tsb_ad_u, entities: all }
+  - { data: tsb_ad_m, entities: all }
+  - { data: nab, entities: all }
+  - { data: skab, entities: all }
+  - { data: mgab, entities: all }
+  - { data: psm }
+  - { data: mba }

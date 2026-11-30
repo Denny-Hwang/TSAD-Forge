@@ -16,6 +16,7 @@ import pandas as pd
 from scipy import stats
 
 from tsad_forge.models.cards import get_card
+from tsad_forge.runner.aggregation import drop_duplicated_entities, group_of_entity
 from tsad_forge.runner.results import (
     add_entity_column,
     frame_run_ids,
@@ -117,7 +118,9 @@ def friedman_pvalue(pivot: pd.DataFrame) -> tuple[float, int, int] | None:
 
 
 def build_leaderboard(
-    results_dir: str | Path, metric: str = PRIMARY_METRIC
+    results_dir: str | Path,
+    metric: str = PRIMARY_METRIC,
+    exclude: set[tuple[str, str]] | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return (pivot, summary) frames.
 
@@ -127,6 +130,8 @@ def build_leaderboard(
     df = load_all_results(results_dir)
     if df.empty:
         raise FileNotFoundError(f"no results under {results_dir}")
+    # exclude: (dataset, channel) pairs counted elsewhere (see runner/aggregation.py)
+    df = drop_duplicated_entities(df, exclude)
     m = df[df["metric"] == metric]
     if m.empty:
         raise ValueError(f"metric '{metric}' not found in results")
@@ -324,7 +329,8 @@ _RELEASE_URL = "https://github.com/Denny-Hwang/TSAD-Forge/releases/tag"
 
 
 def _dataset_of(entity: str) -> str:
-    return str(entity).split("/")[0].split("#")[0]
+    """Source-dataset group used for macro averages (TSB-AD files map to their source)."""
+    return group_of_entity(entity)
 
 
 def _dataset_pivot(pivot: pd.DataFrame) -> pd.DataFrame:
@@ -338,17 +344,132 @@ def _macro_by_dataset(pivot: pd.DataFrame) -> pd.Series:
     return _dataset_pivot(pivot).mean(axis=1)
 
 
+def rank_robustness(pivot: pd.DataFrame, n_boot: int = 1000, seed: int = 0) -> pd.DataFrame:
+    """How stable is each model's rank under different ways of aggregating the same results?
+
+    A leaderboard rank is only meaningful together with the aggregation that produced it.
+    For every model this returns the rank under (a) pooled entity mean, (b) dataset-macro
+    mean, (c) mean normalized per-entity rank; the best/worst macro rank when each dataset
+    is left out in turn (``lodo_*``); and a stratified bootstrap (resample entities within
+    each dataset) 95% interval of the macro rank plus P(rank <= 3).
+    Index/ordering: same as ``pivot``; ranks are 1 = best.
+    """
+    groups = pd.Series([_dataset_of(c) for c in pivot.columns], index=pivot.columns)
+    by_ds = _dataset_pivot(pivot)
+    rank = lambda s: s.rank(ascending=False, method="min")  # noqa: E731
+    out = pd.DataFrame(
+        {
+            "rank_pooled": rank(pivot.mean(axis=1)),
+            "rank_macro": rank(by_ds.mean(axis=1)),
+            "rank_norm": normalized_ranks(pivot).mean(axis=1).rank(method="min"),
+        }
+    )
+    lodo = pd.concat([rank(by_ds.drop(columns=d).mean(axis=1)) for d in by_ds.columns], axis=1)
+    out["lodo_best"], out["lodo_worst"] = lodo.min(axis=1), lodo.max(axis=1)
+
+    rng = np.random.default_rng(seed)
+    cols_by_ds = [pivot.columns[groups.to_numpy() == d].to_numpy() for d in by_ds.columns]
+    arr = pivot.to_numpy()
+    pos = {c: i for i, c in enumerate(pivot.columns)}
+    idx_by_ds = [np.array([pos[c] for c in cols]) for cols in cols_by_ds]
+    ranks = np.empty((n_boot, len(pivot)))
+    for b in range(n_boot):
+        means = np.stack(
+            [
+                np.nanmean(arr[:, rng.choice(ix, size=len(ix), replace=True)], axis=1)
+                for ix in idx_by_ds
+            ],
+            axis=1,
+        ).mean(axis=1)
+        ranks[b] = pd.Series(means).rank(ascending=False, method="min").to_numpy()
+    out["boot_lo"] = np.percentile(ranks, 2.5, axis=0)
+    out["boot_hi"] = np.percentile(ranks, 97.5, axis=0)
+    out["p_top3"] = (ranks <= 3).mean(axis=0)
+    return out.sort_values("rank_macro")
+
+
+def _rk(x: float) -> str:
+    return "–" if pd.isna(x) else str(int(round(float(x))))
+
+
+def _robustness_html(rb: pd.DataFrame) -> str:
+    heads = [
+        "generation", "model", "rank: pooled", "rank: dataset-macro", "rank: norm.",
+        "macro rank, leave-one-dataset-out", "macro rank, bootstrap 95%", "P(top-3)",
+    ]  # fmt: skip
+    head = "".join(f'<th style="{_TH}">{h}</th>' for h in heads)
+    rows = []
+    for idx, r in rb.iterrows():
+        gen, model = str(idx[0]), str(idx[1])  # type: ignore[index]
+        rows.append(
+            f'<tr style="background:{_GEN_TINT.get(gen, "")}">'
+            f'<td style="{_TD}white-space:nowrap;">{_badge(gen)}</td>'
+            f'<td style="{_TD}font-weight:600;">{model}</td>'
+            f'<td style="{_TD}text-align:right;">{_rk(r["rank_pooled"])}</td>'
+            f'<td style="{_TD}text-align:right;">{_rk(r["rank_macro"])}</td>'
+            f'<td style="{_TD}text-align:right;">{_rk(r["rank_norm"])}</td>'
+            f'<td style="{_TD}text-align:right;">{_rk(r["lodo_best"])}–{_rk(r["lodo_worst"])}</td>'
+            f'<td style="{_TD}text-align:right;">{_rk(r["boot_lo"])}–{_rk(r["boot_hi"])}</td>'
+            f'<td style="{_TD}text-align:right;">{r["p_top3"]:.2f}</td></tr>'
+        )
+    return (
+        f'<div style="overflow-x:auto;"><table style="{_TABLE_CSS}"><thead><tr>{head}</tr></thead>'
+        f"<tbody>{''.join(rows)}</tbody></table></div>"
+    )
+
+
 def _fmt_p(p: float) -> str:
     return "p < 1e-300 (float underflow)" if p < 1e-300 else f"p = {p:.2e}"
 
 
+def _tsb_track_html(pivot_all: pd.DataFrame) -> str:
+    """TSB-AD protocol track: mean VUS-PR over all U and all M series (no deduplication)."""
+    cols_u = [c for c in pivot_all.columns if str(c).startswith("tsb_ad_u/")]
+    cols_m = [c for c in pivot_all.columns if str(c).startswith("tsb_ad_m/")]
+    tab = pd.DataFrame(
+        {"u": pivot_all[cols_u].mean(axis=1), "m": pivot_all[cols_m].mean(axis=1)}
+    ).sort_values("u", ascending=False)
+    heads = [
+        "generation",
+        "model",
+        f"TSB-AD-U ({len(cols_u)} series)",
+        f"TSB-AD-M ({len(cols_m)} series)",
+    ]
+    head = "".join(f'<th style="{_TH}">{h}</th>' for h in heads)
+    rows = []
+    for idx, r in tab.iterrows():
+        gen, model = str(idx[0]), str(idx[1])  # type: ignore[index]
+        rows.append(
+            f'<tr style="background:{_GEN_TINT.get(gen, "")}">'
+            f'<td style="{_TD}white-space:nowrap;">{_badge(gen)}</td>'
+            f'<td style="{_TD}font-weight:600;">{model}</td>'
+            f'<td style="{_TD}{_shade(r["u"])}text-align:right;">{r["u"]:.3f}</td>'
+            f'<td style="{_TD}{_shade(r["m"])}text-align:right;">{r["m"]:.3f}</td></tr>'
+        )
+    return (
+        f'<div style="overflow-x:auto;"><table style="{_TABLE_CSS}"><thead><tr>{head}</tr></thead>'
+        f"<tbody>{''.join(rows)}</tbody></table></div>"
+    )
+
+
 def leaderboard_markdown(
-    results_dir: str | Path, metric: str = PRIMARY_METRIC, profile: str = "lite"
+    results_dir: str | Path,
+    metric: str = PRIMARY_METRIC,
+    profile: str = "lite",
+    overlap_file: str | Path | None = None,
 ) -> str:
+    """Leaderboard page. ``profile='full'`` adds the per-source macro view, the rank
+    robustness table and (with ``overlap_file``) the deduplicated primary aggregate."""
     if profile not in ("lite", "full"):
         raise ValueError(f"profile must be 'lite' or 'full', got {profile!r}")
     full = profile == "full"
-    pivot, summary = build_leaderboard(results_dir, metric)
+    exclusions = None
+    if full and overlap_file is not None:
+        from tsad_forge.runner.aggregation import load_overlap_exclusions
+
+        exclusions = load_overlap_exclusions(overlap_file)
+    pivot_all, _ = build_leaderboard(results_dir, metric) if exclusions else (None, None)
+    pivot, summary = build_leaderboard(results_dir, metric, exclude=exclusions)
     # keep pivot rows in summary (rank) order
     pivot = pivot.loc[summary.index]
     fr = friedman_pvalue(pivot)
@@ -367,25 +488,58 @@ def leaderboard_markdown(
     )
     if full:
         macro = _macro_by_dataset(pivot)
-        n_ds = pivot.columns.map(_dataset_of).nunique()
+        n_groups = pivot.columns.map(_dataset_of).nunique()
+        dedup_note = (
+            f" **Each underlying series is counted once:** {len(exclusions)} TSB-AD series"
+            " that are value-identical copies of a standalone dataset entity (UCR, SMD, NAB,"
+            " SMAP, MSL, MGAB; `benchmarks/dataset_overlap.json`) are removed from this"
+            " aggregate, and the standalone copy with its official train/test split is kept."
+            " The count is a lower bound (exact value matches only)."
+            f" The primary ordering is the mean VUS-PR macro-averaged over {n_groups} source"
+            " datasets (each source weighs the same, however many entities it has); pooled and"
+            " rank-based aggregations are shown in the rank-robustness table."
+            if exclusions
+            else " Pooled means are dominated by the datasets with the most entities, and"
+            " TSB-AD overlaps standalone datasets (series may be counted twice)."
+        )
         head_note = [
             '!!! warning "Full profile — Gen0–2 on CPU only"',
             f"    Snapshot [`{FULL_SNAPSHOT_TAG}`]({_RELEASE_URL}/{FULL_SNAPSHOT_TAG}):"
-            f" the CPU part of `configs/full.yaml` (21 models, Gen0–2) on {n_ds} datasets."
+            f" the CPU part of `configs/full.yaml` (21 models, Gen0–2)."
             " **Gen3–5 (deep learning, SSM, foundation) are not part of this page** —"
             " they await the GPU run, so this page says nothing about whether newer"
-            " generations beat older ones. SWaT/WADI are not included (redistribution"
-            " restricted). Pooled means are dominated by the datasets with the most"
-            " entities (TSB-AD-U, UCR); the `dataset-macro` column averages per-dataset"
-            " means instead. Per-entity numbers for each run are in the snapshot's"
-            " `results.parquet`.",
+            " generations beat older ones. The standalone SWaT, WADI and Yahoo S5 loaders had no"
+            " local data (access-restricted, see the dataset cards); the TSB-AD package does"
+            " ship a few SWaT series and 259 Yahoo series, which are included only as TSB-AD"
+            " entities." + dedup_note,
             "",
         ]
         summary_view = summary.copy()
         summary_view["macro"] = macro.reindex(summary_view.index).round(4)
+        summary_view = summary_view.sort_values("macro", ascending=False)
         link = f"{_RELEASE_URL}/{FULL_SNAPSHOT_TAG}"
         summary_html = _summary_html(summary_view, metric, config_link=link, macro=True)
-        pivot_html = _pivot_html(_dataset_pivot(pivot))
+        pivot_html = (
+            _pivot_html(_dataset_pivot(pivot))
+            + (
+                "\n\n## Rank robustness\n\n"
+                "A rank is only meaningful together with how it was aggregated. Ranks (1 = best)"
+                " under three aggregations, the range of the macro rank when each source dataset"
+                " is dropped in turn, and a stratified bootstrap (entities resampled within each"
+                " source dataset, 1,000 draws, seed 0) 95% interval. Wide ranges mean the ordering"
+                " of that model is **not** established by these data.\n\n"
+                + _robustness_html(rank_robustness(pivot).loc[summary_view.index])
+            )
+            + (
+                "\n\n## TSB-AD protocol track\n\n"
+                "All TSB-AD-U and TSB-AD-M series (no deduplication), mean VUS-PR per variant,"
+                " for comparison with the TSB-AD paper's protocol. These series overlap the"
+                " standalone datasets above, so do not add them to the primary aggregate.\n\n"
+                + _tsb_track_html(pivot_all.loc[summary_view.index])
+                if pivot_all is not None
+                else ""
+            )
+        )
         pivot_title = "## Model × dataset (mean over the dataset's entities)"
         repro = (
             "Reproduce with `python benchmarks/run_all.py --profile configs/full.yaml"
@@ -429,7 +583,9 @@ def leaderboard_markdown(
         "`fidelity` (see the [model catalog](../models.md)): **simplified** rows measure"
         " this repository's simplified reimplementation, not the original method.",
         "",
-        "## Model summary (sorted by normalized rank)",
+        "## Model summary (sorted by "
+        + ("source-dataset macro VUS-PR" if full else "normalized rank")
+        + ")",
         "",
         summary_html,
         "",
@@ -447,8 +603,9 @@ def save_leaderboard(
     out_path: str | Path,
     metric: str = PRIMARY_METRIC,
     profile: str = "lite",
+    overlap_file: str | Path | None = None,
 ) -> Path:
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(leaderboard_markdown(results_dir, metric, profile))
+    out_path.write_text(leaderboard_markdown(results_dir, metric, profile, overlap_file))
     return out_path
