@@ -330,8 +330,28 @@ else:
 if not df.empty:
     v.boxplot(column="value", by="generation", figsize=(9, 4))
     plt.suptitle("")
-    plt.title("VUS-PR by generation")
+    plt.title("VUS-PR by generation (lite profile; see the caveats in ch10)")
     plt.ylabel("VUS-PR")
+"""),
+        md("""
+## A rank is only meaningful together with how it was aggregated
+
+The same results, ranked three ways (pooled mean over entities, mean over source datasets, mean
+normalized per-entity rank), plus how far each model's macro rank moves when each dataset is left
+out and under a bootstrap. Models whose position changes a lot between columns are **not**
+ordered by these data.
+"""),
+        code("""
+from tsad_forge.viz.leaderboard import build_leaderboard, rank_robustness
+pivot, summary = build_leaderboard("../benchmarks/results")
+rb = rank_robustness(pivot.loc[summary.index], n_boot=200)
+rb.round(2)
+"""),
+        code("""
+# Models whose pooled rank and macro rank disagree by 3 or more places
+gap = (rb["rank_pooled"] - rb["rank_macro"]).abs()
+print(rb.loc[gap >= 3, ["rank_pooled", "rank_macro", "rank_norm"]])
+print(f"{int((gap >= 3).sum())} of {len(rb)} models move 3+ places depending on the aggregation")
 """),
         code("""
 # Reproducibility: resolve any row's config_hash back to its full configuration

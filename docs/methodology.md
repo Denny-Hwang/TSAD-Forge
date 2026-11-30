@@ -124,7 +124,7 @@ run (`diag_epochs_run`).
 - Missing data (restricted datasets, blocked mirrors) is reported as `no_data`,
   never silently dropped.
 
-### Counting each underlying series once (full profile)
+### Counting each series once, from licensed sources only (full profile) {#counting-once}
 
 TSB-AD-U/M are curated from public datasets that the full profile also evaluates as
 standalone datasets with their official train/test splits. A value-level comparison
@@ -135,25 +135,36 @@ SMD 22 of 28, NAB 26 of 58, SMAP 19 of 54, MSL 12 of 27, MGAB 9 of 10). TSB-AD c
 the MIT-BIH databases (SVDB, MITDB, LTDB) and PSM are *not* value-identical to our MBA/PSM
 loaders. The count is a lower bound: near-copies (rescaled, relabeled) are not detected.
 
-Rules for the primary leaderboard, chosen so that no series is weighted twice and no
-protocol is silently replaced:
+Rules for the primary leaderboard, chosen so that no series is weighted twice, no protocol is
+silently replaced, and no data of unclear terms is used:
 
+0. **License gate.** The TSB-AD repository's Apache-2.0 license does not cover the datasets it
+   curates; its sources have different (sometimes access-restricted) terms, and it ships Yahoo S5 and
+   SWaT samples that are restricted as standalone datasets. A TSB-AD series enters the
+   leaderboards only if its source dataset has a license documented in this repository (the
+   standalone loaders' cards: UCR, SMD, NAB, SMAP, MSL, MGAB, PSM). Every other source (Yahoo, WSD,
+   Exathlon, SVDB, OPPORTUNITY, GHL, MITDB, Stock, IOPS, TAO, TODS, LTDB, NEK, CATSv2, SWaT, ...) is
+   excluded until its license is verified and added to `LICENSE_VERIFIED_TSB_SOURCES`
+   (`tsad_forge/runner/aggregation.py`): **667 of the 1,521 entities with a defined VUS-PR**.
 1. **Keep the standalone copy.** It follows the dataset's official train/test split
-   (CLAUDE.md §4); TSB-AD re-splits each series. The matched TSB-AD copies are dropped from
+   (CLAUDE.md §4); TSB-AD re-splits each series. The matched TSB-AD copies (369 more) are dropped from
    the primary aggregate and the charts.
 2. **Macro-average over source datasets.** Entities are grouped by source dataset (a TSB-AD
    file belongs to the group of the dataset named in its file name, so a TSB-AD NAB series and
    a standalone NAB series share one group). The primary ordering is the mean VUS-PR over
    groups, each group weighing the same however many entities it has; a pooled entity mean
-   would be set by whichever source has the most series (YAHOO 259, UCR 250, WSD 111, ...).
-3. **Show how much the ranking depends on 1 and 2.** The rank-robustness table lists pooled,
+   would be set by whichever source has the most series (UCR 250, NAB 52, SMAP 54, ...). After
+   steps 0–1 there are **485 entities in 9 groups** (UCR, SMD, NAB, SMAP, MSL, MGAB, SKAB, PSM, MBA);
+   PSM and MBA are one series each, so the bootstrap intervals matter.
+3. **Show how much the ranking depends on 0–2.** The rank-robustness table lists pooled,
    macro and normalized-rank positions, the range of the macro rank when each source is left
    out, and a stratified bootstrap interval. In the Gen0–2 snapshot the pooled and macro
-   orderings differ a lot (e.g. `stl_residual` is 1st pooled and 6th macro), so a bare rank
-   without its aggregation is not reported.
-4. **TSB-AD stays a separate track.** All TSB-AD-U/M series (no deduplication) are reported
-   per variant for comparison with the TSB-AD paper; they are never added to the primary
-   aggregate.
+   orderings differ (e.g. `ewma` is 6th pooled and 2nd macro; `stl_residual` 3rd pooled and
+   8th macro), so a bare rank without its aggregation is not reported. `sub_knn` is 1st under
+   every aggregation and every leave-one-out.
+4. **TSB-AD stays a separate track, as a license-verified subset.** The TSB-AD-U/M series of
+   verified sources (no deduplication) are reported per variant. This is a small subset of the
+   archive, so it is **not** comparable with the TSB-AD paper's numbers.
 
 Never add entity counts across a standalone dataset and TSB-AD.
 
@@ -166,7 +177,7 @@ this asymmetry favors batch models; read online rows as a harder setting.
 `mean_detection_delay` (steps from event start to first alarm; missed events
 are charged the full event length) is reported for threshold-based runs.
 
-## Label sensitivity
+## Label sensitivity {#label-sensitivity}
 
 Event boundaries in anomaly labels are a judgment call (Wu & Keogh, TKDE 2021). To see how much
 a ranking depends on them, `scripts/label_sensitivity.py` re-scores the stored raw scores after

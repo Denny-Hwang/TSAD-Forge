@@ -4,23 +4,39 @@
 
 ## Reading order
 
-1. **Start with the [generation-evolution chart](../leaderboard/index.md)**: the answer
-   to "does newer mean better?" is mostly **no**. Look at how much the distributions
-   overlap.
-2. **The critical-difference diagram**: if two models' mean ranks differ by less than
-   the CD, they are statistically indistinguishable — "first place" is meaningless
-   inside that band.
-3. **The performance-vs-cost scatter**: would you pay 100× the runtime for +0.02
-   VUS-PR? That is the deployment question.
-4. **The metric-divergence chart**: models far above the diagonal are models that
-   merely *graze* events.
+0. **Check what the page contains.** Which profile (lite or full), which generations, how many
+   entities and from which sources — see [headline numbers](../headline-numbers.md). The full
+   page currently has Gen 0–2 only; it says nothing about newer generations.
+1. **The rank-robustness table before any rank.** A position is only meaningful with its
+   aggregation: pooled, macro over source datasets, normalized rank, leave-one-dataset-out and a
+   bootstrap interval. A model whose rank moves a lot is not ordered by these data. (Notebook:
+   the same results ranked three ways.)
+2. **The critical-difference diagram**: if two models' mean ranks differ by less than the CD,
+   they are statistically indistinguishable — "first place" is meaningless inside that band.
+3. **The performance-vs-cost scatter**: would you pay 100× the runtime for +0.02 VUS-PR? That is
+   the deployment question.
+4. **The metric-divergence chart**: models far above the diagonal are models that merely
+   *graze* events.
+5. **The failure-modes chart**: which anomalies a detector misses (point / short / long),
+   how late it fires, how often it alarms where nothing happened, at its run's threshold.
+6. **The generation-evolution chart last, and only with its caveat.** It answers "does newer
+   mean better?" only if every generation is present with a comparable training budget. In the
+   current published snapshot Gen 3–5 are absent (full) or under-trained (lite DL), so it
+   cannot answer the question yet.
 
 ## The honest limitations of these results
 
-- The lite profile is a subset — full-run rankings may differ.
-- DL models use small lite configs (reduced epochs/hidden sizes) — potentially unfair
-  to them versus the original papers; conversely, nothing was tuned in their favor
-  against Gen1–2 either.
+- The full snapshot is Gen 0–2 on CPU. Gen 3–5 wait for a GPU run.
+- The lite profile is a subset, and its DL configs are a CPU smoke budget (few epochs, no
+  tuning) — they understate those models, and nothing was tuned in their favor against Gen 1–2
+  either.
+- **Counting rules shape the ranking.** The primary aggregate counts each series once and
+  uses only data with a documented license ([methodology](../methodology.md#counting-once));
+  TSB-AD overlaps several standalone datasets, and most of its sources are excluded until their
+  licenses are verified, so numbers here are not comparable with the TSB-AD paper's.
+- **Labels are not ground truth.** Moving event boundaries by ±100 samples reorders mid-table
+  detectors (rank correlation 0.88 for VUS-PR, 0.78 for AUC-PR on 60 UCR series); compare scores
+  only under the same labels.
 - Synthetic-data results depend on the injector design — read them separately from
   real-data results.
 - Numbers from PA-F1-based prior papers are **not comparable** with this leaderboard (ch07).
@@ -56,9 +72,9 @@ published as an immutable, checksummed **snapshot** attached to a GitHub Release
 anyone can fetch it and regenerate the charts from it:
 
 ```bash
-tsad-forge results pack --results-dir benchmarks/results_full --name full-v0.3.0 --with-scores
-gh release upload v0.3.0 dist/snapshots/full-v0.3.0/*
-tsad-forge results fetch --base-url https://github.com/Denny-Hwang/TSAD-Forge/releases/download/v0.3.0 --dest benchmarks/results_full
+tsad-forge results pack --results-dir benchmarks/results_full --name full-cpu-YYYYMMDD --with-scores --license-gate
+gh release upload results-full-cpu-YYYYMMDD dist/snapshots/full-cpu-YYYYMMDD/*
+tsad-forge results fetch --base-url https://github.com/Denny-Hwang/TSAD-Forge/releases/download/results-full-cpu-20261124 --dest benchmarks/results_full
 tsad-forge viz --results-dir benchmarks/results_full
 ```
 
@@ -66,6 +82,17 @@ With `--with-scores`, the raw scores are split into parts named `scores-000.zip`
 GitHub Release assets must be under 2 GiB, so each part is at most 1800 MiB
 (change it with `--part-size-mb`). `gh release upload` uploads every part, and `fetch` downloads them all,
 checks each against the manifest, then unpacks them into one `scores/` directory.
+
+Further commands that back the rules above:
+
+```bash
+python benchmarks/run_all.py --profile configs/mini.yaml          # 30-second smoke of the whole pipeline
+python benchmarks/run_all.py --profile configs/open.yaml --dry-run  # only data anyone can download
+tsad-forge results rescore --results-dir benchmarks/results_full   # stored scores reproduce stored metrics?
+python scripts/check_dataset_overlap.py                            # which TSB-AD series are copies?
+python scripts/label_sensitivity.py --results-dir benchmarks/results_full  # ranking vs label shifts
+tsad-forge viz --profile full --overlap-file benchmarks/dataset_overlap.json --results-dir benchmarks/results_full
+```
 
 ## Bibliography (complete)
 

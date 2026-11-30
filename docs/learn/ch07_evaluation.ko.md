@@ -28,6 +28,11 @@ Wu & Keogh (TKDE 2021): 기존 벤치마크는 (1) 사소한(trivial) 이상, (2
 (3) 비현실적 이상 밀도, (4) run-to-failure 편향을 갖는다. UCR Anomaly Archive는
 이에 대한 응답이고, TSB-AD (NeurIPS 2024)는 40개 데이터셋을 재라벨링·큐레이션했다.
 
+라벨의 경계도 판단의 문제다. 모든 라벨 이벤트를 ±100 샘플 옮기면 순위의 중간부가 바뀐다
+(이동 전 순위와의 Spearman ρ: VUS-PR 0.88, AUC-PR 0.78, UCR 60개 시리즈, 탐지기 21개) — VUS에
+내장된 허용 구간이 도움이 되지만 문제를 없애지는 못한다.
+[방법론](../methodology.md#label-sensitivity) 참조.
+
 ## VUS — 이 저장소의 주지표
 
 Range-AUC (Paparrizos et al., VLDB 2022): 라벨 경계에 sqrt 경사 버퍼를 두고

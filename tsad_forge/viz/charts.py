@@ -28,7 +28,11 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from tsad_forge.runner.aggregation import drop_duplicated_entities, group_of_entity
+from tsad_forge.runner.aggregation import (
+    EntityFilter,
+    drop_duplicated_entities,
+    group_of_entity,
+)
 from tsad_forge.runner.results import (
     add_entity_column,
     config_hash,
@@ -101,7 +105,7 @@ def _short(label: str, limit: int = 26) -> str:
 
 
 def _metric_frame(
-    results_dir: str | Path, exclude: set[tuple[str, str]] | None = None
+    results_dir: str | Path, exclude: EntityFilter | set[tuple[str, str]] | None = None
 ) -> pd.DataFrame:
     df = load_all_results(results_dir)
     if df.empty:
@@ -787,7 +791,7 @@ def generate_all(
     results_dir: str | Path = "benchmarks/results",
     out_dir: str | Path = "docs/assets/charts",
     data_dir: str | Path = "data",
-    exclude: set[tuple[str, str]] | None = None,
+    exclude: EntityFilter | set[tuple[str, str]] | None = None,
 ) -> list[Path]:
     out_dir = Path(out_dir)
     df = _metric_frame(results_dir, exclude)

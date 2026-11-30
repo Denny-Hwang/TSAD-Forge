@@ -30,6 +30,11 @@ Wu & Keogh (TKDE 2021): existing benchmarks suffer from (1) trivial anomalies,
 The UCR Anomaly Archive is a response; TSB-AD (NeurIPS 2024) relabels and curates
 40 datasets.
 
+Labels are also a judgment call at the boundaries. Moving every labeled event by ±100 samples
+reorders the middle of a ranking (Spearman ρ against the unshifted ranking: 0.88 for VUS-PR, 0.78
+for AUC-PR, 60 UCR series, 21 detectors) — VUS's built-in tolerance helps but does not remove it.
+See [methodology](../methodology.md#label-sensitivity).
+
 ## VUS — the primary metric of this repository
 
 Range-AUC (Paparrizos et al., VLDB 2022): put a sqrt-shaped tolerance buffer at label

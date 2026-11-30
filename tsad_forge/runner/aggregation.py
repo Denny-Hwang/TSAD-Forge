@@ -18,12 +18,28 @@ from __future__ import annotations
 
 import json
 import re
+from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
 
 DEFAULT_OVERLAP_FILE = Path("benchmarks/dataset_overlap.json")
 _TSB_RE = re.compile(r"^\d+_([A-Za-z0-9]+)_")
+
+# License gate. TSB-AD is curated from ~40 public datasets whose terms differ, and the TSB-AD
+# repository's Apache-2.0 license does not cover them (it ships Yahoo S5 and SWaT samples, both
+# access-restricted as standalone datasets). A TSB-AD entity enters the leaderboards only if
+# its source dataset is one whose license we have documented in docs/datasets/ (the standalone
+# loaders). Every other source is excluded until its license has been verified and added here.
+LICENSE_VERIFIED_TSB_SOURCES = frozenset({"ucr", "smd", "nab", "smap", "msl", "mgab", "psm"})
+
+
+@dataclass(frozen=True)
+class EntityFilter:
+    """Which entities count: no duplicated series, and (license_gate) no unverified TSB-AD source."""
+
+    duplicates: frozenset = frozenset()
+    license_gate: bool = True
 
 
 def source_group(dataset: str, channel: str = "all") -> str:
@@ -50,11 +66,41 @@ def load_overlap_exclusions(path: str | Path = DEFAULT_OVERLAP_FILE) -> set[tupl
     return out
 
 
+def load_entity_filter(
+    overlap_file: str | Path | None = None, license_gate: bool = True
+) -> EntityFilter:
+    """Filter for the primary aggregate; ``overlap_file=None`` applies only the license gate."""
+    dups = load_overlap_exclusions(overlap_file) if overlap_file else set()
+    return EntityFilter(frozenset(dups), license_gate)
+
+
+def is_license_verified(dataset: str, channel: str = "all") -> bool:
+    """False for TSB-AD entities whose source dataset has no documented license here."""
+    if not str(dataset).startswith("tsb_ad_"):
+        return True
+    return source_group(dataset, channel) in LICENSE_VERIFIED_TSB_SOURCES
+
+
 def drop_duplicated_entities(
-    df: pd.DataFrame, exclusions: set[tuple[str, str]] | None
+    df: pd.DataFrame, exclusions: EntityFilter | set[tuple[str, str]] | None
 ) -> pd.DataFrame:
-    """Remove rows of excluded (dataset, channel) pairs; no-op without exclusions."""
+    """Apply an entity filter to a results frame; a bare set means "duplicates only".
+
+    No-op without a filter. Rows are matched on their (dataset, channel) pair.
+    """
     if not exclusions:
         return df
-    keys = pd.MultiIndex.from_frame(df[["dataset", "channel"]].astype(str))
-    return df.loc[~keys.isin(list(exclusions))]
+    flt = (
+        exclusions
+        if isinstance(exclusions, EntityFilter)
+        else EntityFilter(frozenset(exclusions), False)
+    )
+    pairs = list(zip(df["dataset"].astype(str), df["channel"].astype(str), strict=True))
+    drop = pd.Series(
+        [
+            (p in flt.duplicates) or (flt.license_gate and not is_license_verified(*p))
+            for p in pairs
+        ],
+        index=df.index,
+    )
+    return df.loc[~drop]

@@ -24,7 +24,7 @@ import numpy as np  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from tsad_forge.runner.aggregation import load_overlap_exclusions  # noqa: E402
+from tsad_forge.runner.aggregation import load_entity_filter  # noqa: E402
 from tsad_forge.viz.charts import GEN_COLOR  # noqa: E402
 from tsad_forge.viz.leaderboard import _dataset_of, build_leaderboard  # noqa: E402
 
@@ -52,7 +52,7 @@ def main() -> int:
     ap.add_argument("--title-note", default="Gen0–2, CPU, 21 models")
     args = ap.parse_args()
 
-    ex = load_overlap_exclusions(args.overlap_file)
+    ex = load_entity_filter(args.overlap_file, license_gate=True)
     pivot, summary = build_leaderboard(args.results_dir, exclude=ex)
     point, lo, hi, n_groups = macro_with_ci(pivot)
     order = np.argsort(point)  # ascending so the best model is drawn on top
@@ -70,7 +70,7 @@ def main() -> int:
     ax.set_xlabel("VUS-PR, macro mean over source datasets (95% bootstrap CI)", fontsize=8)
     ax.set_title(
         f"TSAD-Forge full profile: {args.title_note}\n"
-        f"{pivot.shape[1]:,} entities, {n_groups} source datasets, each series counted once",
+        f"{pivot.shape[1]:,} entities, {n_groups} source datasets, each series counted once, license-verified sources only",
         fontsize=9,
     )
     handles = [

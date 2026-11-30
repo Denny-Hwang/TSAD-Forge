@@ -34,11 +34,16 @@ def _is_metric(key: str) -> bool:
 def rescore_run(
     json_path: str | Path, scores_dir: str | Path | None = None, tol: float = 1e-6
 ) -> list[dict]:
-    """Rows (run_id, metric, stored, recomputed, abs_diff, ok) for one run; [] if no scores."""
+    """Rows (run_id, metric, stored, recomputed, abs_diff, ok) for one run JSON file."""
     json_path = Path(json_path)
-    j = json.loads(json_path.read_text())
-    scores_dir = Path(scores_dir) if scores_dir else json_path.parent / "scores"
-    npz = scores_dir / f"{j['run_id']}.npz"
+    return rescore_record(
+        json.loads(json_path.read_text()), scores_dir or json_path.parent / "scores", tol
+    )
+
+
+def rescore_record(j: dict, scores_dir: str | Path, tol: float = 1e-6) -> list[dict]:
+    """Same for an already-loaded run record (e.g. a line of a snapshot's runs.jsonl)."""
+    npz = Path(scores_dir) / f"{j['run_id']}.npz"
     if not npz.exists():
         return []
     z = np.load(npz)
@@ -84,16 +89,27 @@ def rescore_dir(
     results_dir = Path(results_dir)
     rows: list[dict] = []
     n = 0
-    for f in sorted(results_dir.glob("*.json")):
-        try:
-            j = json.loads(f.read_text())
-        except json.JSONDecodeError:
-            continue
+
+    def records():
+        files = [
+            f for f in sorted(results_dir.glob("*.json")) if f.name != "SNAPSHOT_MANIFEST.json"
+        ]
+        for f in files:
+            try:
+                yield json.loads(f.read_text())
+            except json.JSONDecodeError:
+                continue
+        if not files and (results_dir / "runs.jsonl").exists():  # an unpacked snapshot
+            with open(results_dir / "runs.jsonl") as fh:
+                for line in fh:
+                    yield json.loads(line)
+
+    for j in records():
         if "run_id" not in j or "metrics" not in j:
             continue
         if models and j.get("model") not in models:
             continue
-        got = rescore_run(f, scores_dir or results_dir / "scores", tol)
+        got = rescore_record(j, scores_dir or results_dir / "scores", tol)
         if got:
             rows.extend(got)
             n += 1

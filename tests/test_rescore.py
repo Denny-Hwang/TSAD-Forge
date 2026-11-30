@@ -41,3 +41,14 @@ def test_cli_flags_edited_results(results, tmp_path, capsys):
 
 def test_no_scores_is_an_error(tmp_path):
     assert main(["results", "rescore", "--results-dir", str(tmp_path)]) == 1
+
+
+def test_rescore_works_on_an_unpacked_snapshot(results, tmp_path):
+    """A fetched snapshot has runs.jsonl instead of per-run JSON files."""
+    from tsad_forge.runner.snapshot import pack_snapshot, unpack_snapshot
+
+    snap = pack_snapshot(results, tmp_path / "snaps", "s", with_scores=True)
+    dest = unpack_snapshot(snap, tmp_path / "unpacked")
+    assert not list(dest.glob("[a-z]*__*.json"))
+    report = rescore_dir(dest)
+    assert report["run_id"].nunique() == 2 and report["ok"].all()

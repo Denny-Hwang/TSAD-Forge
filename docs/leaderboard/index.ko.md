@@ -51,7 +51,7 @@
 ## Full 벤치마크 — Gen0–2 (CPU)
 
 출처: 결과 스냅샷 [`results-full-cpu-20261124`](https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124)
-— 모델 21개 × 데이터셋 11개, 35,259 runs, 실패 0건. 같은 시리즈는 한 번만 세어, TSB-AD 안의 독립 엔티티 사본 369개를 뺀 1,152개 시리즈를 평가했다([정의](../headline-numbers.md)). **표와 순위 견고성: [full 리더보드](full.md).**
+— 모델 21개 × 데이터셋 11개, 19,780 runs, 실패 0건. 독립 엔티티 사본 369개를 뺀 485개 시리즈를 평가했으므로 같은 시리즈를 한 번만 센다. 라이선스가 문서화되지 않은 원천의 TSB-AD 시리즈(로컬 실행 667개)는 게시하지 않았다([정의](../headline-numbers.md)). **표와 순위 견고성: [full 리더보드](full.md).**
 
 !!! warning "Gen0–2만 포함 — 세대에 대한 결론이 아닙니다"
     아래 차트에는 Gen3–5(딥러닝, SSM, 파운데이션) 행이 없습니다(GPU 실행 대기). 따라서

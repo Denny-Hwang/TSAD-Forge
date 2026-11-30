@@ -20,19 +20,18 @@ Detectors from 1930s control charts to 2020s foundation models, one evaluation p
 
 | Detectors | Datasets | Published runs¹ | Evaluated series¹ | Learning track |
 | :---: | :---: | :---: | :---: | :---: |
-| **40+**, Gen 0–5 | **14** loaders (3 access-restricted) | **35,259**, 0 failed | **1,152** from 30 source datasets | **10** chapters + notebooks, EN/KO |
+| **40+**, Gen 0–5 | **14** loaders (3 access-restricted) | **19,780**, 0 failed | **485** from 9 source datasets | **10** chapters + notebooks, EN/KO |
 
-<sub>¹ Snapshot `results-full-cpu-20261124` (2026-11-24): Gen 0–2 only, 21 detectors, CPU. Series are counted once
-after removing 369 TSB-AD copies of standalone dataset entities. Definitions and counting rules: [headline numbers](docs/headline-numbers.md).</sub>
+<sub>¹ Snapshot `results-full-cpu-20261124` (2026-11-24): Gen 0–2 only, 21 detectors, CPU. Of 854 entities with a defined VUS-PR in the snapshot, 369 TSB-AD copies of standalone entities are left out (a further 667 TSB-AD series from sources without a documented license are not published at all). Definitions and counting rules: [headline numbers](docs/headline-numbers.md).</sub>
 
 ## What the numbers say so far
 
-![VUS-PR by detector, Gen 0–2, 1,152 entities](docs/assets/readme_leaderboard.png)
+![VUS-PR by detector, Gen 0–2, 485 entities](docs/assets/readme_leaderboard.png)
 
-VUS-PR (macro mean over 30 source datasets; deterministic detectors use 1 seed, IForest 3). **Read this with its limits:**
+VUS-PR (macro mean over 9 source datasets; deterministic detectors use 1 seed, IForest 3). **Read this with its limits:**
 
 - **Gen 0–2 only.** Deep-learning, state-space and foundation models are implemented and smoke-tested, but their full-profile run is waiting for a CUDA machine. This chart cannot say whether newer generations beat older ones.
-- **Simple detectors lead here.** Sub-KNN (Gen 2) and Sub-PCA (Gen 1) are on top; the rank of most others depends on how results are aggregated (pooled, macro, per-entity rank), which the [rank-robustness table](https://denny-hwang.github.io/TSAD-Forge/leaderboard/full/) shows instead of hiding.
+- **Simple detectors lead here.** Sub-KNN (Gen 2, 0.42) is first under every aggregation and when any one dataset is left out; EWMA, Sub-PCA, Matrix Profile and KNN follow with overlapping bootstrap rank intervals. The rank of most others depends on how results are aggregated (pooled, macro, per-entity rank): e.g. EWMA is 6th pooled but 2nd macro. The [rank-robustness table](https://denny-hwang.github.io/TSAD-Forge/leaderboard/full/) shows this instead of hiding it.
 - **Rankings are not point-adjusted.** Point-adjusted F1 inflates scores until random output looks state-of-the-art (Kim et al., AAAI 2022); here it exists only behind `--legacy-pa`, with a warning.
 
 ## Quickstart
@@ -82,13 +81,13 @@ Apple Silicon: use `uv venv --python 3.11 .venv && uv pip install -e ".[dev,dl]"
 
 - **Evaluation first.** VUS-PR is the headline metric; benchmark flaws (Wu & Keogh, TKDE 2021) are documented in each dataset card, not hidden.
 - **Simple baselines are respected.** They stay on the leaderboard and win where they win (TSB-AD, NeurIPS 2024).
-- **Count once.** A series evaluated through two datasets is weighted once; see the methodology.
+- **Count once, and only licensed sources.** A series evaluated through two datasets is weighted once, and a source whose license is not documented here is left out until it is verified; see the methodology.
 - **License hygiene.** Only MIT, BSD or Apache-2.0 code is vendored; everything else is a dependency or a paper-based reimplementation, recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - **No claim without its context.** A performance statement names the metric, dataset and number of seeds; "SOTA" requires a leaderboard row.
 
 ## Known limits
 
-Gen 3–5 full-profile results are pending (GPU). Reimplemented models differ from their papers in documented ways ([fidelity levels](docs/models.md)). The TSB-AD overlap count is a lower bound (exact value matches only). TSB-AD also ships Yahoo and a few SWaT series that are restricted as standalone datasets; they appear only as TSB-AD entities.
+Gen 3–5 full-profile results are pending (GPU). Reimplemented models differ from their papers in documented ways ([fidelity levels](docs/models.md)). The TSB-AD overlap count is a lower bound (exact value matches only). The license gate keeps only TSB-AD sources whose terms are documented in this repository; Yahoo S5, SWaT and other TSB-AD sources are excluded until verified, so the benchmark is smaller than the TSB-AD archive. A few standalone datasets have loosely worded terms (UCR "free for research", NAB and SKAB data); they were reviewed as low-risk, are kept, and are listed in THIRD_PARTY_NOTICES.
 
 ## Contributing, citing, license
 

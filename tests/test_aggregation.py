@@ -61,3 +61,31 @@ def test_pooled_and_macro_ranks_can_disagree():
     # ranks come with a spread, not a bare ordering
     assert {"lodo_best", "lodo_worst", "boot_lo", "boot_hi", "p_top3"} <= set(rb.columns)
     assert (rb["boot_lo"] <= rb["boot_hi"]).all()
+
+
+def test_license_gate_keeps_only_documented_tsb_sources():
+    from tsad_forge.runner.aggregation import EntityFilter, is_license_verified
+
+    assert is_license_verified("ucr", "5") and is_license_verified("smd", "machine-1-1")
+    assert is_license_verified("tsb_ad_u", "001_NAB_id_1_Facility_tr_1007_1st_2014.csv")
+    for src in ("YAHOO", "SWaT", "WSD", "Exathlon"):
+        assert not is_license_verified("tsb_ad_u", f"001_{src}_id_1_X_tr_5_1st_9.csv")
+
+    df = pd.DataFrame(
+        {
+            "dataset": ["tsb_ad_u", "tsb_ad_u", "tsb_ad_u", "ucr"],
+            "channel": [
+                "001_YAHOO_id_1_X_tr_5_1st_9.csv",  # unverified source -> dropped
+                "002_NAB_id_2_X_tr_5_1st_9.csv",  # verified source, but a duplicate -> dropped
+                "003_NAB_id_3_X_tr_5_1st_9.csv",  # kept
+                "1",
+            ],
+        }
+    )
+    flt = EntityFilter(frozenset({("tsb_ad_u", "002_NAB_id_2_X_tr_5_1st_9.csv")}), True)
+    assert list(drop_duplicated_entities(df, flt)["channel"]) == [
+        "003_NAB_id_3_X_tr_5_1st_9.csv",
+        "1",
+    ]
+    only_gate = drop_duplicated_entities(df, EntityFilter(frozenset(), True))
+    assert len(only_gate) == 3  # the license gate alone keeps the duplicate
