@@ -16,6 +16,7 @@ EXPECTED_CHARTS = {
     "metric_divergence",
     "case_viewer",
     "dataset_cards",
+    "failure_modes",  # extra beyond the 8 specified charts (CLAUDE.md §6)
 }
 
 
@@ -36,10 +37,10 @@ def results(tmp_path_factory):
     return rd
 
 
-def test_all_eight_charts_generated(results, tmp_path):
+def test_all_charts_generated(results, tmp_path):
     out = tmp_path / "charts"
     paths = generate_all(results, out, data_dir=tmp_path / "nodata")
-    assert len(paths) == 8
+    assert len(paths) == 9  # the 8 specified charts + failure_modes
     names = {p.stem for p in paths}
     assert names == EXPECTED_CHARTS
     for p in paths:

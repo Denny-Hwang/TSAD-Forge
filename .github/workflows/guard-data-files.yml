@@ -1,0 +1,21 @@
+# Blocks dataset-like files (csv/npz/zip/...) and files over 5 MB in pull requests unless
+# allowlisted in .github/allowed_data_files.txt. Enforces CLAUDE.md §10-3 in CI; the local
+# pre-commit hook is bypassable (git commit --no-verify, or hooks never installed).
+name: Guard data files
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    name: No unapproved data files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check added/modified files
+        run: python3 scripts/check_data_files.py --base "origin/${{ github.base_ref }}"

@@ -212,3 +212,19 @@ def test_snapshot_keeps_mps_runs_and_labels(tmp_path):
     links = dict(zip(summary.index.get_level_values("model"), summary["example_run"], strict=True))
     assert links["m@mps"] == "m__d__all__seed0__mpshash00000"
     assert (rd / f"{links['m@mps']}.json").exists()
+
+
+def test_manifest_records_data_revision(results, tmp_path):
+    """A snapshot names the data revision (sha256 of each dataset's local MANIFEST.json)."""
+    import hashlib
+
+    data = tmp_path / "data"
+    (data / "synthetic").mkdir(parents=True)
+    body = b'{"file.txt": "abc"}'
+    (data / "synthetic" / "MANIFEST.json").write_bytes(body)
+    snap = pack_snapshot(results, tmp_path / "snaps", "with-data", data_dir=data)
+    manifest = json.loads((snap / "MANIFEST.json").read_text())
+    assert manifest["data_manifests"]["synthetic"] == hashlib.sha256(body).hexdigest()
+
+    snap2 = pack_snapshot(results, tmp_path / "snaps", "no-data", data_dir=tmp_path / "empty")
+    assert json.loads((snap2 / "MANIFEST.json").read_text())["data_manifests"]["synthetic"] is None

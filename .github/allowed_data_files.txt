@@ -1,0 +1,9 @@
+# Paths (fnmatch patterns) exempt from scripts/check_data_files.py. Keep this list short:
+# datasets are never committed (CLAUDE.md §10-3); large result sets go to release snapshots.
+
+# result rows for reproducibility (parquet + JSON, small per run)
+benchmarks/results/*
+# model/data checksums (text)
+tsad_forge/data/checksums/*
+# vendored plotly bundle for the docs (4.8 MB)
+docs/assets/js/plotly.min.js

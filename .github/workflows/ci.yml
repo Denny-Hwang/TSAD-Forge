@@ -35,6 +35,8 @@ jobs:
         run: pytest -rs
       - name: CLI smoke (M0 DoD)
         run: tsad-forge run --model dummy --data synthetic --results-dir /tmp/ci-results
+      - name: Mini profile smoke (28 runs, synthetic only without downloaded data)
+        run: python benchmarks/run_all.py --profile configs/mini.yaml --results-dir /tmp/mini-results
 
   # Gen3-5(torch) 모델 테스트 — 메인 job은 torch가 없어 전부 스킵되므로 별도 job에서
   # CPU 휠로 실제 실행한다 (리뷰 P0-5: "pytest 녹색"이 코드베이스 절반만 검증하던 문제)

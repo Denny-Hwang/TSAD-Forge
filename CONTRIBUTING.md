@@ -33,6 +33,21 @@ pytest                            # must be green before any PR
 ruff check . && black --check . && python -m mypy tsad_forge
 ```
 
+## Wanted contributions
+
+Concrete, scoped items where help is most useful (details and license verdicts in
+[docs/roadmap.md](docs/roadmap.md) and the [research archive](docs/archive.md)):
+
+- **GPU full run for Gen3-5.** The full profile's Gen0-2 CPU part is published as a release
+  snapshot; the deep-learning, SSM and foundation rows need a CUDA machine
+  (`configs/full.yaml`, 8 GB VRAM). Run it and open a PR with the snapshot.
+- **Models:** DAMP, SAND, RRCF (reimplementation), SR-CNN, a faithful TranAD port (BSD-3).
+- **Datasets:** Exathlon, CATS, GHL, Genesis (loader + dataset card + checksums).
+- **Methodology:** streaming/online scoring track, contamination-robustness curves,
+  global-threshold transfer evaluation.
+- **Verification:** an independent check of any metric against the TSB-AD reference
+  implementation on your own series, reported as an issue.
+
 ## Checklist: adding a model
 
 1. Subclass `BaseDetector` (`fit(train)`, `score(test) -> np.ndarray[T]`,

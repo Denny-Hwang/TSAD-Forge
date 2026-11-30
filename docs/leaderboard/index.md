@@ -51,7 +51,7 @@ row can be resolved back to its full configuration in `benchmarks/results/*.json
 ## Full benchmark — Gen0–2 (CPU)
 
 Source: result snapshot [`results-full-cpu-20261124`](https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124)
-— 21 models × 11 datasets, 1,521 entities, 35,259 runs, 0 failures. **Table: [full leaderboard](full.md).**
+— 21 models × 11 datasets, 35,259 runs, 0 failures. Each underlying series is counted once: 1,152 evaluated series after removing 369 TSB-AD copies of standalone entities ([definitions](../headline-numbers.md)). **Table and rank-robustness: [full leaderboard](full.md).**
 
 !!! warning "Gen0–2 only — no verdict on generations"
     The charts below contain no Gen3–5 rows (deep learning, SSM, foundation models wait for the
@@ -90,3 +90,10 @@ Source: result snapshot [`results-full-cpu-20261124`](https://github.com/Denny-H
 ### Dataset statistics
 
 <iframe src="../assets/charts_full/dataset_cards.html" width="100%" height="520" frameborder="0"></iframe>
+
+### Failure modes
+
+Which anomalies each detector misses, how late it fires, and how often it alarms where nothing
+happened, at each run's threshold (seed 0).
+
+<iframe src="../assets/charts_full/failure_modes.html" width="100%" height="700" frameborder="0"></iframe>

@@ -16,3 +16,15 @@ repos:
       - id: check-yaml
       - id: check-added-large-files
         args: [--maxkb=1000]  # 데이터셋 커밋 방지 (CLAUDE.md §10-3)
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: check-data-files
+        name: block dataset-like files (CLAUDE.md §10-3)
+        entry: python scripts/check_data_files.py --staged
+        language: system
+        pass_filenames: false
+        always_run: true

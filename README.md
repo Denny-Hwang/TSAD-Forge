@@ -1,69 +1,95 @@
+<div align="center">
+
 # TSAD-Forge
 
-**A Reproducible Benchmarking and Learning Ecosystem for Time-Series Anomaly Detection**
+### Time-series anomaly detection, benchmarked honestly.
 
-TSAD-Forge organizes time-series anomaly detection (TSAD) methods by *generation* — from
-1930s statistical control charts to 2020s state-space and foundation models — and evaluates
-them under a single, honest protocol:
+Detectors from 1930s control charts to 2020s foundation models, one evaluation protocol, every number reproducible from a config.
 
-- **VUS-PR is the primary metric** (Paparrizos et al., VLDB 2022). Point-adjusted F1 (PA-F1)
-  is never computed by default because it inflates performance (Kim et al., AAAI 2022) — it is
-  available only behind a `--legacy-pa` flag, with a warning attached.
-- **Simple baselines are respected**: leaderboards honestly show when Sub-PCA, Matrix Profile,
-  or IForest beat deep models (cf. TSB-AD, NeurIPS 2024).
-- **Everything is reproducible**: fixed seeds, config-hash-tracked runs, raw scores stored so
-  metrics can be recomputed.
+[Leaderboard](https://denny-hwang.github.io/TSAD-Forge/leaderboard/) ·
+[Learn (ch01–ch10)](https://denny-hwang.github.io/TSAD-Forge/learn/) ·
+[Results snapshot](https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124) ·
+[Docs](https://denny-hwang.github.io/TSAD-Forge/) ·
+[한국어](README.ko.md)
 
-> A learning track (theory chapters ch01–ch10 with companion notebooks) is available
-> under [docs/learn/](docs/learn/) and on the project site.
+[![CI](https://github.com/Denny-Hwang/TSAD-Forge/actions/workflows/ci.yml/badge.svg)](https://github.com/Denny-Hwang/TSAD-Forge/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+![Python](https://img.shields.io/badge/python-3.11-blue.svg)
+
+</div>
+
+| Detectors | Datasets | Published runs¹ | Evaluated series¹ | Learning track |
+| :---: | :---: | :---: | :---: | :---: |
+| **40+**, Gen 0–5 | **14** loaders (3 access-restricted) | **35,259**, 0 failed | **1,152** from 30 source datasets | **10** chapters + notebooks, EN/KO |
+
+<sub>¹ Snapshot `results-full-cpu-20261124` (2026-11-24): Gen 0–2 only, 21 detectors, CPU. Series are counted once
+after removing 369 TSB-AD copies of standalone dataset entities. Definitions and counting rules: [headline numbers](docs/headline-numbers.md).</sub>
+
+## What the numbers say so far
+
+![VUS-PR by detector, Gen 0–2, 1,152 entities](docs/assets/readme_leaderboard.png)
+
+VUS-PR (macro mean over 30 source datasets; deterministic detectors use 1 seed, IForest 3). **Read this with its limits:**
+
+- **Gen 0–2 only.** Deep-learning, state-space and foundation models are implemented and smoke-tested, but their full-profile run is waiting for a CUDA machine. This chart cannot say whether newer generations beat older ones.
+- **Simple detectors lead here.** Sub-KNN (Gen 2) and Sub-PCA (Gen 1) are on top; the rank of most others depends on how results are aggregated (pooled, macro, per-entity rank), which the [rank-robustness table](https://denny-hwang.github.io/TSAD-Forge/leaderboard/full/) shows instead of hiding.
+- **Rankings are not point-adjusted.** Point-adjusted F1 inflates scores until random output looks state-of-the-art (Kim et al., AAAI 2022); here it exists only behind `--legacy-pa`, with a warning.
 
 ## Quickstart
 
 ```bash
 git clone https://github.com/Denny-Hwang/TSAD-Forge.git && cd TSAD-Forge
 pip install -e ".[dev]"
-tsad-forge run --model dummy --data synthetic
+tsad-forge run --model sub_pca --data synthetic
 ```
 
-On macOS (Apple Silicon) use uv instead of `environment.yml` (CUDA-only):
-`uv venv --python 3.11 .venv && source .venv/bin/activate && uv pip install -e ".[dev,dl]"`.
-See the [docs home](docs/index.md) for MPS notes.
-
-This runs a dummy detector on synthetic data end-to-end (generate → fit → score → threshold →
-metrics → results parquet/JSON under `benchmarks/results/`).
-
-### Bring Your Own Data (BYOD)
+Your own data (CSV or parquet, optional `timestamp` and `label` columns; without labels you get scores and a threshold, with labels the full metric set):
 
 ```bash
-tsad-forge run --model dummy --data path/to/your.csv
+tsad-forge run --model iforest --data path/to/your.csv
 ```
 
-CSV/parquet with an optional `timestamp` column and an optional `label` column. Without labels
-you get scores + threshold decisions; with labels you get the full metric suite.
-(Real models land in milestones M3–M5; see `CLAUDE.md` §8.)
+Apple Silicon: use `uv venv --python 3.11 .venv && uv pip install -e ".[dev,dl]"` instead of `environment.yml` (CUDA only); details and MPS caveats in the [docs home](docs/index.md).
 
-## Repository layout
+## Where to start
 
-See [CLAUDE.md](CLAUDE.md) for the full project specification. In short:
+| You are | Start here |
+| :--- | :--- |
+| **New to TSAD** | [Learning track](docs/learn/index.md): ten chapters (Korean text, English terms) with a notebook each, from control charts to Mamba and foundation models, then evaluation and thresholds |
+| **Comparing methods** | [Leaderboard](https://denny-hwang.github.io/TSAD-Forge/leaderboard/), [model catalog](docs/models.md) (what each row measures, reimplementation vs. upstream), [methodology](docs/methodology.md) |
+| **Applying to your data** | `tsad-forge run --data your.csv`, then [ch09](docs/learn/ch09_industrial.md) (regimes vs. faults, sparse labels, cold start) |
+| **Reproducing or extending** | [Results snapshot](https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124) (`tsad-forge results fetch`), [CONTRIBUTING](CONTRIBUTING.md), [roadmap](docs/roadmap.md) |
 
-| Path | Purpose |
-|---|---|
-| `tsad_forge/data/` | Dataset registry, loaders (unified `TSADDataset` schema), download CLI |
-| `tsad_forge/models/` | Detectors by generation (Gen1 statistical → Gen5 SSM/foundation), unified `BaseDetector` API |
-| `tsad_forge/evaluation/` | Metrics (VUS-PR primary), thresholding (SPOT/conformal/quantile), protocol |
-| `tsad_forge/synthetic/` | Synthetic anomaly injectors (spike / level shift / pattern / contextual) |
-| `tsad_forge/runner/` | Config-based experiment runner with resume support |
-| `benchmarks/` | Benchmark matrix runner + results (parquet + JSON) |
-| `docs/` | Learning track (ch01–ch10, Korean) + leaderboard, published to GitHub Pages |
+## How an experiment runs
 
-## Datasets
+1. **Data**: `tsad-forge download <dataset>` fetches public data with a pinned SHA-256 manifest. Datasets are never committed; access-restricted ones (SWaT, WADI, Yahoo S5) ship an application guide and a loader only.
+2. **Detector**: every model implements `fit(train)` and `score(test)` and returns a continuous anomaly score. Thresholding is a separate step (SPOT/DSPOT, conformal, quantile).
+3. **Run**: a config fixes seeds and hyperparameters; each run records a `config_hash`, the commit, runtime and memory, and stores the raw scores so metrics can be recomputed.
+4. **Evaluate**: primary metric VUS-PR; also VUS-ROC, AUC-PR/ROC, affiliation-F1, range-F1, event-F1 and standard F1. Metric implementations are checked against the TSB-AD reference.
+5. **Read**: the leaderboard states its aggregation, shows a bootstrap interval and rank spread, and keeps TSB-AD as a separate protocol track.
 
-Datasets are **never committed** to this repository. `tsad-forge download <dataset>` fetches
-public datasets with SHA256 verification; restricted datasets (Yahoo S5, SWaT/WADI) get
-application instructions and local-placement loaders only. See `docs/datasets/`.
+## Generations
 
-## License
+| Gen | Era | Examples |
+| :--- | :--- | :--- |
+| 1 Statistical | 1930s–2000s | CUSUM, EWMA, Hotelling T², PCA-T²/SPE, Sub-PCA, STL residual |
+| 2 Classical ML | 2000–2016 | LOF, OC-SVM, IForest, KNN, Sub-KNN, Matrix Profile |
+| 3 Deep recon/forecast | 2015–2020 | AE, LSTM-AD, VAE (Donut), DAGMM, OmniAnomaly, USAD |
+| 4 Graph / Transformer | 2020–2023 | GDN, MTAD-GAT, Anomaly Transformer, TranAD, DCdetector, TimesNet |
+| 5 SSM / foundation | 2023– | MambaTSAD (faithful and fixed variants), MOMENT, Chronos, TimesFM |
 
-Apache-2.0 for code in this repository. Third-party code and datasets are tracked in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) — only permissive-licensed (MIT/BSD/Apache-2.0)
-code is ever vendored.
+## Principles
+
+- **Evaluation first.** VUS-PR is the headline metric; benchmark flaws (Wu & Keogh, TKDE 2021) are documented in each dataset card, not hidden.
+- **Simple baselines are respected.** They stay on the leaderboard and win where they win (TSB-AD, NeurIPS 2024).
+- **Count once.** A series evaluated through two datasets is weighted once; see the methodology.
+- **License hygiene.** Only MIT, BSD or Apache-2.0 code is vendored; everything else is a dependency or a paper-based reimplementation, recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **No claim without its context.** A performance statement names the metric, dataset and number of seeds; "SOTA" requires a leaderboard row.
+
+## Known limits
+
+Gen 3–5 full-profile results are pending (GPU). Reimplemented models differ from their papers in documented ways ([fidelity levels](docs/models.md)). The TSB-AD overlap count is a lower bound (exact value matches only). TSB-AD also ships Yahoo and a few SWaT series that are restricted as standalone datasets; they appear only as TSB-AD entities.
+
+## Contributing, citing, license
+
+Contributions are welcome: see [CONTRIBUTING](CONTRIBUTING.md) for the model and dataset checklists and the list of wanted work. Cite via [CITATION.cff](CITATION.cff). Code is Apache-2.0 ([LICENSE](LICENSE)); third-party code and data terms are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
