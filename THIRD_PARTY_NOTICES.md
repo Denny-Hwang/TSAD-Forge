@@ -93,5 +93,6 @@ TSB-AD 저장소(Apache-2.0)의 라이선스는 그것이 큐레이션한 데이
   (UCR, SMD, NAB, SMAP, MSL, MGAB, PSM — 독립 로더 카드가 있는 원천).
 - 제외된 원천(예: YAHOO, WSD, Exathlon, SVDB, OPPORTUNITY, GHL, MITDB, Stock, IOPS, TAO, TODS,
   LTDB, NEK, CATSv2, SWaT, ...)은 원 라이선스를 확인해 목록에 추가하기 전에는 다시 포함하지 않는다.
-- 독립 데이터셋 카드의 라이선스 문구가 모호한 것(UCR "free for research", NAB·SKAB의 데이터
-  조건)은 별도로 확인 중이며, 확인 결과에 따라 이 목록과 카드를 갱신한다.
+- 독립 데이터셋 카드의 라이선스 문구가 느슨한 것(UCR "free for research", NAB·SKAB의 데이터
+  조건)은 위험이 낮다고 판단해 그대로 사용한다(2026-11-29 결정). 이 항목은 위험이 변하면
+  (예: 배포 조건 변경 확인) 다시 검토한다.

@@ -13,14 +13,14 @@ README와 리더보드 페이지에 나오는 모든 수치는 여기서 정의�
 | 스냅샷의 탐지기 | **21**개 | Gen 0–2만(`configs/full.yaml`의 CPU 부분). Gen 3–5는 없다. | `MANIFEST.json` → `counts.models` |
 | 데이터셋 로더 | **14**개 | 등록된 실데이터 로더. 이 중 3개(SWaT, WADI, Yahoo S5)는 접근 제한이라 로컬 파일에서만 로드한다. 합성 생성기는 세지 않는다. | `tsad-forge list datasets` |
 | 스냅샷의 데이터셋 | **11**개 | 실행이 1건 이상인 데이터셋: TSB-AD-U, TSB-AD-M, UCR, NAB, SMAP, MSL, SMD, SKAB, MGAB, PSM, MBA. | `MANIFEST.json` → `counts.datasets` |
-| 실행(run) | **35,259**건, 실패 0 | 1 run = (탐지기, 엔티티, 시드) 1건. 결정적 탐지기는 시드 0만, IForest는 시드 0–2. | `MANIFEST.json` → `counts.runs`, `counts.failures` |
-| 실행이 있는 엔티티 | **1,533**개 | 1 엔티티 = 데이터셋의 시리즈·채널 묶음·머신·파일 하나. | `results.parquet`의 (dataset, channel) 고유 쌍 |
-| VUS-PR이 정의된 엔티티 | **1,521**개 | 12개는 test 구간에 이상 샘플이 없어(NAB "이상 없음" 시리즈, 이상이 train에 있는 TSB-AD 시리즈 등) VUS-PR이 정의되지 않으므로 모든 순위에서 제외한다. | 지표 `vus_pr` 행 |
-| 제외: 라이선스 게이트 | **667**개 | 이 저장소에 라이선스가 문서화되지 않은 원천의 TSB-AD 시리즈(YAHOO 254, WSD 111, Exathlon 59, SVDB 51, OPPORTUNITY 37, GHL 25, MITDB 21, ... SWaT 3). 각 라이선스가 확인될 때까지 제외한다. | `tsad_forge/runner/aggregation.py`의 `LICENSE_VERIFIED_TSB_SOURCES` |
+| 실행(run, 게시본) | **19,780**건, 실패 0 | 1 run = (탐지기, 엔티티, 시드) 1건. 결정적 탐지기는 시드 0만, IForest는 시드 0–2. 로컬 full 실행은 35,259건이었고, 라이선스가 문서화되지 않은 원천의 15,479건은 게시하지 않았다(라이선스 게이트). | `MANIFEST.json` → `counts.runs`, `counts.failures` |
+| 실행이 있는 엔티티 | **860**개 | 1 엔티티 = 데이터셋의 시리즈·채널 묶음·머신·파일 하나. | `results.parquet`의 (dataset, channel) 고유 쌍 |
+| VUS-PR이 정의된 엔티티 | **854**개 | 6개는 test 구간에 이상 샘플이 없어(NAB "이상 없음" 시리즈, 이상이 train에 있는 TSB-AD 시리즈 등) VUS-PR이 정의되지 않으므로 모든 순위에서 제외한다. | 지표 `vus_pr` 행 |
+| 제외: 라이선스 게이트 | **667**개 | 로컬 실행에서 VUS-PR이 정의된 1,521개 중, 이 저장소에 라이선스가 문서화되지 않은 원천의 TSB-AD 시리즈(YAHOO 254, WSD 111, Exathlon 59, SVDB 51, OPPORTUNITY 37, GHL 25, MITDB 21, ... SWaT 3). 각 라이선스가 확인될 때까지 제외하며 게시 스냅샷에 들어 있지 않다. | `tsad_forge/runner/aggregation.py`의 `LICENSE_VERIFIED_TSB_SOURCES` |
 | 제외: 중복 | **369**개 | 남은 TSB-AD 시리즈 중 독립 엔티티와 값이 정확히 같은 것. 같은 시리즈를 한 번만 세고, 공식 분할을 가진 독립 사본을 남긴다. 하한(정확 일치만). | [방법론](methodology.md#counting-once), `benchmarks/dataset_overlap.json` |
-| **평가 시리즈**(대표 수치) | **485**개 | 1,521 − 667 − 369. | `tsad-forge viz --profile full --overlap-file benchmarks/dataset_overlap.json` |
+| **평가 시리즈**(대표 수치) | **485**개 | 854 − 369 (로컬 실행 기준 1,521 − 667 − 369). | `tsad-forge viz --profile full --overlap-file benchmarks/dataset_overlap.json` |
 | 원천 데이터셋 | **9**개 | macro 평균에 쓰는 그룹: UCR, SMD, NAB, SMAP, MSL, MGAB, SKAB, PSM, MBA(남은 TSB-AD 시리즈는 원천 그룹에 합류). PSM과 MBA는 시리즈가 각각 1개다. | `tsad_forge/runner/aggregation.py` |
-| 지표 행 | 490,866 | 1행 = (run, 지표). 실험 수가 아니다. | `MANIFEST.json` → `counts.metric_rows` |
+| 지표 행 | 275,540 | 1행 = (run, 지표). 실험 수가 아니다. | `MANIFEST.json` → `counts.metric_rows` |
 | 학습 트랙 | **10**개 챕터 | `docs/learn/ch01`–`ch10`, 챕터마다 영어·한국어 페이지와 노트북 1개. | `docs/learn/`, `notebooks/` |
 
 ## 일부러 대표 수치로 쓰지 않는 것

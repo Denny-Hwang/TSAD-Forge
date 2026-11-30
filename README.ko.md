@@ -6,7 +6,7 @@
 
 ## 현재까지의 결과
 
-스냅샷 `results-full-cpu-20261124` (2026-11-24, **Gen 0–2만**, 탐지기 21개, CPU): 실행 35,259건, 실패 0건. 라이선스가 확인되지 않은 TSB-AD 원천 667개 시리즈와 독립 데이터셋 사본 369개를 뺀 485개(원천 데이터셋 9개)에서, VUS-PR을 원천 데이터셋 단위로 macro 평균해 정렬했습니다(결정적 모델 시드 1개, IForest 3개).
+스냅샷 `results-full-cpu-20261124` (2026-11-24, **Gen 0–2만**, 탐지기 21개, CPU): 실행 19,780건, 실패 0건(라이선스가 확인되지 않은 TSB-AD 원천은 게시하지 않았습니다). VUS-PR이 정의된 854개 시리즈에서 독립 데이터셋 사본 369개를 뺀 485개(원천 데이터셋 9개)에서, VUS-PR을 원천 데이터셋 단위로 macro 평균해 정렬했습니다(결정적 모델 시드 1개, IForest 3개).
 
 - **딥러닝·SSM·파운데이션(Gen 3–5)은 구현되어 있지만 full 프로파일 결과가 아직 없습니다**(CUDA 환경 대기). 이 결과로는 "세대가 오르면 성능이 오르는가"에 답할 수 없습니다.
 - 이 스냅샷에서는 Sub-KNN(Gen 2, 0.42)이 모든 집계 방식과 데이터셋 하나씩 빼기에서 1위이고, EWMA·Sub-PCA·Matrix Profile·KNN이 bootstrap 순위 구간이 겹치며 뒤따릅니다. 나머지 순위는 집계 방식(pooled, macro, 엔티티별 순위)에 따라 달라지며(예: EWMA는 pooled 6위, macro 2위), [순위 견고성 표](https://denny-hwang.github.io/TSAD-Forge/leaderboard/full/)가 이를 그대로 보여 줍니다.
@@ -37,6 +37,6 @@ tsad-forge run --model sub_pca --data synthetic
 
 ## 알려진 한계
 
-Gen 3–5 full 결과 미완. 재구현 모델은 원 논문과 다른 점이 있고 [모델 카탈로그](docs/models.md)에 명시합니다. TSB-AD 중복 수(369)는 값이 정확히 일치한 경우만 센 하한입니다. 라이선스 게이트는 이 저장소에 라이선스가 문서화된 TSB-AD 원천만 남기므로 Yahoo S5, SWaT 등은 확인될 때까지 제외되고, 벤치마크는 TSB-AD 아카이브보다 작습니다. 독립 데이터셋 일부(UCR, NAB, SKAB 데이터)의 라이선스 문구는 확인 중입니다.
+Gen 3–5 full 결과 미완. 재구현 모델은 원 논문과 다른 점이 있고 [모델 카탈로그](docs/models.md)에 명시합니다. TSB-AD 중복 수(369)는 값이 정확히 일치한 경우만 센 하한입니다. 라이선스 게이트는 이 저장소에 라이선스가 문서화된 TSB-AD 원천만 남기므로 Yahoo S5, SWaT 등은 확인될 때까지 제외되고, 벤치마크는 TSB-AD 아카이브보다 작습니다. 독립 데이터셋 일부(UCR "free for research", NAB·SKAB 데이터)는 문구가 느슨하지만 위험이 낮다고 검토해 유지하며 THIRD_PARTY_NOTICES에 기록했습니다.
 
 라이선스: Apache-2.0. 인용: [CITATION.cff](CITATION.cff).

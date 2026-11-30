@@ -20,9 +20,9 @@ Detectors from 1930s control charts to 2020s foundation models, one evaluation p
 
 | Detectors | Datasets | Published runs¹ | Evaluated series¹ | Learning track |
 | :---: | :---: | :---: | :---: | :---: |
-| **40+**, Gen 0–5 | **14** loaders (3 access-restricted) | **35,259**, 0 failed | **485** from 9 source datasets | **10** chapters + notebooks, EN/KO |
+| **40+**, Gen 0–5 | **14** loaders (3 access-restricted) | **19,780**, 0 failed | **485** from 9 source datasets | **10** chapters + notebooks, EN/KO |
 
-<sub>¹ Snapshot `results-full-cpu-20261124` (2026-11-24): Gen 0–2 only, 21 detectors, CPU. Of 1,521 entities with a defined VUS-PR, 667 TSB-AD series from sources without a documented license and 369 TSB-AD copies of standalone entities are left out. Definitions and counting rules: [headline numbers](docs/headline-numbers.md).</sub>
+<sub>¹ Snapshot `results-full-cpu-20261124` (2026-11-24): Gen 0–2 only, 21 detectors, CPU. Of 854 entities with a defined VUS-PR in the snapshot, 369 TSB-AD copies of standalone entities are left out (a further 667 TSB-AD series from sources without a documented license are not published at all). Definitions and counting rules: [headline numbers](docs/headline-numbers.md).</sub>
 
 ## What the numbers say so far
 
@@ -87,7 +87,7 @@ Apple Silicon: use `uv venv --python 3.11 .venv && uv pip install -e ".[dev,dl]"
 
 ## Known limits
 
-Gen 3–5 full-profile results are pending (GPU). Reimplemented models differ from their papers in documented ways ([fidelity levels](docs/models.md)). The TSB-AD overlap count is a lower bound (exact value matches only). The license gate keeps only TSB-AD sources whose terms are documented in this repository; Yahoo S5, SWaT and other TSB-AD sources are excluded until verified, so the benchmark is smaller than the TSB-AD archive. The wording of a few standalone dataset licenses (UCR, NAB, SKAB data) is still being confirmed.
+Gen 3–5 full-profile results are pending (GPU). Reimplemented models differ from their papers in documented ways ([fidelity levels](docs/models.md)). The TSB-AD overlap count is a lower bound (exact value matches only). The license gate keeps only TSB-AD sources whose terms are documented in this repository; Yahoo S5, SWaT and other TSB-AD sources are excluded until verified, so the benchmark is smaller than the TSB-AD archive. A few standalone datasets have loosely worded terms (UCR "free for research", NAB and SKAB data); they were reviewed as low-risk, are kept, and are listed in THIRD_PARTY_NOTICES.
 
 ## Contributing, citing, license
 
