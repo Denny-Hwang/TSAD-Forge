@@ -4,7 +4,7 @@ The primary metric is **VUS-PR** (Paparrizos et al., VLDB 2022). PA-F1 is not sh
 default (see [ch07](../learn/ch07_evaluation.md) for why). The `config_hash` of every
 row can be resolved back to its full configuration in `benchmarks/results/*.json`.
 
-- Current numbers: **[lite leaderboard table](lite.md)** (auto-generated from the lite profile)
+- Current numbers: **[lite leaderboard table](lite.md)** (auto-generated from the lite profile) and **[full leaderboard table](full.md)** (Gen0–2 on CPU, full profile)
 - The charts below are auto-generated from the results parquet by `tsad-forge viz`.
 
 !!! warning "Gen3–4 numbers are under-trained DL"
@@ -45,3 +45,48 @@ row can be resolved back to its full configuration in `benchmarks/results/*.json
 ## Dataset statistics
 
 <iframe src="../assets/charts/dataset_cards.html" width="100%" height="520" frameborder="0"></iframe>
+
+---
+
+## Full benchmark — Gen0–2 (CPU)
+
+Source: result snapshot [`results-full-cpu-20261124`](https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124)
+— 21 models × 11 datasets, 1,521 entities, 35,259 runs, 0 failures. **Table: [full leaderboard](full.md).**
+
+!!! warning "Gen0–2 only — no verdict on generations"
+    The charts below contain no Gen3–5 rows (deep learning, SSM, foundation models wait for the
+    GPU run). The "Performance by generation" chart therefore shows Gen0–2 only; it cannot answer
+    whether newer generations beat older ones. Pooled means are dominated by the datasets with
+    the most entities (TSB-AD-U, UCR) — see the dataset-macro column in the table.
+
+### Performance by generation
+
+<iframe src="../assets/charts_full/generation_evolution.html" width="100%" height="520" frameborder="0"></iframe>
+
+### Leaderboard table (metric selector)
+
+<iframe src="../assets/charts_full/leaderboard_table.html" width="100%" height="620" frameborder="0"></iframe>
+
+### Model × dataset heatmap (VUS-PR)
+
+<iframe src="../assets/charts_full/heatmap.html" width="100%" height="560" frameborder="0"></iframe>
+
+### Critical difference diagram
+
+<iframe src="../assets/charts_full/critical_difference.html" width="100%" height="560" frameborder="0"></iframe>
+
+### Performance vs cost
+
+<iframe src="../assets/charts_full/perf_vs_cost.html" width="100%" height="520" frameborder="0"></iframe>
+
+### Metric divergence — evidence of PA inflation
+
+<iframe src="../assets/charts_full/metric_divergence.html" width="100%" height="520" frameborder="0"></iframe>
+
+### Case viewer
+
+<iframe src="../assets/charts_full/case_viewer.html" width="100%" height="520" frameborder="0"></iframe>
+
+### Dataset statistics
+
+<iframe src="../assets/charts_full/dataset_cards.html" width="100%" height="520" frameborder="0"></iframe>

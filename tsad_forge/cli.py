@@ -113,6 +113,12 @@ def build_parser() -> argparse.ArgumentParser:
     viz.add_argument("--out-dir", default="docs/assets/charts")
     viz.add_argument("--data-dir", default="data")
     viz.add_argument("--leaderboard-out", default="docs/leaderboard/lite.md")
+    viz.add_argument(
+        "--profile",
+        choices=["lite", "full"],
+        default="lite",
+        help="leaderboard wording/aggregation (full: per-dataset table + macro mean)",
+    )
     viz.add_argument("--catalog-out", default="docs/models.md", help="model catalog page")
 
     return p
@@ -194,7 +200,7 @@ def main(argv: list[str] | None = None) -> int:
 
         generate_all(args.results_dir, args.out_dir, args.data_dir)
         generate_eda(Path(args.out_dir).parent / "eda", args.data_dir)
-        lb = save_leaderboard(args.results_dir, args.leaderboard_out)
+        lb = save_leaderboard(args.results_dir, args.leaderboard_out, profile=args.profile)
         print(f"leaderboard: {lb}")
         from tsad_forge.models.cards import save_catalog
 

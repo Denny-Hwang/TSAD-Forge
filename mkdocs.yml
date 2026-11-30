@@ -28,6 +28,7 @@ nav:
   - Leaderboard:
       - Charts: leaderboard/index.md
       - Lite table: leaderboard/lite.md
+      - Full table (Gen0–2 CPU): leaderboard/full.md
   - Datasets:
       - Overview: datasets/index.md
       - SMAP/MSL: datasets/smap_msl.md
