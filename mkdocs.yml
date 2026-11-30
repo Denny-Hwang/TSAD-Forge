@@ -87,6 +87,7 @@ plugins:
             SECOM (reference): SECOM (참고)
 markdown_extensions:
   - admonition
+  - attr_list
   - pymdownx.superfences
   - pymdownx.arithmatex:
       generic: true

@@ -81,3 +81,17 @@ TSAD-Forge 저장소 자체의 Apache-2.0 배포에는 영향이 없다: 가중�
 
 데이터셋은 저장소에 커밋하지 않는다. 출처·라이선스·인용 정보는
 `tsad_forge/data/registry.py`와 `docs/datasets/`의 데이터셋 카드에 기록한다.
+
+### TSB-AD 큐레이션 데이터의 라이선스 게이트
+
+TSB-AD 저장소(Apache-2.0)의 라이선스는 그것이 큐레이션한 데이터셋 자체에는 적용되지 않는다.
+원천마다 조건이 다르고, 독립 데이터셋으로는 접근 제한인 Yahoo S5(259개 시리즈)와 SWaT 샘플이
+아카이브에 포함되어 있다. 이 저장소는 **라이선스가 문서화되지 않은 원천의 TSB-AD 시리즈를
+리더보드와 결과 스냅샷에서 제외한다**(2026-11-29 결정, "라이선스가 확실하지 않은 것은 제외").
+
+- 허용 목록: `tsad_forge/runner/aggregation.py`의 `LICENSE_VERIFIED_TSB_SOURCES`
+  (UCR, SMD, NAB, SMAP, MSL, MGAB, PSM — 독립 로더 카드가 있는 원천).
+- 제외된 원천(예: YAHOO, WSD, Exathlon, SVDB, OPPORTUNITY, GHL, MITDB, Stock, IOPS, TAO, TODS,
+  LTDB, NEK, CATSv2, SWaT, ...)은 원 라이선스를 확인해 목록에 추가하기 전에는 다시 포함하지 않는다.
+- 독립 데이터셋 카드의 라이선스 문구가 모호한 것(UCR "free for research", NAB·SKAB의 데이터
+  조건)은 별도로 확인 중이며, 확인 결과에 따라 이 목록과 카드를 갱신한다.

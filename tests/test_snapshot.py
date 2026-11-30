@@ -228,3 +228,35 @@ def test_manifest_records_data_revision(results, tmp_path):
 
     snap2 = pack_snapshot(results, tmp_path / "snaps", "no-data", data_dir=tmp_path / "empty")
     assert json.loads((snap2 / "MANIFEST.json").read_text())["data_manifests"]["synthetic"] is None
+
+
+def test_license_gate_leaves_restricted_sources_out_of_the_snapshot(tmp_path):
+    """A snapshot packed with the license gate carries no runs, scores or labels of
+    TSB-AD sources whose license is not documented (e.g. Yahoo S5)."""
+    import pandas as pd
+
+    rd = tmp_path / "results"
+    run_experiment({"model": "zscore", "results_dir": str(rd)}, verbose=False)
+    run_experiment({"model": "sub_pca", "results_dir": str(rd)}, verbose=False)
+    # relabel the zscore run as a TSB-AD Yahoo series (parquet row and run JSON together)
+    yahoo = "001_YAHOO_id_1_Facility_tr_100_1st_150.csv"
+    pq = next(rd.glob("zscore__*.parquet"))
+    df = pd.read_parquet(pq)
+    df["dataset"], df["channel"] = "tsb_ad_u", yahoo
+    df.to_parquet(pq)
+    js = pq.with_suffix(".json")
+    j = json.loads(js.read_text())
+    j["dataset"], j["channel"] = "tsb_ad_u", yahoo
+    js.write_text(json.dumps(j))
+
+    plain = pack_snapshot(rd, tmp_path / "snaps", "plain", with_scores=True)
+    m_plain = json.loads((plain / "MANIFEST.json").read_text())
+    assert m_plain["license_gate"] == {"applied": False}
+    assert m_plain["counts"]["runs"] == 2 and m_plain["counts"]["scores"] == 2
+
+    gated = pack_snapshot(rd, tmp_path / "snaps", "gated", with_scores=True, license_gate=True)
+    m = json.loads((gated / "MANIFEST.json").read_text())
+    assert m["license_gate"]["applied"] and "ucr" in m["license_gate"]["verified_tsb_sources"]
+    assert m["counts"]["runs"] == 1 and m["counts"]["scores"] == 1
+    assert yahoo not in (gated / "runs.jsonl").read_text()
+    assert verify_snapshot(gated) == []

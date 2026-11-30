@@ -94,19 +94,29 @@ def pack_snapshot(
     with_scores: bool = False,
     part_bytes: int = DEFAULT_PART_BYTES,
     data_dir: str | Path | None = None,
+    license_gate: bool = False,
 ) -> Path:
     """results_dir를 스냅샷 디렉터리 out_dir/name 으로 묶는다. 반환: 스냅샷 경로.
 
     with_scores면 원본 스코어를 scores-000.zip, scores-001.zip … 으로 나눠 담는다.
     각 zip은 part_bytes 이하다 (Release 자산 한도 대응).
+    license_gate면 라이선스가 확인되지 않은 TSB-AD 원천(Yahoo, SWaT, WSD ...)의 run·점수·라벨을
+    스냅샷에 넣지 않는다 (runner/aggregation.py의 LICENSE_VERIFIED_TSB_SOURCES).
     """
     from tsad_forge import __version__
+    from tsad_forge.runner.aggregation import (
+        LICENSE_VERIFIED_TSB_SOURCES,
+        EntityFilter,
+        drop_duplicated_entities,
+    )
     from tsad_forge.runner.environment import git_state
     from tsad_forge.runner.matrix import load_failures
     from tsad_forge.runner.results import load_all_results, utc_now
 
     results_dir = Path(results_dir)
     df = load_all_results(results_dir)
+    if license_gate:
+        df = drop_duplicated_entities(df, EntityFilter(frozenset(), True))
     if df.empty:
         raise FileNotFoundError(f"no results under {results_dir}")
     snap = Path(out_dir) / name
@@ -127,12 +137,14 @@ def pack_snapshot(
         )
     )
     n_runs = 0
+    kept_run_ids: set[str] = set()
     with open(snap / "runs.jsonl", "w") as f:
         for js in sorted(results_dir.glob("*.json")):
             run = json.loads(js.read_text())
             key = (run["model"], run["dataset"], run["channel"], run["seed"], run["config_hash"])
             if key in kept:  # 중복 제거에서 탈락한 구버전 실행은 넣지 않는다
                 f.write(json.dumps(run, default=str) + "\n")
+                kept_run_ids.add(run["run_id"])
                 n_runs += 1
     failures = load_failures(results_dir)
     if failures:
@@ -143,6 +155,8 @@ def pack_snapshot(
     n_scores = 0
     if with_scores:
         scores = sorted((results_dir / "scores").glob("*.npz"))
+        if license_gate:  # raw scores carry the labels, so they are filtered too
+            scores = [p for p in scores if p.stem in kept_run_ids]
         for i, group in enumerate(_plan_score_parts(scores, part_bytes)):
             part = snap / _score_part_name(i)
             with zipfile.ZipFile(part, "w", zipfile.ZIP_STORED) as z:
@@ -172,6 +186,11 @@ def pack_snapshot(
         },
         "score_parts": score_parts,
         "data_manifests": data_manifest_hashes(list(df["dataset"].unique()), data_dir),
+        "license_gate": (
+            {"applied": True, "verified_tsb_sources": sorted(LICENSE_VERIFIED_TSB_SOURCES)}
+            if license_gate
+            else {"applied": False}
+        ),
         "files": {
             p.name: {"sha256": _sha256(p), "bytes": p.stat().st_size}
             for p in sorted(snap.iterdir())

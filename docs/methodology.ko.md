@@ -110,7 +110,7 @@ window 32)이다 — 여기서 나온 DL 수치는 모델 능력을 과소평가
 - 데이터 부재(신청 필요 데이터셋, 차단된 미러)는 `no_data`로 보고하며
   조용히 누락시키지 않는다.
 
-### 같은 시리즈를 한 번만 세기 (full 프로파일)
+### 시리즈를 한 번만 세고 라이선스가 확인된 것만 쓰기 (full 프로파일) {#counting-once}
 
 TSB-AD-U/M은 full 프로파일이 공식 train/test 분할로 따로 평가하는 공개 데이터셋에서
 큐레이션되었다. 값 수준 비교(`scripts/check_dataset_overlap.py`, 결과는
@@ -120,21 +120,33 @@ TSB-AD-U/M은 full 프로파일이 공식 train/test 분할로 따로 평가하�
 MIT-BIH 계열(SVDB, MITDB, LTDB)과 PSM의 TSB-AD 판은 우리 MBA/PSM 로더와 값이 같지
 않았다. 이 수는 하한이다: 재스케일·재라벨링된 유사 사본은 탐지하지 못한다.
 
-시리즈를 두 번 가중하지 않고 프로토콜을 조용히 바꾸지도 않도록 정한 주 리더보드 규칙:
+시리즈를 두 번 가중하지 않고, 프로토콜을 조용히 바꾸지 않고, 라이선스가 불분명한 데이터를 쓰지
+않도록 정한 주 리더보드 규칙:
 
+0. **라이선스 게이트.** TSB-AD 저장소의 Apache-2.0은 그것이 큐레이션한 데이터셋에는 적용되지
+   않는다. 원천마다 조건이 다르고(접근이 제한된 것도 있다), 독립 데이터셋으로는 접근이 제한된
+   Yahoo S5와 SWaT 샘플도 들어 있다. TSB-AD 시리즈는 원천 데이터셋의 라이선스가 이 저장소에
+   문서화된 경우에만 리더보드에 들어온다(독립 로더 카드가 있는 UCR, SMD, NAB, SMAP, MSL, MGAB,
+   PSM). 나머지 원천(Yahoo, WSD, Exathlon, SVDB, OPPORTUNITY, GHL, MITDB, Stock, IOPS, TAO, TODS,
+   LTDB, NEK, CATSv2, SWaT ...)은 라이선스를 확인해 `LICENSE_VERIFIED_TSB_SOURCES`
+   (`tsad_forge/runner/aggregation.py`)에 추가할 때까지 제외한다: **VUS-PR이 정의된 엔티티
+   1,521개 중 667개**.
 1. **독립 데이터셋 사본을 남긴다.** 공식 train/test 분할을 따르기 때문이다(CLAUDE.md §4).
-   TSB-AD는 시리즈마다 다시 분할한다. 일치한 TSB-AD 사본은 주 집계와 차트에서 뺀다.
+   TSB-AD는 시리즈마다 다시 분할한다. 일치한 TSB-AD 사본(369개 추가)은 주 집계와 차트에서 뺀다.
 2. **원천 데이터셋 단위로 macro 평균한다.** 엔티티를 원천 데이터셋 그룹으로 묶고
    (TSB-AD 파일은 파일명에 적힌 데이터셋의 그룹에 속하므로 TSB-AD의 NAB 시리즈와 독립
    NAB 시리즈는 한 그룹), 그룹 평균 VUS-PR의 평균으로 정렬한다. 그룹마다 엔티티 수와
-   무관하게 같은 가중이다. 엔티티 pooled 평균은 시리즈가 가장 많은 원천(YAHOO 259개,
-   UCR 250개, WSD 111개 ...)이 정해 버린다.
-3. **순위가 1·2에 얼마나 의존하는지 보여 준다.** 순위 견고성 표에 pooled / macro /
+   무관하게 같은 가중이다. 엔티티 pooled 평균은 시리즈가 가장 많은 원천(UCR 250개, SMAP 54개,
+   NAB 52개 ...)이 정해 버린다. 0–1단계 후 **9개 그룹(UCR, SMD, NAB, SMAP, MSL, MGAB, SKAB,
+   PSM, MBA)에 엔티티 485개**가 남고, PSM과 MBA는 시리즈가 각각 1개라 bootstrap 구간이 중요하다.
+3. **순위가 0–2에 얼마나 의존하는지 보여 준다.** 순위 견고성 표에 pooled / macro /
    정규화 순위의 위치, 원천 데이터셋을 하나씩 뺐을 때 macro 순위의 범위, 층화 bootstrap
-   구간을 싣는다. Gen0–2 스냅샷에서 pooled와 macro 순서가 크게 다르다(예: `stl_residual`은
-   pooled 1위, macro 6위). 그래서 집계 방식 없는 순위만 단독으로 보고하지 않는다.
-4. **TSB-AD는 별도 트랙으로 둔다.** TSB-AD-U/M 전체(중복 제거 없음)를 변형별로 보고해
-   TSB-AD 논문과 비교할 수 있게 하되, 주 집계에는 더하지 않는다.
+   구간을 싣는다. Gen0–2 스냅샷에서 pooled와 macro 순서가 다르다(예: `ewma`는 pooled 6위,
+   macro 2위, `stl_residual`은 pooled 3위, macro 8위). 그래서 집계 방식 없는 순위만 단독으로
+   보고하지 않는다. `sub_knn`은 모든 집계 방식과 모든 하나 빼기에서 1위다.
+4. **TSB-AD는 라이선스 확인된 부분집합으로 별도 트랙에 둔다.** 확인된 원천의 TSB-AD-U/M
+   시리즈(중복 제거 없음)를 변형별로 보고한다. 아카이브의 작은 부분집합이므로 TSB-AD
+   논문의 수치와 비교할 수 **없다**.
 
 독립 데이터셋과 TSB-AD의 엔티티 수를 더하지 말 것.
 
@@ -146,7 +158,7 @@ MIT-BIH 계열(SVDB, MITDB, LTDB)과 PSM의 TSB-AD 판은 우리 MBA/PSM 로더�
 읽어야 한다. 임계값 기반 실행에는 `mean_detection_delay`(이벤트 시작 → 첫
 경보까지 steps; 미탐 이벤트는 이벤트 길이 전체를 부과)를 보고한다.
 
-## 라벨 민감도
+## 라벨 민감도 {#label-sensitivity}
 
 이상 라벨의 이벤트 경계는 판단의 문제다(Wu & Keogh, TKDE 2021). 순위가 경계에 얼마나
 의존하는지 보려고 `scripts/label_sensitivity.py`가 저장된 원시 점수를 다시 채점한다.

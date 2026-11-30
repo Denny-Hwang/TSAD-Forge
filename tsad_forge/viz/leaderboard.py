@@ -16,7 +16,11 @@ import pandas as pd
 from scipy import stats
 
 from tsad_forge.models.cards import get_card
-from tsad_forge.runner.aggregation import drop_duplicated_entities, group_of_entity
+from tsad_forge.runner.aggregation import (
+    EntityFilter,
+    drop_duplicated_entities,
+    group_of_entity,
+)
 from tsad_forge.runner.results import (
     add_entity_column,
     frame_run_ids,
@@ -120,7 +124,7 @@ def friedman_pvalue(pivot: pd.DataFrame) -> tuple[float, int, int] | None:
 def build_leaderboard(
     results_dir: str | Path,
     metric: str = PRIMARY_METRIC,
-    exclude: set[tuple[str, str]] | None = None,
+    exclude: EntityFilter | set[tuple[str, str]] | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return (pivot, summary) frames.
 
@@ -463,13 +467,32 @@ def leaderboard_markdown(
     if profile not in ("lite", "full"):
         raise ValueError(f"profile must be 'lite' or 'full', got {profile!r}")
     full = profile == "full"
-    exclusions = None
-    if full and overlap_file is not None:
-        from tsad_forge.runner.aggregation import load_overlap_exclusions
+    flt = None
+    counts: dict[str, int] = {}
+    if full:
+        from tsad_forge.runner.aggregation import (
+            is_license_verified,
+            load_entity_filter,
+        )
 
-        exclusions = load_overlap_exclusions(overlap_file)
-    pivot_all, _ = build_leaderboard(results_dir, metric) if exclusions else (None, None)
-    pivot, summary = build_leaderboard(results_dir, metric, exclude=exclusions)
+        flt = load_entity_filter(overlap_file, license_gate=True)
+        raw, _ = build_leaderboard(results_dir, metric)
+        cols = list(raw.columns)
+        n_lic = sum(not is_license_verified(*c.split("#")[0].partition("/")[::2]) for c in cols)
+        n_dup = sum(
+            tuple(c.split("#")[0].partition("/")[::2]) in flt.duplicates
+            and is_license_verified(*c.split("#")[0].partition("/")[::2])
+            for c in cols
+        )
+        counts = {"raw": len(cols), "license": n_lic, "dup": n_dup}
+        from tsad_forge.runner.aggregation import EntityFilter
+
+        pivot_all, _ = build_leaderboard(
+            results_dir, metric, exclude=EntityFilter(frozenset(), True)
+        )  # license gate only: the TSB-AD protocol track keeps duplicated series
+    else:
+        pivot_all = None
+    pivot, summary = build_leaderboard(results_dir, metric, exclude=flt)
     # keep pivot rows in summary (rank) order
     pivot = pivot.loc[summary.index]
     fr = friedman_pvalue(pivot)
@@ -490,17 +513,17 @@ def leaderboard_markdown(
         macro = _macro_by_dataset(pivot)
         n_groups = pivot.columns.map(_dataset_of).nunique()
         dedup_note = (
-            f" **Each underlying series is counted once:** {len(exclusions)} TSB-AD series"
-            " that are value-identical copies of a standalone dataset entity (UCR, SMD, NAB,"
-            " SMAP, MSL, MGAB; `benchmarks/dataset_overlap.json`) are removed from this"
-            " aggregate, and the standalone copy with its official train/test split is kept."
-            " The count is a lower bound (exact value matches only)."
-            f" The primary ordering is the mean VUS-PR macro-averaged over {n_groups} source"
-            " datasets (each source weighs the same, however many entities it has); pooled and"
-            " rank-based aggregations are shown in the rank-robustness table."
-            if exclusions
-            else " Pooled means are dominated by the datasets with the most entities, and"
-            " TSB-AD overlaps standalone datasets (series may be counted twice)."
+            f" **Counting rules.** License gate: {counts['license']} TSB-AD series from source"
+            " datasets without a license documented in this repository (e.g. Yahoo S5, SWaT,"
+            " WSD, Exathlon) are excluded until their terms are verified."
+            f" Each underlying series is counted once: {counts['dup']} further TSB-AD series that"
+            " are value-identical copies of a standalone entity (UCR, SMD, NAB, SMAP, MSL, MGAB;"
+            " `benchmarks/dataset_overlap.json`, a lower bound) are dropped and the standalone"
+            " copy with its official split is kept."
+            f" {counts['raw']:,} entities with a defined metric before filtering, {len(pivot.columns):,}"
+            f" after. The primary ordering is the mean VUS-PR macro-averaged over {n_groups}"
+            " source datasets (each source weighs the same, however many entities it has);"
+            " pooled and rank-based aggregations are in the rank-robustness table."
         )
         head_note = [
             '!!! warning "Full profile — Gen0–2 on CPU only"',
@@ -509,9 +532,7 @@ def leaderboard_markdown(
             " **Gen3–5 (deep learning, SSM, foundation) are not part of this page** —"
             " they await the GPU run, so this page says nothing about whether newer"
             " generations beat older ones. The standalone SWaT, WADI and Yahoo S5 loaders had no"
-            " local data (access-restricted, see the dataset cards); the TSB-AD package does"
-            " ship a few SWaT series and 259 Yahoo series, which are included only as TSB-AD"
-            " entities." + dedup_note,
+            " local data (access-restricted, see the dataset cards)." + dedup_note,
             "",
         ]
         summary_view = summary.copy()
@@ -532,8 +553,9 @@ def leaderboard_markdown(
             )
             + (
                 "\n\n## TSB-AD protocol track\n\n"
-                "All TSB-AD-U and TSB-AD-M series (no deduplication), mean VUS-PR per variant,"
-                " for comparison with the TSB-AD paper's protocol. These series overlap the"
+                "TSB-AD-U and TSB-AD-M series from license-verified sources only (no"
+                " deduplication), mean VUS-PR per variant. This is a **subset** of TSB-AD, so it"
+                " is not comparable with the TSB-AD paper's numbers. These series overlap the"
                 " standalone datasets above, so do not add them to the primary aggregate.\n\n"
                 + _tsb_track_html(pivot_all.loc[summary_view.index])
                 if pivot_all is not None

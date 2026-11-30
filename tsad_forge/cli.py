@@ -87,6 +87,11 @@ def build_parser() -> argparse.ArgumentParser:
     pk.add_argument("--out", default="dist/snapshots")
     pk.add_argument("--with-scores", action="store_true", help="include raw score npz files")
     pk.add_argument(
+        "--license-gate",
+        action="store_true",
+        help="leave out runs and scores of TSB-AD sources without a verified license",
+    )
+    pk.add_argument(
         "--part-size-mb",
         type=int,
         default=1800,
@@ -223,6 +228,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.name,
                 args.with_scores,
                 part_bytes=args.part_size_mb * 2**20,
+                license_gate=args.license_gate,
             )
             print(f"snapshot: {path}")
             parts = json.loads((path / snap.MANIFEST).read_text())["score_parts"]
@@ -244,10 +250,11 @@ def main(argv: list[str] | None = None) -> int:
         from tsad_forge.viz.leaderboard import save_leaderboard
 
         exclude = None
-        if args.overlap_file:
-            from tsad_forge.runner.aggregation import load_overlap_exclusions
+        if args.overlap_file or args.profile == "full":
+            from tsad_forge.runner.aggregation import load_entity_filter
 
-            exclude = load_overlap_exclusions(args.overlap_file)
+            # full profile: license gate always on; duplicates dropped when the overlap file is given
+            exclude = load_entity_filter(args.overlap_file, license_gate=True)
         generate_all(args.results_dir, args.out_dir, args.data_dir, exclude=exclude)
         generate_eda(Path(args.out_dir).parent / "eda", args.data_dir)
         lb = save_leaderboard(

@@ -73,12 +73,15 @@ Concrete, scoped items where help is most useful (details and license verdicts i
    `tsad_forge/data/checksums/<name>.json` (run the download once, then copy the
    generated `MANIFEST.json`). Non-redistributable data: application
    instructions + loader only, no downloader.
-3. Dataset card `docs/datasets/<name>.md` (+ `.ko.md`): what the data is, known
+3. **License gate:** the card must state the data's license from the source itself. Data
+   whose license is unclear is not added to the benchmark (for curated archives such as TSB-AD,
+   only sources listed in `LICENSE_VERIFIED_TSB_SOURCES` are used).
+4. Dataset card `docs/datasets/<name>.md` (+ `.ko.md`): what the data is, known
    flaws, and an honest note on label quality. Add EDA via `EDA_TARGETS` in
    `tsad_forge/viz/eda.py` if the data is publicly downloadable.
-4. Loader test with a synthetic fixture mimicking the real file format
+5. Loader test with a synthetic fixture mimicking the real file format
    (tests must not require the actual download).
-5. Wire into `configs/lite.yaml` if it should be benchmarked by default.
+6. Wire into `configs/lite.yaml` if it should be benchmarked by default.
 
 ## Results and reproducibility
 
