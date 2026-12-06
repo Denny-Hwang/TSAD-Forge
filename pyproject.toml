@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tsad-forge"
-version = "0.2.0"
+version = "0.3.0"
 description = "A reproducible benchmarking and learning ecosystem for time-series anomaly detection"
 readme = "README.md"
 requires-python = ">=3.11"
