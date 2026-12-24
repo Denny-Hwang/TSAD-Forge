@@ -7,3 +7,5 @@ benchmarks/results/*
 tsad_forge/data/checksums/*
 # vendored plotly bundle for the docs (4.8 MB)
 docs/assets/js/plotly.min.js
+# VUS-PR per series behind docs/leaderboard/full.md (results, no dataset values)
+benchmarks/full_v04_vus_pr.csv

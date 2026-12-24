@@ -71,21 +71,23 @@ recorded as `score_alignment_used`.
 
 **How much it matters.** `scripts/realign_scores.py` placed the stored scores of the published
 Gen 0–2 snapshot again with one rule for every detector (485 series in 377 units, no detector
-re-run; result in `benchmarks/score_alignment.json`). VUS-PR, seed mean:
+re-run; result in `benchmarks/score_alignment.json`). `matrix_profile` was stored after its maximum
+was taken, so its `center` value comes from the v0.4 rerun on the same series. VUS-PR, seed mean:
 
 | | v0.3 as published | `center` for all | `max` for all |
 |---|---:|---:|---:|
 | `sub_knn`, macro (rank) | 0.411 (1) | 0.447 (1) | 0.477 (1) |
 | `sub_pca`, macro (rank) | 0.363 (3) | 0.398 (2) | 0.417 (2) |
 | `ewma`, macro (rank) | 0.374 (2) | 0.374 (3) | 0.374 (3) |
-| `matrix_profile`, macro (rank) | 0.360 (5) | not recoverable | 0.360 (6) |
+| `matrix_profile`, macro (rank) | 0.360 (5) | 0.302 (15) | 0.360 (6) |
 | `sub_knn`, UCR only | 0.211 | 0.261 | 0.358 |
-| `matrix_profile`, UCR only | 0.314 | not recoverable | 0.314 |
+| `matrix_profile`, UCR only | 0.314 | 0.271 | 0.314 |
 
-The macro order changes little, but the published lead of `matrix_profile` on UCR came from its
-alignment: under the same `max` rule `sub_knn` is ahead. `matrix_profile` was stored after the
-maximum was taken, so its `center` value needs a rerun. `max` gives the highest numbers because
-wide peaks fit the VUS buffer; that is a property of the metric and not a reason to prefer it.
+Most of the macro order holds, but `matrix_profile` falls from 5th to 15th. Most of its published
+lead on UCR came from its alignment too: 0.103 ahead of `sub_knn` in v0.3, 0.010 under `center`, and
+behind it under `max`. The rerun confirms the re-placed scores: `sub_knn` and `sub_pca` reach the same
+0.447 and 0.398. `max` gives the highest numbers because wide peaks fit the VUS buffer; that is a
+property of the metric and not a reason to prefer it.
 
 ### Threshold default {#threshold-default}
 
@@ -206,11 +208,14 @@ run (`diag_epochs_run`).
 TSB-AD-U/M are curated from public datasets that the full profile also evaluates as
 standalone datasets with their official train/test splits. A value-level comparison
 (`scripts/check_dataset_overlap.py`, result in `benchmarks/dataset_overlap.json`; 32-sample
-anchor windows at three positions, ≥ 99% of the overlapping samples equal) found **369 of
-the 1,070 TSB-AD series to be exact copies of 279 standalone entities** (UCR 191 of 250,
-SMD 22 of 28, NAB 26 of 58, SMAP 19 of 54, MSL 12 of 27, MGAB 9 of 10). TSB-AD copies of
-the MIT-BIH databases (SVDB, MITDB, LTDB) and PSM are *not* value-identical to our MBA/PSM
-loaders. The count is a lower bound: near-copies (rescaled, relabeled) are not detected.
+anchor windows at three positions, ≥ 99% of the overlapping samples equal) found **397 of
+the 1,070 TSB-AD series to be exact copies of 338 standalone entities** (UCR 228 of 250,
+SMD 22 of 28, NAB 28 of 58, SMAP 32 of 54, MSL 18 of 27, MGAB 9 of 10, PSM 1 of 1). That is every
+TSB-AD series from a source with a verified license, so the primary leaderboard holds standalone
+series only. An earlier version of the search missed 28 of them, because it gave up on signals that
+repeat one value thousands of times. TSB-AD copies of the MIT-BIH databases (SVDB, MITDB, LTDB)
+are *not* value-identical to our MBA loader. The count is a lower bound: near-copies (rescaled,
+relabeled) are not detected.
 
 Rules for the primary leaderboard, chosen so that no series is weighted twice, no protocol is
 silently replaced, and no data of unclear terms is used:
@@ -224,19 +229,19 @@ silently replaced, and no data of unclear terms is used:
    excluded until its license is verified and added to `LICENSE_VERIFIED_TSB_SOURCES`
    (`tsad_forge/runner/aggregation.py`): **667 of the 1,521 entities with a defined VUS-PR**.
 1. **Keep the standalone copy.** It follows the dataset's official train/test split
-   (CLAUDE.md §4); TSB-AD re-splits each series. The matched TSB-AD copies (369 more) are dropped from
+   (CLAUDE.md §4); TSB-AD re-splits each series. The matched TSB-AD copies (397 more) are dropped from
    the primary aggregate and the charts.
 2. **Macro-average over source datasets.** Entities are grouped by source dataset (a TSB-AD
    file belongs to the group of the dataset named in its file name, so a TSB-AD NAB series and
    a standalone NAB series share one group). The primary ordering is the mean VUS-PR over
    groups, each group weighing the same however many entities it has; a pooled entity mean
    would be set by whichever source has the most series (UCR 250, NAB 52, SMAP 54, ...). After
-   steps 0–1 there are **485 series in 9 groups** (UCR, SMD, NAB, SMAP, MSL, MGAB, SKAB, PSM, MBA);
+   steps 0–1 there are **457 series in 9 groups** (UCR, SMD, NAB, SMAP, MSL, MGAB, SKAB, PSM, MBA);
    PSM and MBA are one series each, so the bootstrap intervals matter.
    *Since v0.4*, UCR copies of one recording are first averaged into one unit. 200 of the 250
    archive series are an original or its distorted/noisy copy with the same training length and
    the same labelled anomaly, which leaves 142 independent units (`tsad_forge/data/ucr_families.json`,
-   built from the file names by `scripts/make_ucr_families.py`) and **377 units** overall.
+   built from the file names by `scripts/make_ucr_families.py`) and **349 units** overall.
    Counting all 250 separately overstates the evidence behind pooled means, normalized ranks,
    bootstrap intervals and the Friedman test. `tsad-forge viz --no-variant-families` restores the
    old counting. The grouping is a lower bound: recordings of one subject with different
@@ -244,8 +249,8 @@ silently replaced, and no data of unclear terms is used:
 3. **Show how much the ranking depends on 0–2.** The rank-robustness table lists pooled,
    macro and normalized-rank positions, the range of the macro rank when each source is left
    out, a stratified bootstrap interval, and the rank after chance adjustment. In the Gen0–2
-   snapshot the orderings differ (e.g. `stl_residual` is 4th pooled, 8th macro and 3rd
-   chance-adjusted; `matrix_profile` is 2nd pooled, 5th macro and 14th chance-adjusted), so a
+   runs the orderings differ (e.g. `lof` is 3rd pooled, 7th macro and 11th chance-adjusted;
+   `matrix_profile` is 5th pooled, 17th macro and 18th chance-adjusted), so a
    bare rank without its aggregation is not reported. `sub_knn` is 1st under every aggregation
    and every leave-one-out.
 4. **TSB-AD stays a separate track, as a license-verified subset.** The TSB-AD-U/M series of

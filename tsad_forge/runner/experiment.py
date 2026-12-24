@@ -110,11 +110,17 @@ def resolve_alignment(requested: str | None, model_cls: type[BaseDetector], para
             f"(expected one of {(*ALIGNMENTS, NATIVE_ALIGNMENT)})"
         )
     native = model_cls.native_alignment
-    if native is None or requested == native:
+    if requested == native or not _has_window(model_cls, params):
         return NATIVE_ALIGNMENT
+    return requested
+
+
+def _has_window(model_cls: type[BaseDetector], params: dict) -> bool:
+    """정렬이 점수를 바꾸는 모델인가 (지점별 모델과 window=1은 아니다)."""
+    if model_cls.native_alignment is None:
+        return False
     sig = inspect.signature(model_cls.__init__).parameters.get("window")
-    window = params.get("window", sig.default if sig is not None else None)
-    return NATIVE_ALIGNMENT if window == 1 else requested
+    return params.get("window", sig.default if sig is not None else None) != 1
 
 
 def load_data(cfg: dict) -> TSADDataset:
@@ -174,10 +180,12 @@ def plan_experiment(overrides: dict | None = None) -> RunPlan:
         cfg.get("score_alignment"), model_cls, cfg.get("model_params") or {}
     )
     # 실제로 적용된 정렬 (해시에는 들어가지 않는 기록; 정렬이 없는 모델은 "pointwise")
-    native = cfg["score_alignment"] == NATIVE_ALIGNMENT
-    cfg["score_alignment_used"] = (
-        (model_cls.native_alignment or "pointwise") if native else cfg["score_alignment"]
-    )
+    if not _has_window(model_cls, cfg.get("model_params") or {}):
+        cfg["score_alignment_used"] = "pointwise"
+    elif cfg["score_alignment"] == NATIVE_ALIGNMENT:
+        cfg["score_alignment_used"] = model_cls.native_alignment
+    else:
+        cfg["score_alignment_used"] = cfg["score_alignment"]
     cfg_hash = res.experiment_hash(cfg)
     dataset_name = Path(str(cfg["data"])).stem if "." in str(cfg["data"]) else str(cfg["data"])
     dp = cfg.get("data_params", {})

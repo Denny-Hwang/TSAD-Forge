@@ -18,7 +18,7 @@ guides only.
 | **S-H-ESD** (`sesd`) | Gen1 model | Twitter's production anomaly detector (robust STL + ESD statistic) | paper-based own impl (Twitter's R code is GPL-3 — untouched) |
 | **Spectral Residual** (`spectral_residual`) | Gen2 model | the algorithm behind Microsoft Azure Anomaly Detector (KDD 2019) | paper-based own impl |
 | **HBOS** (`hbos`) | Gen2 model | the fastest widely-used practical baseline (PyOD staple) | paper-based own impl |
-| **ForgeEnsemble** (`ensemble_simple`) | proposed baseline | rank-consensus of 4 cheap diverse detectors (sub_pca, sub_knn, iforest, SR); meant as a variance-reducing reference. In the Gen0–2 snapshot it does **not** beat its members: macro VUS-PR 0.320 against 0.325 for their mean and 0.411 for the best one (`sub_knn`) | own method, Apache-2.0 |
+| **ForgeEnsemble** (`ensemble_simple`) | proposed baseline | rank-consensus of 4 cheap diverse detectors (sub_pca, sub_knn, iforest, SR); meant as a variance-reducing reference. In the Gen0–2 runs it does **not** beat its members: macro VUS-PR 0.352 against 0.353 for their mean and 0.458 for the best one (`sub_knn`) | own method, Apache-2.0 |
 
 Our proposal is deliberately humble: **ForgeEnsemble is registered under Gen0
 (baselines)** — it is the reference any published model should beat, not a novelty

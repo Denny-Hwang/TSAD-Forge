@@ -50,14 +50,14 @@ row can be resolved back to its full configuration in `benchmarks/results/*.json
 
 ## Full benchmark — Gen0–2 (CPU)
 
-Source: result snapshot [`results-full-cpu-20261124`](https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124)
-— 21 models × 11 datasets, 19,780 runs, 0 failures. 485 series are evaluated after leaving out 369 TSB-AD copies of standalone entities, so each series is counted once; TSB-AD series from sources without a documented license (667 in the local run) are not published ([definitions](../headline-numbers.md)). **Table and rank-robustness: [full leaderboard](full.md).**
+Source: protocol v0.4 runs of 2026-12-24 (commit `216f98b`)
+— 21 models × 11 datasets, 19,778 runs, 2 failures. 457 series are evaluated after leaving out 397 TSB-AD copies of standalone entities, so each series is counted once; TSB-AD series from sources without a documented license (667 in the local run) are not used ([definitions](../headline-numbers.md)). **Table and rank-robustness: [full leaderboard](full.md).**
 
 !!! warning "Gen0–2 only — no verdict on generations"
     The charts below contain no Gen3–5 rows (deep learning, SSM, foundation models wait for the
     GPU run). The "Performance by generation" chart therefore shows Gen0–2 only; it cannot answer
     whether newer generations beat older ones. Pooled means are dominated by the datasets with
-    the most entities (TSB-AD-U, UCR) — see the dataset-macro column in the table.
+    the most entities (UCR) — see the dataset-macro column in the table.
 
 ### Performance by generation
 
@@ -78,6 +78,10 @@ Source: result snapshot [`results-full-cpu-20261124`](https://github.com/Denny-H
 ### Performance vs cost
 
 <iframe src="../assets/charts_full/perf_vs_cost.html" width="100%" height="520" frameborder="0"></iframe>
+
+!!! note "The charts below still show the v0.3 runs"
+    They need raw scores, which exist publicly only in the v0.3 snapshot
+    [`results-full-cpu-20261124`](https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124).
 
 ### Metric divergence — evidence of PA inflation
 

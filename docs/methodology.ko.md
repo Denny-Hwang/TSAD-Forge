@@ -63,21 +63,23 @@
 
 **얼마나 중요한가.** `scripts/realign_scores.py`로 공개된 Gen 0–2 스냅샷의 저장된 점수를 모든
 탐지기에 같은 규칙으로 다시 배치했다(시리즈 485개, 377개 단위, 탐지기 재실행 없음; 결과는
-`benchmarks/score_alignment.json`). VUS-PR, 시드 평균이다:
+`benchmarks/score_alignment.json`). `matrix_profile`은 최댓값을 취한 뒤의 점수만 저장되어 있어
+`center` 값은 같은 시리즈를 v0.4로 다시 실행한 결과다. VUS-PR, 시드 평균이다:
 
 | | 공개된 v0.3 | 모두 `center` | 모두 `max` |
 |---|---:|---:|---:|
 | `sub_knn`, macro (순위) | 0.411 (1) | 0.447 (1) | 0.477 (1) |
 | `sub_pca`, macro (순위) | 0.363 (3) | 0.398 (2) | 0.417 (2) |
 | `ewma`, macro (순위) | 0.374 (2) | 0.374 (3) | 0.374 (3) |
-| `matrix_profile`, macro (순위) | 0.360 (5) | 복원 불가 | 0.360 (6) |
+| `matrix_profile`, macro (순위) | 0.360 (5) | 0.302 (15) | 0.360 (6) |
 | `sub_knn`, UCR만 | 0.211 | 0.261 | 0.358 |
-| `matrix_profile`, UCR만 | 0.314 | 복원 불가 | 0.314 |
+| `matrix_profile`, UCR만 | 0.314 | 0.271 | 0.314 |
 
-macro 순서는 크게 바뀌지 않지만, UCR에서 `matrix_profile`이 앞선 것은 정렬 덕분이었다. 같은
-`max` 규칙을 쓰면 `sub_knn`이 앞선다. `matrix_profile`은 최댓값을 취한 뒤의 점수만 저장되어
-있어 `center` 값을 내려면 다시 실행해야 한다. `max`의 수치가 가장 높은 이유는 넓은 봉우리가
-VUS 버퍼와 잘 맞기 때문이다. 지표의 성질이지 `max`를 고를 근거는 아니다.
+macro 순서는 대체로 유지되지만 `matrix_profile`은 5위에서 15위로 내려간다. UCR에서 앞섰던 폭도
+대부분 정렬에서 나왔다: `sub_knn`과의 차이가 v0.3에서는 0.103이지만 `center`에서는 0.010이고,
+`max`에서는 뒤진다. 재실행 결과도 다시 배치한 점수와 맞는다: `sub_knn`과 `sub_pca`가 똑같이 0.447,
+0.398이다. `max`의 수치가 가장 높은 이유는 넓은 봉우리가 VUS 버퍼와 잘 맞기 때문이다. 지표의
+성질이지 `max`를 고를 근거는 아니다.
 
 ### 기본 임계값 {#threshold-default}
 
@@ -188,10 +190,11 @@ window 32)이다 — 여기서 나온 DL 수치는 모델 능력을 과소평가
 TSB-AD-U/M은 full 프로파일이 공식 train/test 분할로 따로 평가하는 공개 데이터셋에서
 큐레이션되었다. 값 수준 비교(`scripts/check_dataset_overlap.py`, 결과는
 `benchmarks/dataset_overlap.json`; 세 위치의 32샘플 앵커 윈도, 겹치는 구간 99% 이상 일치)
-결과 **TSB-AD 1,070개 중 369개가 독립 엔티티 279개의 정확한 사본**이었다(UCR 250개 중
-191, SMD 28개 중 22, NAB 58개 중 26, SMAP 54개 중 19, MSL 27개 중 12, MGAB 10개 중 9).
-MIT-BIH 계열(SVDB, MITDB, LTDB)과 PSM의 TSB-AD 판은 우리 MBA/PSM 로더와 값이 같지
-않았다. 이 수는 하한이다: 재스케일·재라벨링된 유사 사본은 탐지하지 못한다.
+결과 **TSB-AD 1,070개 중 397개가 독립 엔티티 338개의 정확한 사본**이었다(UCR 250개 중
+228, SMD 28개 중 22, NAB 58개 중 28, SMAP 54개 중 32, MSL 27개 중 18, MGAB 10개 중 9, PSM 1개 중 1).
+라이선스가 확인된 원천의 TSB-AD 시리즈 전부이므로 주 리더보드에는 독립 시리즈만 남는다. 이전 검색은
+한 값이 수천 번 반복되는 신호를 포기해 이 중 28개를 놓쳤다. MIT-BIH 계열(SVDB, MITDB, LTDB)의
+TSB-AD 판은 우리 MBA 로더와 값이 같지 않았다. 이 수는 하한이다: 재스케일·재라벨링된 유사 사본은 탐지하지 못한다.
 
 시리즈를 두 번 가중하지 않고, 프로토콜을 조용히 바꾸지 않고, 라이선스가 불분명한 데이터를 쓰지
 않도록 정한 주 리더보드 규칙:
@@ -205,24 +208,24 @@ MIT-BIH 계열(SVDB, MITDB, LTDB)과 PSM의 TSB-AD 판은 우리 MBA/PSM 로더�
    (`tsad_forge/runner/aggregation.py`)에 추가할 때까지 제외한다: **VUS-PR이 정의된 엔티티
    1,521개 중 667개**.
 1. **독립 데이터셋 사본을 남긴다.** 공식 train/test 분할을 따르기 때문이다(CLAUDE.md §4).
-   TSB-AD는 시리즈마다 다시 분할한다. 일치한 TSB-AD 사본(369개 추가)은 주 집계와 차트에서 뺀다.
+   TSB-AD는 시리즈마다 다시 분할한다. 일치한 TSB-AD 사본(397개 추가)은 주 집계와 차트에서 뺀다.
 2. **원천 데이터셋 단위로 macro 평균한다.** 엔티티를 원천 데이터셋 그룹으로 묶고
    (TSB-AD 파일은 파일명에 적힌 데이터셋의 그룹에 속하므로 TSB-AD의 NAB 시리즈와 독립
    NAB 시리즈는 한 그룹), 그룹 평균 VUS-PR의 평균으로 정렬한다. 그룹마다 엔티티 수와
    무관하게 같은 가중이다. 엔티티 pooled 평균은 시리즈가 가장 많은 원천(UCR 250개, SMAP 54개,
    NAB 52개 ...)이 정해 버린다. 0–1단계 후 **9개 그룹(UCR, SMD, NAB, SMAP, MSL, MGAB, SKAB,
-   PSM, MBA)에 시리즈 485개**가 남고, PSM과 MBA는 시리즈가 각각 1개라 bootstrap 구간이 중요하다.
+   PSM, MBA)에 시리즈 457개**가 남고, PSM과 MBA는 시리즈가 각각 1개라 bootstrap 구간이 중요하다.
    *v0.4부터* 같은 기록의 UCR 사본은 먼저 하나로 평균한다. 아카이브 250개 중 200개가 원본이거나,
    학습 길이와 라벨된 이상이 같은 왜곡·잡음 사본이다. 묶으면 독립 단위 142개
    (`tsad_forge/data/ucr_families.json`, 파일명에서 `scripts/make_ucr_families.py`로 생성), 전체
-   **377개 단위**가 남는다. 250개를 따로 세면 pooled 평균, 정규화 순위, bootstrap 구간, Friedman
+   **349개 단위**가 남는다. 250개를 따로 세면 pooled 평균, 정규화 순위, bootstrap 구간, Friedman
    검정의 근거를 과장하게 된다. `tsad-forge viz --no-variant-families`로 예전 방식을 쓸 수 있다.
    이 묶음은 하한이다: 같은 대상에서 이상이 다른 기록은 따로 둔다.
 3. **순위가 0–2에 얼마나 의존하는지 보여 준다.** 순위 견고성 표에 pooled / macro /
    정규화 순위의 위치, 원천 데이터셋을 하나씩 뺐을 때 macro 순위의 범위, 층화 bootstrap
-   구간, 우연 보정 후의 순위를 싣는다. Gen0–2 스냅샷에서 순서가 서로 다르다(예: `stl_residual`은
-   pooled 4위, macro 8위, 우연 보정 3위, `matrix_profile`은 pooled 2위, macro 5위, 우연 보정
-   14위). 그래서 집계 방식 없는 순위만 단독으로
+   구간, 우연 보정 후의 순위를 싣는다. Gen0–2 실행에서 순서가 서로 다르다(예: `lof`는
+   pooled 3위, macro 7위, 우연 보정 11위, `matrix_profile`은 pooled 5위, macro 17위, 우연 보정
+   18위). 그래서 집계 방식 없는 순위만 단독으로
    보고하지 않는다. `sub_knn`은 모든 집계 방식과 모든 하나 빼기에서 1위다.
 4. **TSB-AD는 라이선스 확인된 부분집합으로 별도 트랙에 둔다.** 확인된 원천의 TSB-AD-U/M
    시리즈(중복 제거 없음)를 변형별로 보고한다. 아카이브의 작은 부분집합이므로 TSB-AD

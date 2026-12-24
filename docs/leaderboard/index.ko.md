@@ -50,13 +50,13 @@
 
 ## Full 벤치마크 — Gen0–2 (CPU)
 
-출처: 결과 스냅샷 [`results-full-cpu-20261124`](https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124)
-— 모델 21개 × 데이터셋 11개, 19,780 runs, 실패 0건. 독립 엔티티 사본 369개를 뺀 485개 시리즈를 평가했으므로 같은 시리즈를 한 번만 센다. 라이선스가 문서화되지 않은 원천의 TSB-AD 시리즈(로컬 실행 667개)는 게시하지 않았다([정의](../headline-numbers.md)). **표와 순위 견고성: [full 리더보드](full.md).**
+출처: 2026-12-24 프로토콜 v0.4 실행(커밋 `216f98b`)
+— 모델 21개 × 데이터셋 11개, 19,778 runs, 실패 2건. 독립 엔티티 사본 397개를 뺀 457개 시리즈를 평가했으므로 같은 시리즈를 한 번만 센다. 라이선스가 문서화되지 않은 원천의 TSB-AD 시리즈(로컬 실행 667개)는 쓰지 않았다([정의](../headline-numbers.md)). **표와 순위 견고성: [full 리더보드](full.md).**
 
 !!! warning "Gen0–2만 포함 — 세대에 대한 결론이 아닙니다"
     아래 차트에는 Gen3–5(딥러닝, SSM, 파운데이션) 행이 없습니다(GPU 실행 대기). 따라서
     "세대별 성능" 차트는 Gen0–2만 보여 주며, 새 세대가 옛 세대를 이기는지는 답할 수
-    없습니다. 풀링 평균은 엔티티가 많은 데이터셋(TSB-AD-U, UCR)이 지배하므로 표의
+    없습니다. 풀링 평균은 엔티티가 많은 데이터셋(UCR)이 지배하므로 표의
     dataset-macro 열을 함께 보십시오.
 
 ### 세대별 성능 분포
@@ -78,6 +78,10 @@
 ### 성능 vs 비용
 
 <iframe src="../../assets/charts_full/perf_vs_cost.html" width="100%" height="520" frameborder="0"></iframe>
+
+!!! note "아래 차트는 아직 v0.3 실행 결과입니다"
+    원본 점수가 있어야 그릴 수 있는데, 원본 점수는 v0.3 스냅샷
+    [`results-full-cpu-20261124`](https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124)에만 공개되어 있습니다.
 
 ### 지표 간 괴리 — PA 부풀림의 증거
 

@@ -3,7 +3,9 @@
   "window": 32,
   "atol": 2e-06,
   "min_equal_frac": 0.99,
-  "anchors": 3
+  "anchors": 3,
+  "min_changes": 32,
+  "min_label_agreement": 0.999
  },
  "summary": {
   "tsb_ad_m:CATSv2": {
@@ -45,12 +47,13 @@
   },
   "tsb_ad_m:PSM": {
    "total": 1,
-   "comparable": 1
+   "comparable": 1,
+   "duplicated": 1
   },
   "tsb_ad_m:SMAP": {
    "total": 27,
    "comparable": 27,
-   "duplicated": 14
+   "duplicated": 27
   },
   "tsb_ad_m:SMD": {
    "total": 22,
@@ -95,12 +98,12 @@
   "tsb_ad_u:MSL": {
    "total": 9,
    "comparable": 9,
-   "duplicated": 8
+   "duplicated": 9
   },
   "tsb_ad_u:NAB": {
    "total": 28,
    "comparable": 28,
-   "duplicated": 26
+   "duplicated": 28
   },
   "tsb_ad_u:NEK": {
    "total": 9
@@ -117,12 +120,12 @@
   "tsb_ad_u:SMAP": {
    "total": 19,
    "comparable": 19,
-   "duplicated": 15
+   "duplicated": 19
   },
   "tsb_ad_u:SMD": {
    "total": 38,
    "comparable": 38,
-   "duplicated": 34
+   "duplicated": 38
   },
   "tsb_ad_u:SVDB": {
    "total": 20,
@@ -143,7 +146,7 @@
   "tsb_ad_u:UCR": {
    "total": 228,
    "comparable": 228,
-   "duplicated": 225
+   "duplicated": 228
   },
   "tsb_ad_u:WSD": {
    "total": 111
@@ -161,11 +164,15 @@
     "standalone": "nab/ec2_request_latency_system_failure.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 4031,
     "standalone_len": 4032,
     "offset": 1,
     "overlap": 4031,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 4019,
+    "label_agreement": 0.999,
+    "part": "series"
    }
   },
   {
@@ -176,11 +183,34 @@
     "standalone": "nab/Twitter_volume_GOOG.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 6000,
     "standalone_len": 15842,
     "offset": 1,
     "overlap": 6000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 5639,
+    "label_agreement": 0.9997,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/003_NAB_id_3_WebService_tr_1362_1st_1462.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/Twitter_volume_CVS.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "columns_equal": 1,
+    "tsb_len": 15852,
+    "standalone_len": 15853,
+    "offset": 1,
+    "overlap": 15852,
+    "equal_frac": 1.0,
+    "value_changes": 5380,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -191,11 +221,15 @@
     "standalone": "nab/ec2_network_in_257a54.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 4031,
     "standalone_len": 4032,
     "offset": 1,
     "overlap": 4031,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 4030,
+    "label_agreement": 0.9997,
+    "part": "series"
    }
   },
   {
@@ -206,11 +240,15 @@
     "standalone": "nab/occupancy_6005.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 2379,
     "standalone_len": 2380,
     "offset": 1,
     "overlap": 2379,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2329,
+    "label_agreement": 0.9994,
+    "part": "series"
    }
   },
   {
@@ -221,11 +259,15 @@
     "standalone": "nab/nyc_taxi.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 10319,
     "standalone_len": 10320,
     "offset": 1,
     "overlap": 10319,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 10317,
+    "label_agreement": 0.9994,
+    "part": "series"
    }
   },
   {
@@ -236,11 +278,34 @@
     "standalone": "nab/occupancy_t4013.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 2499,
     "standalone_len": 2500,
     "offset": 1,
     "overlap": 2499,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2479,
+    "label_agreement": 0.9989,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/008_NAB_id_8_Synthetic_tr_1007_1st_2734.csv",
+   "source": "NAB",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "nab/art_load_balancer_spikes.csv",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "columns_equal": 1,
+    "tsb_len": 4031,
+    "standalone_len": 4032,
+    "offset": 1,
+    "overlap": 4031,
+    "equal_frac": 1.0,
+    "value_changes": 642,
+    "label_agreement": 0.9997,
+    "part": "series"
    }
   },
   {
@@ -251,11 +316,15 @@
     "standalone": "nab/TravelTime_451.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 2161,
     "standalone_len": 2162,
     "offset": 1,
     "overlap": 2161,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2146,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -266,11 +335,15 @@
     "standalone": "nab/exchange-3_cpc_results.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 1000,
     "standalone_len": 1538,
     "offset": 1,
     "overlap": 1000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 999,
+    "label_agreement": 0.998,
+    "part": "series"
    }
   },
   {
@@ -281,11 +354,15 @@
     "standalone": "nab/ec2_cpu_utilization_825cc2.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 4031,
     "standalone_len": 4032,
     "offset": 1,
     "overlap": 4031,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 4019,
+    "label_agreement": 0.956,
+    "part": "series"
    }
   },
   {
@@ -296,11 +373,15 @@
     "standalone": "nab/art_daily_nojump.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 4031,
     "standalone_len": 4032,
     "offset": 1,
     "overlap": 4031,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 4030,
+    "label_agreement": 0.963,
+    "part": "series"
    }
   },
   {
@@ -311,11 +392,15 @@
     "standalone": "nab/speed_t4013.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 2494,
     "standalone_len": 2495,
     "offset": 1,
     "overlap": 2494,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2206,
+    "label_agreement": 0.9989,
+    "part": "series"
    }
   },
   {
@@ -326,11 +411,15 @@
     "standalone": "nab/exchange-3_cpm_results.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 1537,
     "standalone_len": 1538,
     "offset": 1,
     "overlap": 1537,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 1536,
+    "label_agreement": 0.999,
+    "part": "series"
    }
   },
   {
@@ -341,11 +430,15 @@
     "standalone": "nab/art_daily_jumpsdown.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 4031,
     "standalone_len": 4032,
     "offset": 1,
     "overlap": 4031,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 4030,
+    "label_agreement": 0.963,
+    "part": "series"
    }
   },
   {
@@ -356,11 +449,15 @@
     "standalone": "nab/ambient_temperature_system_failure.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7266,
     "standalone_len": 7267,
     "offset": 1,
     "overlap": 7266,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7265,
+    "label_agreement": 0.9996,
+    "part": "series"
    }
   },
   {
@@ -371,11 +468,15 @@
     "standalone": "nab/art_increase_spike_density.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 4031,
     "standalone_len": 4032,
     "offset": 1,
     "overlap": 4031,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 166,
+    "label_agreement": 0.9997,
+    "part": "series"
    }
   },
   {
@@ -386,11 +487,15 @@
     "standalone": "nab/rogue_agent_key_hold.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 1881,
     "standalone_len": 1882,
     "offset": 1,
     "overlap": 1881,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 1000,
+    "label_agreement": 0.9986,
+    "part": "series"
    }
   },
   {
@@ -401,11 +506,15 @@
     "standalone": "nab/ec2_cpu_utilization_5f5533.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 4031,
     "standalone_len": 4032,
     "offset": 1,
     "overlap": 4031,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 4027,
+    "label_agreement": 0.9993,
+    "part": "series"
    }
   },
   {
@@ -416,11 +525,15 @@
     "standalone": "nab/art_daily_flatmiddle.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 4031,
     "standalone_len": 4032,
     "offset": 1,
     "overlap": 4031,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 3601,
+    "label_agreement": 0.9272,
+    "part": "series"
    }
   },
   {
@@ -431,11 +544,15 @@
     "standalone": "nab/exchange-2_cpm_results.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 1623,
     "standalone_len": 1624,
     "offset": 1,
     "overlap": 1623,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 1622,
+    "label_agreement": 0.9982,
+    "part": "series"
    }
   },
   {
@@ -446,11 +563,15 @@
     "standalone": "nab/rds_cpu_utilization_cc0c53.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 4031,
     "standalone_len": 4032,
     "offset": 1,
     "overlap": 4031,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 4001,
+    "label_agreement": 0.9597,
+    "part": "series"
    }
   },
   {
@@ -461,11 +582,15 @@
     "standalone": "nab/cpu_utilization_asg_misconfiguration.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 18049,
     "standalone_len": 18050,
     "offset": 1,
     "overlap": 18049,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 18028,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -476,11 +601,15 @@
     "standalone": "nab/art_daily_jumpsup.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 4031,
     "standalone_len": 4032,
     "offset": 1,
     "overlap": 4031,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 4030,
+    "label_agreement": 0.963,
+    "part": "series"
    }
   },
   {
@@ -491,11 +620,15 @@
     "standalone": "nab/Twitter_volume_FB.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 15832,
     "standalone_len": 15833,
     "offset": 1,
     "overlap": 15832,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 14817,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -506,11 +639,15 @@
     "standalone": "nab/speed_6005.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 2499,
     "standalone_len": 2500,
     "offset": 1,
     "overlap": 2499,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2378,
+    "label_agreement": 0.9995,
+    "part": "series"
    }
   },
   {
@@ -521,11 +658,15 @@
     "standalone": "nab/elb_request_count_8c0756.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 3031,
     "standalone_len": 4032,
     "offset": 1001,
     "overlap": 3031,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2986,
+    "label_agreement": 0.9996,
+    "part": "series"
    }
   },
   {
@@ -536,11 +677,15 @@
     "standalone": "nab/ec2_cpu_utilization_24ae8d.csv",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 4031,
     "standalone_len": 4032,
     "offset": 1,
     "overlap": 4031,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2974,
+    "label_agreement": 0.9901,
+    "part": "series"
    }
   },
   {
@@ -548,14 +693,18 @@
    "source": "MSL",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "msl/C-2",
-    "standalone_col": 9,
+    "standalone": "msl/T-12",
+    "standalone_col": 54,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 2430,
-    "standalone_len": 2815,
-    "offset": 363,
+    "standalone_len": 3575,
+    "offset": 1145,
     "overlap": 2430,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -566,11 +715,15 @@
     "standalone": "msl/C-1",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 2264,
     "standalone_len": 4422,
     "offset": 2158,
     "overlap": 2264,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2110,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -578,14 +731,18 @@
    "source": "MSL",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "msl/P-10",
+    "standalone": "msl/P-14",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 6100,
-    "standalone_len": 10408,
-    "offset": 4308,
+    "standalone_len": 8980,
+    "offset": 2880,
     "overlap": 6100,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 5547,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -596,11 +753,34 @@
     "standalone": "msl/F-5",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 3922,
     "standalone_len": 6520,
     "offset": 2598,
     "overlap": 3922,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 3921,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/144_MSL_id_5_Sensor_tr_1525_1st_4590.csv",
+   "source": "MSL",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "msl/P-10",
+    "standalone_col": 13,
+    "tsb_col": 0,
+    "columns_equal": 1,
+    "tsb_len": 6100,
+    "standalone_len": 10408,
+    "offset": 4308,
+    "overlap": 6100,
+    "equal_frac": 1.0,
+    "value_changes": 394,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -611,11 +791,15 @@
     "standalone": "msl/T-12",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 2430,
     "standalone_len": 3575,
     "offset": 1145,
     "overlap": 2430,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2429,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -626,11 +810,15 @@
     "standalone": "msl/T-4",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 2217,
     "standalone_len": 4489,
     "offset": 2272,
     "overlap": 2217,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 167,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -641,11 +829,15 @@
     "standalone": "msl/T-13",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 2430,
     "standalone_len": 3575,
     "offset": 1145,
     "overlap": 2430,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2429,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -656,11 +848,15 @@
     "standalone": "msl/P-11",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 3535,
     "standalone_len": 7504,
     "offset": 3969,
     "overlap": 3535,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 3519,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -671,11 +867,15 @@
     "standalone": "smd/machine-3-7",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 24000,
     "standalone_len": 57410,
     "offset": 28705,
     "overlap": 24000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 6619,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -686,11 +886,34 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 34,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 22550,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/180_SMD_id_3_Facility_tr_5925_1st_17580.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-2-8",
+    "standalone_col": 32,
+    "tsb_col": 0,
+    "columns_equal": 1,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0,
+    "value_changes": 1306,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -701,11 +924,15 @@
     "standalone": "smd/machine-3-8",
     "standalone_col": 27,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 20000,
     "standalone_len": 57407,
     "offset": 28703,
     "overlap": 20000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 19321,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -716,11 +943,15 @@
     "standalone": "smd/machine-3-11",
     "standalone_col": 18,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 28696,
     "standalone_len": 57391,
     "offset": 28695,
     "overlap": 28696,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28688,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -731,11 +962,34 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 21,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23528,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/184_SMD_id_7_Facility_tr_7119_1st_15849.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-1-1",
+    "standalone_col": 12,
+    "tsb_col": 0,
+    "columns_equal": 1,
+    "tsb_len": 28479,
+    "standalone_len": 56958,
+    "offset": 28479,
+    "overlap": 28479,
+    "equal_frac": 1.0,
+    "value_changes": 13696,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -746,11 +1000,15 @@
     "standalone": "smd/machine-3-8",
     "standalone_col": 2,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 20000,
     "standalone_len": 57407,
     "offset": 28703,
     "overlap": 20000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 16788,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -761,11 +1019,15 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 14,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23682,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -776,11 +1038,34 @@
     "standalone": "smd/machine-1-1",
     "standalone_col": 18,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 20000,
     "standalone_len": 56958,
     "offset": 28479,
     "overlap": 20000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 19985,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/188_SMD_id_11_Facility_tr_500_1st_392.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-1-3",
+    "standalone_col": 12,
+    "tsb_col": 0,
+    "columns_equal": 1,
+    "tsb_len": 23703,
+    "standalone_len": 47405,
+    "offset": 23702,
+    "overlap": 23703,
+    "equal_frac": 1.0,
+    "value_changes": 581,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -791,11 +1076,34 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 13,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23667,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/190_SMD_id_13_Facility_tr_7119_1st_15849.csv",
+   "source": "SMD",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smd/machine-1-1",
+    "standalone_col": 11,
+    "tsb_col": 0,
+    "columns_equal": 1,
+    "tsb_len": 28479,
+    "standalone_len": 56958,
+    "offset": 28479,
+    "overlap": 28479,
+    "equal_frac": 1.0,
+    "value_changes": 22088,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -806,11 +1114,15 @@
     "standalone": "smd/machine-3-1",
     "standalone_col": 30,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 22700,
     "standalone_len": 57400,
     "offset": 34700,
     "overlap": 22700,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 22687,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -821,11 +1133,15 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 5775,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -836,11 +1152,15 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 18,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23629,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -851,11 +1171,15 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 12,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 8603,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -866,11 +1190,15 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 30,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23490,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -881,11 +1209,15 @@
     "standalone": "smd/machine-3-11",
     "standalone_col": 30,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 28696,
     "standalone_len": 57391,
     "offset": 28695,
     "overlap": 28696,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28676,
+    "label_agreement": 0.9997,
+    "part": "series"
    }
   },
   {
@@ -896,11 +1228,15 @@
     "standalone": "smd/machine-3-8",
     "standalone_col": 18,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 20000,
     "standalone_len": 57407,
     "offset": 28703,
     "overlap": 20000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 19625,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -911,11 +1247,15 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 9,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 15586,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -926,11 +1266,15 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 15,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23525,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -941,11 +1285,15 @@
     "standalone": "smd/machine-3-11",
     "standalone_col": 1,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 28696,
     "standalone_len": 57391,
     "offset": 28695,
     "overlap": 28696,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28586,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -956,11 +1304,15 @@
     "standalone": "smd/machine-3-11",
     "standalone_col": 19,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 28696,
     "standalone_len": 57391,
     "offset": 28695,
     "overlap": 28696,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28681,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -971,11 +1323,15 @@
     "standalone": "smd/machine-3-11",
     "standalone_col": 34,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 25000,
     "standalone_len": 57391,
     "offset": 28695,
     "overlap": 25000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 24969,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -986,11 +1342,15 @@
     "standalone": "smd/machine-3-11",
     "standalone_col": 2,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 28696,
     "standalone_len": 57391,
     "offset": 28695,
     "overlap": 28696,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28291,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1001,11 +1361,15 @@
     "standalone": "smd/machine-3-8",
     "standalone_col": 1,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 20000,
     "standalone_len": 57407,
     "offset": 28703,
     "overlap": 20000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 18632,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1016,11 +1380,15 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 20,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23435,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1031,11 +1399,15 @@
     "standalone": "smd/machine-3-11",
     "standalone_col": 21,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 25000,
     "standalone_len": 57391,
     "offset": 28695,
     "overlap": 25000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 24969,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1046,11 +1418,15 @@
     "standalone": "smd/machine-3-11",
     "standalone_col": 3,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 28696,
     "standalone_len": 57391,
     "offset": 28695,
     "overlap": 28696,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 27510,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1061,11 +1437,15 @@
     "standalone": "smd/machine-3-8",
     "standalone_col": 3,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 20000,
     "standalone_len": 57407,
     "offset": 28703,
     "overlap": 20000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 10961,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1076,11 +1456,15 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 11,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23046,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1091,11 +1475,15 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 27,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23490,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1106,11 +1494,15 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 1,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23210,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1121,11 +1513,15 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 25,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23136,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1136,11 +1532,15 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 3,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 18898,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1151,11 +1551,15 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 35,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 22554,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1166,11 +1570,15 @@
     "standalone": "smd/machine-2-8",
     "standalone_col": 23,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23051,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1181,11 +1589,15 @@
     "standalone": "mgab/10",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 100000,
     "standalone_len": 100000,
     "offset": 0,
     "overlap": 100000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 99995,
+    "label_agreement": 0.9456,
+    "part": "series"
    }
   },
   {
@@ -1196,11 +1608,15 @@
     "standalone": "mgab/8",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 80000,
     "standalone_len": 100000,
     "offset": 0,
     "overlap": 80000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 79997,
+    "label_agreement": 0.9467,
+    "part": "series"
    }
   },
   {
@@ -1211,11 +1627,15 @@
     "standalone": "mgab/6",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 100000,
     "standalone_len": 100000,
     "offset": 0,
     "overlap": 100000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 99998,
+    "label_agreement": 0.9456,
+    "part": "series"
    }
   },
   {
@@ -1226,11 +1646,15 @@
     "standalone": "mgab/9",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 100000,
     "standalone_len": 100000,
     "offset": 0,
     "overlap": 100000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 99996,
+    "label_agreement": 0.9456,
+    "part": "series"
    }
   },
   {
@@ -1241,11 +1665,15 @@
     "standalone": "mgab/2",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 100000,
     "standalone_len": 100000,
     "offset": 0,
     "overlap": 100000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 99997,
+    "label_agreement": 0.9456,
+    "part": "series"
    }
   },
   {
@@ -1256,11 +1684,15 @@
     "standalone": "mgab/5",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 100000,
     "standalone_len": 100000,
     "offset": 0,
     "overlap": 100000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 99997,
+    "label_agreement": 0.9456,
+    "part": "series"
    }
   },
   {
@@ -1271,11 +1703,15 @@
     "standalone": "mgab/7",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 100000,
     "standalone_len": 100000,
     "offset": 0,
     "overlap": 100000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 99996,
+    "label_agreement": 0.9456,
+    "part": "series"
    }
   },
   {
@@ -1286,11 +1722,15 @@
     "standalone": "mgab/1",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 100000,
     "standalone_len": 100000,
     "offset": 0,
     "overlap": 100000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 99996,
+    "label_agreement": 0.9456,
+    "part": "series"
    }
   },
   {
@@ -1301,11 +1741,15 @@
     "standalone": "mgab/4",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 100000,
     "standalone_len": 100000,
     "offset": 0,
     "overlap": 100000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 99997,
+    "label_agreement": 0.9456,
+    "part": "series"
    }
   },
   {
@@ -1313,14 +1757,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/173",
+    "standalone": "ucr/174",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 9998,
-    "standalone_len": 10001,
+    "standalone_len": 9998,
     "offset": 0,
     "overlap": 9998,
-    "equal_frac": 0.9944
+    "equal_frac": 1.0,
+    "value_changes": 9818,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -1328,14 +1776,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/173",
+    "standalone": "ucr/175",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 9998,
-    "standalone_len": 10001,
+    "standalone_len": 9998,
     "offset": 0,
     "overlap": 9998,
-    "equal_frac": 0.9949
+    "equal_frac": 1.0,
+    "value_changes": 9820,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -1346,11 +1798,15 @@
     "standalone": "ucr/21",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 12000,
     "standalone_len": 12000,
     "offset": 0,
     "overlap": 12000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11987,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -1361,11 +1817,15 @@
     "standalone": "ucr/69",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 10028,
     "standalone_len": 10028,
     "offset": 0,
     "overlap": 10028,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 10026,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -1376,11 +1836,15 @@
     "standalone": "ucr/211",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 119580,
     "standalone_len": 119580,
     "offset": 0,
     "overlap": 119580,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 87183,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1391,11 +1855,15 @@
     "standalone": "ucr/2",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 80001,
     "standalone_len": 80001,
     "offset": 0,
     "overlap": 80001,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 80000,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1403,14 +1871,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/127",
+    "standalone": "ucr/129",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 12000,
     "standalone_len": 12000,
     "offset": 0,
     "overlap": 12000,
-    "equal_frac": 0.9928
+    "equal_frac": 1.0,
+    "value_changes": 11914,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -1421,11 +1893,15 @@
     "standalone": "ucr/249",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 10524,
     "standalone_len": 10524,
     "offset": 0,
     "overlap": 10524,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 10464,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -1436,11 +1912,15 @@
     "standalone": "ucr/172",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 64000,
     "standalone_len": 64000,
     "offset": 0,
     "overlap": 64000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 57783,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1451,11 +1931,15 @@
     "standalone": "ucr/1",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 79795,
     "standalone_len": 79795,
     "offset": 0,
     "overlap": 79795,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 79794,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1466,11 +1950,15 @@
     "standalone": "ucr/160",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 11308,
     "standalone_len": 11308,
     "offset": 0,
     "overlap": 11308,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 10591,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -1481,11 +1969,15 @@
     "standalone": "ucr/59",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 65000,
     "standalone_len": 65000,
     "offset": 0,
     "overlap": 65000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 64998,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1496,11 +1988,15 @@
     "standalone": "ucr/170",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 64000,
     "standalone_len": 64000,
     "offset": 0,
     "overlap": 64000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 57882,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1511,11 +2007,15 @@
     "standalone": "ucr/156",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 11334,
     "standalone_len": 11334,
     "offset": 0,
     "overlap": 11334,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 10624,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -1526,11 +2026,15 @@
     "standalone": "ucr/64",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 64000,
     "standalone_len": 64000,
     "offset": 0,
     "overlap": 64000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 63999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1541,11 +2045,15 @@
     "standalone": "ucr/107",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 9998,
     "standalone_len": 9998,
     "offset": 0,
     "overlap": 9998,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 9996,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -1556,11 +2064,15 @@
     "standalone": "ucr/151",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 24667,
     "standalone_len": 24667,
     "offset": 0,
     "overlap": 24667,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 24653,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -1571,11 +2083,15 @@
     "standalone": "ucr/65",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 10001,
     "standalone_len": 10001,
     "offset": 0,
     "overlap": 10001,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 10000,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -1586,11 +2102,15 @@
     "standalone": "ucr/29",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7500,
     "standalone_len": 7500,
     "offset": 0,
     "overlap": 7500,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7499,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -1601,11 +2121,15 @@
     "standalone": "ucr/47",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29931,
     "standalone_len": 29931,
     "offset": 0,
     "overlap": 29931,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29930,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -1616,11 +2140,15 @@
     "standalone": "ucr/190",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 195250,
     "standalone_len": 195250,
     "offset": 0,
     "overlap": 195250,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 188691,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1631,11 +2159,15 @@
     "standalone": "ucr/143",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7501,
     "standalone_len": 7501,
     "offset": 0,
     "overlap": 7501,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7484,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -1646,11 +2178,15 @@
     "standalone": "ucr/127",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 12000,
     "standalone_len": 12000,
     "offset": 0,
     "overlap": 12000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11914,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -1661,11 +2197,15 @@
     "standalone": "ucr/135",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7501,
     "standalone_len": 7501,
     "offset": 0,
     "overlap": 7501,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7474,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -1676,11 +2216,15 @@
     "standalone": "ucr/195",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 60000,
     "standalone_len": 60000,
     "offset": 0,
     "overlap": 60000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 48304,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1691,11 +2235,15 @@
     "standalone": "ucr/142",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7654,
     "standalone_len": 7654,
     "offset": 0,
     "overlap": 7654,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7633,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -1706,11 +2254,15 @@
     "standalone": "ucr/100",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30001,
     "standalone_len": 30001,
     "offset": 0,
     "overlap": 30001,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29994,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1718,14 +2270,37 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/153",
+    "standalone": "ucr/154",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29931,
     "standalone_len": 29931,
     "offset": 0,
     "overlap": 29931,
-    "equal_frac": 0.9907
+    "equal_frac": 1.0,
+    "value_changes": 29099,
+    "label_agreement": 0.9999,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/331_UCR_id_29_Facility_tr_50000_1st_837400.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/241",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "columns_equal": 1,
+    "tsb_len": 900000,
+    "standalone_len": 900000,
+    "offset": 0,
+    "overlap": 900000,
+    "equal_frac": 1.0,
+    "value_changes": 2749,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1736,11 +2311,15 @@
     "standalone": "ucr/180",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 55000,
     "standalone_len": 55000,
     "offset": 0,
     "overlap": 55000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 41747,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1751,11 +2330,15 @@
     "standalone": "ucr/183",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 26019,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1766,11 +2349,15 @@
     "standalone": "ucr/161",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 6684,
     "standalone_len": 6684,
     "offset": 0,
     "overlap": 6684,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 6683,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -1781,11 +2368,15 @@
     "standalone": "ucr/132",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7501,
     "standalone_len": 7501,
     "offset": 0,
     "overlap": 7501,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7480,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -1796,11 +2387,15 @@
     "standalone": "ucr/90",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 128767,
     "standalone_len": 128767,
     "offset": 0,
     "overlap": 128767,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 128765,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1811,11 +2406,15 @@
     "standalone": "ucr/78",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 200000,
     "standalone_len": 200000,
     "offset": 0,
     "overlap": 200000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 199999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1826,11 +2425,15 @@
     "standalone": "ucr/182",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 36001,
     "standalone_len": 36001,
     "offset": 0,
     "overlap": 36001,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 31297,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1841,11 +2444,15 @@
     "standalone": "ucr/112",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 11000,
     "standalone_len": 11000,
     "offset": 0,
     "overlap": 11000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 9650,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -1856,11 +2463,15 @@
     "standalone": "ucr/89",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 130001,
     "standalone_len": 130001,
     "offset": 0,
     "overlap": 130001,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 130000,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1871,11 +2482,15 @@
     "standalone": "ucr/82",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 195250,
     "standalone_len": 195250,
     "offset": 0,
     "overlap": 195250,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 195249,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1883,14 +2498,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/121",
+    "standalone": "ucr/122",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 0.9936
+    "equal_frac": 1.0,
+    "value_changes": 22795,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1901,11 +2520,15 @@
     "standalone": "ucr/70",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 56123,
     "standalone_len": 56123,
     "offset": 0,
     "overlap": 56123,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 56122,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1916,11 +2539,15 @@
     "standalone": "ucr/49",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 11406,
     "standalone_len": 11406,
     "offset": 0,
     "overlap": 11406,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11405,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -1931,11 +2558,15 @@
     "standalone": "ucr/242",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 100000,
     "standalone_len": 286667,
     "offset": 60000,
     "overlap": 100000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 83165,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1946,11 +2577,15 @@
     "standalone": "ucr/41",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29826,
     "standalone_len": 29826,
     "offset": 0,
     "overlap": 29826,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29820,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1961,11 +2596,15 @@
     "standalone": "ucr/157",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 11406,
     "standalone_len": 11406,
     "offset": 0,
     "overlap": 11406,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 10686,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -1976,11 +2615,15 @@
     "standalone": "ucr/74",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 36001,
     "standalone_len": 36001,
     "offset": 0,
     "overlap": 36001,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 36000,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -1991,11 +2634,15 @@
     "standalone": "ucr/210",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 119819,
     "standalone_len": 119819,
     "offset": 0,
     "overlap": 119819,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 87361,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2006,11 +2653,15 @@
     "standalone": "ucr/46",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29931,
     "standalone_len": 29931,
     "offset": 0,
     "overlap": 29931,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29930,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -2021,11 +2672,15 @@
     "standalone": "ucr/150",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29859,
     "standalone_len": 29859,
     "offset": 0,
     "overlap": 29859,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28303,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2033,14 +2688,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/123",
+    "standalone": "ucr/185",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 195000,
-    "standalone_len": 200000,
+    "standalone_len": 195000,
     "offset": 0,
     "overlap": 195000,
-    "equal_frac": 0.9985
+    "equal_frac": 1.0,
+    "value_changes": 188439,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2051,11 +2710,15 @@
     "standalone": "ucr/28",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7500,
     "standalone_len": 7500,
     "offset": 0,
     "overlap": 7500,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7499,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -2066,11 +2729,15 @@
     "standalone": "ucr/152",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29931,
     "standalone_len": 29931,
     "offset": 0,
     "overlap": 29931,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29101,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2081,11 +2748,15 @@
     "standalone": "ucr/83",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 195000,
     "standalone_len": 195000,
     "offset": 0,
     "overlap": 195000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 194999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2096,11 +2767,15 @@
     "standalone": "ucr/13",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29999,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -2108,14 +2783,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/109",
+    "standalone": "ucr/111",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 50000,
-    "standalone_len": 79795,
+    "standalone_len": 80000,
     "offset": 0,
     "overlap": 50000,
-    "equal_frac": 0.994
+    "equal_frac": 1.0,
+    "value_changes": 46473,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -2126,11 +2805,15 @@
     "standalone": "ucr/206",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 42000,
     "standalone_len": 42000,
     "offset": 0,
     "overlap": 42000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 41875,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -2141,11 +2824,15 @@
     "standalone": "ucr/34",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7654,
     "standalone_len": 7654,
     "offset": 0,
     "overlap": 7654,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7653,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -2156,11 +2843,15 @@
     "standalone": "ucr/178",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 56123,
     "standalone_len": 56123,
     "offset": 0,
     "overlap": 56123,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 37702,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2171,11 +2862,15 @@
     "standalone": "ucr/128",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 12000,
     "standalone_len": 12000,
     "offset": 0,
     "overlap": 12000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11914,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -2186,11 +2881,15 @@
     "standalone": "ucr/63",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 64000,
     "standalone_len": 64000,
     "offset": 0,
     "overlap": 64000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 63999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2201,11 +2900,15 @@
     "standalone": "ucr/121",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 22789,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -2216,11 +2919,15 @@
     "standalone": "ucr/48",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 11334,
     "standalone_len": 11334,
     "offset": 0,
     "overlap": 11334,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11333,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -2228,14 +2935,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/213",
+    "standalone": "ucr/218",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 299940,
-    "standalone_len": 300000,
-    "offset": 60,
+    "standalone_len": 299940,
+    "offset": 0,
     "overlap": 299940,
-    "equal_frac": 0.9963
+    "equal_frac": 1.0,
+    "value_changes": 281786,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2246,11 +2957,15 @@
     "standalone": "ucr/177",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 10028,
     "standalone_len": 10028,
     "offset": 0,
     "overlap": 10028,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 9848,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -2261,11 +2976,15 @@
     "standalone": "ucr/104",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 38269,
     "standalone_len": 38269,
     "offset": 0,
     "overlap": 38269,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 38268,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2276,11 +2995,15 @@
     "standalone": "ucr/214",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 299690,
     "standalone_len": 299690,
     "offset": 0,
     "overlap": 299690,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 289593,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2291,11 +3014,15 @@
     "standalone": "ucr/4",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 11000,
     "standalone_len": 11000,
     "offset": 0,
     "overlap": 11000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 10999,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -2306,11 +3033,15 @@
     "standalone": "ucr/58",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 38501,
     "standalone_len": 38501,
     "offset": 0,
     "overlap": 38501,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 38500,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2321,11 +3052,15 @@
     "standalone": "ucr/141",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7415,
     "standalone_len": 7415,
     "offset": 0,
     "overlap": 7415,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7387,
+    "label_agreement": 0.9997,
+    "part": "series"
    }
   },
   {
@@ -2333,14 +3068,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/121",
+    "standalone": "ucr/126",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 0.9936
+    "equal_frac": 1.0,
+    "value_changes": 22795,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2351,11 +3090,15 @@
     "standalone": "ucr/50",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 11308,
     "standalone_len": 11308,
     "offset": 0,
     "overlap": 11308,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11307,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -2366,11 +3109,15 @@
     "standalone": "ucr/173",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 10001,
     "standalone_len": 10001,
     "offset": 0,
     "overlap": 10001,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 9821,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -2381,11 +3128,15 @@
     "standalone": "ucr/226",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 190001,
     "standalone_len": 190001,
     "offset": 0,
     "overlap": 190001,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 154741,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2396,11 +3147,15 @@
     "standalone": "ucr/145",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30001,
     "standalone_len": 30001,
     "offset": 0,
     "overlap": 30001,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28420,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2411,11 +3166,15 @@
     "standalone": "ucr/36",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7501,
     "standalone_len": 7501,
     "offset": 0,
     "overlap": 7501,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7500,
+    "label_agreement": 0.9997,
+    "part": "series"
    }
   },
   {
@@ -2423,14 +3182,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/163",
+    "standalone": "ucr/164",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 38379,
-    "standalone_len": 38501,
-    "offset": 122,
+    "standalone_len": 38379,
+    "offset": 0,
     "overlap": 38379,
-    "equal_frac": 0.9935
+    "equal_frac": 1.0,
+    "value_changes": 32304,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2438,14 +3201,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/197",
+    "standalone": "ucr/198",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 128767,
-    "standalone_len": 130001,
+    "standalone_len": 128767,
     "offset": 0,
     "overlap": 128767,
-    "equal_frac": 0.9929
+    "equal_frac": 1.0,
+    "value_changes": 120611,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2456,11 +3223,15 @@
     "standalone": "ucr/32",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7321,
     "standalone_len": 7321,
     "offset": 0,
     "overlap": 7321,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7320,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -2471,11 +3242,15 @@
     "standalone": "ucr/106",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 64000,
     "standalone_len": 64000,
     "offset": 0,
     "overlap": 64000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 63999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2486,11 +3261,15 @@
     "standalone": "ucr/11",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2501,11 +3280,34 @@
     "standalone": "ucr/136",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7500,
     "standalone_len": 7500,
     "offset": 0,
     "overlap": 7500,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7473,
+    "label_agreement": 0.9998,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/384_UCR_id_82_Facility_tr_50000_1st_884100.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/240",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "columns_equal": 1,
+    "tsb_len": 900000,
+    "standalone_len": 900000,
+    "offset": 0,
+    "overlap": 900000,
+    "equal_frac": 1.0,
+    "value_changes": 2657,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2516,11 +3318,15 @@
     "standalone": "ucr/10",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8184,
     "standalone_len": 8184,
     "offset": 0,
     "overlap": 8184,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 8183,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -2531,11 +3337,15 @@
     "standalone": "ucr/6",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8184,
     "standalone_len": 8184,
     "offset": 0,
     "overlap": 8184,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 8183,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -2543,14 +3353,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/113",
+    "standalone": "ucr/116",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8184,
     "standalone_len": 8184,
     "offset": 0,
     "overlap": 8184,
-    "equal_frac": 0.9939
+    "equal_frac": 1.0,
+    "value_changes": 7905,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -2561,11 +3375,15 @@
     "standalone": "ucr/243",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 70001,
     "standalone_len": 250001,
     "offset": 180000,
     "overlap": 70001,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 64017,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2576,11 +3394,15 @@
     "standalone": "ucr/44",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29931,
     "standalone_len": 29931,
     "offset": 0,
     "overlap": 29931,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29930,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2591,11 +3413,15 @@
     "standalone": "ucr/14",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2606,11 +3432,15 @@
     "standalone": "ucr/31",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7500,
     "standalone_len": 7500,
     "offset": 0,
     "overlap": 7500,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7499,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -2618,14 +3448,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/123",
+    "standalone": "ucr/184",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 195000,
-    "standalone_len": 200000,
+    "standalone_len": 195000,
     "offset": 0,
     "overlap": 195000,
-    "equal_frac": 0.9904
+    "equal_frac": 1.0,
+    "value_changes": 188471,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2633,14 +3467,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/113",
+    "standalone": "ucr/117",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8184,
     "standalone_len": 8184,
     "offset": 0,
     "overlap": 8184,
-    "equal_frac": 0.9939
+    "equal_frac": 1.0,
+    "value_changes": 7908,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -2648,14 +3486,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/204",
+    "standalone": "ucr/205",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 39870,
-    "standalone_len": 41999,
-    "offset": 2129,
+    "standalone_len": 39870,
+    "offset": 0,
     "overlap": 39870,
-    "equal_frac": 0.9959
+    "equal_frac": 1.0,
+    "value_changes": 38092,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2666,11 +3508,15 @@
     "standalone": "ucr/148",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30066,
     "standalone_len": 30066,
     "offset": 0,
     "overlap": 30066,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28487,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2681,11 +3527,15 @@
     "standalone": "ucr/25",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7501,
     "standalone_len": 7501,
     "offset": 0,
     "overlap": 7501,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7500,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -2696,11 +3546,15 @@
     "standalone": "ucr/140",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7321,
     "standalone_len": 7321,
     "offset": 0,
     "overlap": 7321,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7290,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -2711,11 +3565,15 @@
     "standalone": "ucr/99",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7654,
     "standalone_len": 7654,
     "offset": 0,
     "overlap": 7654,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7653,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -2726,11 +3584,15 @@
     "standalone": "ucr/109",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 79795,
     "standalone_len": 79795,
     "offset": 0,
     "overlap": 79795,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 74003,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2741,11 +3603,15 @@
     "standalone": "ucr/113",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8184,
     "standalone_len": 8184,
     "offset": 0,
     "overlap": 8184,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7905,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -2756,11 +3622,15 @@
     "standalone": "ucr/162",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 6684,
     "standalone_len": 6684,
     "offset": 0,
     "overlap": 6684,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 6683,
+    "label_agreement": 0.9997,
+    "part": "series"
    }
   },
   {
@@ -2771,11 +3641,15 @@
     "standalone": "ucr/230",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 59000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 27421,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -2786,11 +3660,15 @@
     "standalone": "ucr/27",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7501,
     "standalone_len": 7501,
     "offset": 0,
     "overlap": 7501,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7500,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -2801,11 +3679,15 @@
     "standalone": "ucr/71",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 55000,
     "standalone_len": 55000,
     "offset": 0,
     "overlap": 55000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 54999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2816,11 +3698,15 @@
     "standalone": "ucr/158",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 11308,
     "standalone_len": 11308,
     "offset": 0,
     "overlap": 11308,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 10519,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -2831,11 +3717,15 @@
     "standalone": "ucr/194",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 80000,
     "standalone_len": 80000,
     "offset": 0,
     "overlap": 80000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 78613,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2846,11 +3736,15 @@
     "standalone": "ucr/96",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2861,11 +3755,15 @@
     "standalone": "ucr/56",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 38379,
     "standalone_len": 38379,
     "offset": 0,
     "overlap": 38379,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 38378,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2876,11 +3774,15 @@
     "standalone": "ucr/86",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 80000,
     "standalone_len": 80000,
     "offset": 0,
     "overlap": 80000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 79999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2891,11 +3793,15 @@
     "standalone": "ucr/138",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7500,
     "standalone_len": 7500,
     "offset": 0,
     "overlap": 7500,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7473,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -2906,11 +3812,15 @@
     "standalone": "ucr/9",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8184,
     "standalone_len": 8184,
     "offset": 0,
     "overlap": 8184,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 8183,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -2918,14 +3828,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/121",
+    "standalone": "ucr/124",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 0.9909
+    "equal_frac": 1.0,
+    "value_changes": 22830,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2936,11 +3850,15 @@
     "standalone": "ucr/3",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 50000,
     "standalone_len": 80000,
     "offset": 0,
     "overlap": 50000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 49999,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -2948,14 +3866,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/123",
+    "standalone": "ucr/191",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 195000,
-    "standalone_len": 200000,
+    "standalone_len": 195000,
     "offset": 0,
     "overlap": 195000,
-    "equal_frac": 0.9979
+    "equal_frac": 1.0,
+    "value_changes": 188439,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2966,11 +3888,15 @@
     "standalone": "ucr/23",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 12000,
     "standalone_len": 12000,
     "offset": 0,
     "overlap": 12000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11985,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -2981,11 +3907,15 @@
     "standalone": "ucr/222",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 211502,
     "standalone_len": 211502,
     "offset": 0,
     "overlap": 211502,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 186780,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -2996,11 +3926,15 @@
     "standalone": "ucr/94",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 11000,
     "standalone_len": 11000,
     "offset": 0,
     "overlap": 11000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 10999,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -3011,11 +3945,15 @@
     "standalone": "ucr/85",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 40000,
     "standalone_len": 40000,
     "offset": 0,
     "overlap": 40000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 39999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3026,11 +3964,15 @@
     "standalone": "ucr/19",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 12000,
     "standalone_len": 12000,
     "offset": 0,
     "overlap": 12000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11991,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -3041,11 +3983,15 @@
     "standalone": "ucr/179",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 55000,
     "standalone_len": 55000,
     "offset": 0,
     "overlap": 55000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 34103,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3056,11 +4002,15 @@
     "standalone": "ucr/76",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 195000,
     "standalone_len": 195000,
     "offset": 0,
     "overlap": 195000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 194999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3068,14 +4018,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/214",
+    "standalone": "ucr/217",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 299690,
     "standalone_len": 299690,
     "offset": 0,
     "overlap": 299690,
-    "equal_frac": 0.9957
+    "equal_frac": 1.0,
+    "value_changes": 289594,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3086,11 +4040,15 @@
     "standalone": "ucr/72",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 55000,
     "standalone_len": 55000,
     "offset": 0,
     "overlap": 55000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 54999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3101,11 +4059,15 @@
     "standalone": "ucr/42",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29859,
     "standalone_len": 29859,
     "offset": 0,
     "overlap": 29859,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29851,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3116,11 +4078,15 @@
     "standalone": "ucr/123",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 200000,
     "standalone_len": 200000,
     "offset": 0,
     "overlap": 200000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 193288,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3131,11 +4097,15 @@
     "standalone": "ucr/103",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 11308,
     "standalone_len": 11308,
     "offset": 0,
     "overlap": 11308,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11307,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -3146,11 +4116,15 @@
     "standalone": "ucr/203",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 41612,
     "standalone_len": 41612,
     "offset": 0,
     "overlap": 41612,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 41461,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3161,11 +4135,15 @@
     "standalone": "ucr/38",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29950,
     "standalone_len": 29950,
     "offset": 0,
     "overlap": 29950,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29942,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3176,11 +4154,15 @@
     "standalone": "ucr/227",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 59302,
     "standalone_len": 59302,
     "offset": 0,
     "overlap": 59302,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 55949,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3191,11 +4173,15 @@
     "standalone": "ucr/60",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 50000,
     "standalone_len": 65000,
     "offset": 0,
     "overlap": 50000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 49999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3206,11 +4192,15 @@
     "standalone": "ucr/197",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 130001,
     "standalone_len": 130001,
     "offset": 0,
     "overlap": 130001,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 121780,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3221,11 +4211,15 @@
     "standalone": "ucr/209",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 92000,
     "standalone_len": 92000,
     "offset": 0,
     "overlap": 92000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 91259,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3236,11 +4230,15 @@
     "standalone": "ucr/215",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 299990,
     "standalone_len": 299990,
     "offset": 0,
     "overlap": 299990,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 281320,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3248,14 +4246,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/231",
+    "standalone": "ucr/232",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 59000,
     "standalone_len": 59000,
     "offset": 0,
     "overlap": 59000,
-    "equal_frac": 0.9913
+    "equal_frac": 1.0,
+    "value_changes": 55643,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3266,11 +4268,15 @@
     "standalone": "ucr/228",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 59000,
     "standalone_len": 59000,
     "offset": 0,
     "overlap": 59000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 51804,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3281,11 +4287,15 @@
     "standalone": "ucr/24",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7501,
     "standalone_len": 7501,
     "offset": 0,
     "overlap": 7501,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7500,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -3296,11 +4306,15 @@
     "standalone": "ucr/66",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 9998,
     "standalone_len": 9998,
     "offset": 0,
     "overlap": 9998,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 9995,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -3311,11 +4325,15 @@
     "standalone": "ucr/229",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 59000,
     "standalone_len": 59000,
     "offset": 0,
     "overlap": 59000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 53324,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3326,11 +4344,15 @@
     "standalone": "ucr/77",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 195000,
     "standalone_len": 195000,
     "offset": 0,
     "overlap": 195000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 194999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3341,11 +4363,15 @@
     "standalone": "ucr/15",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 200000,
     "standalone_len": 200000,
     "offset": 0,
     "overlap": 200000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 199999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3356,11 +4382,15 @@
     "standalone": "ucr/75",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3371,11 +4401,15 @@
     "standalone": "ucr/98",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7501,
     "standalone_len": 7501,
     "offset": 0,
     "overlap": 7501,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7500,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -3386,11 +4420,15 @@
     "standalone": "ucr/149",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29826,
     "standalone_len": 29826,
     "offset": 0,
     "overlap": 29826,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28267,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3401,11 +4439,15 @@
     "standalone": "ucr/201",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 41347,
     "standalone_len": 41347,
     "offset": 0,
     "overlap": 41347,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 41240,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3416,11 +4458,15 @@
     "standalone": "ucr/43",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 24667,
     "standalone_len": 24667,
     "offset": 0,
     "overlap": 24667,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 24665,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -3431,11 +4477,15 @@
     "standalone": "ucr/17",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3443,14 +4493,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/163",
+    "standalone": "ucr/166",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 38501,
     "standalone_len": 38501,
     "offset": 0,
     "overlap": 38501,
-    "equal_frac": 0.9943
+    "equal_frac": 1.0,
+    "value_changes": 32383,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3461,11 +4515,15 @@
     "standalone": "ucr/45",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29931,
     "standalone_len": 29931,
     "offset": 0,
     "overlap": 29931,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29930,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -3476,11 +4534,15 @@
     "standalone": "ucr/51",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 11388,
     "standalone_len": 11388,
     "offset": 0,
     "overlap": 11388,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11387,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -3491,11 +4553,15 @@
     "standalone": "ucr/16",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3506,11 +4572,15 @@
     "standalone": "ucr/20",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 12000,
     "standalone_len": 12000,
     "offset": 0,
     "overlap": 12000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11987,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -3521,11 +4591,15 @@
     "standalone": "ucr/192",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 40000,
     "standalone_len": 40000,
     "offset": 0,
     "overlap": 40000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 35119,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3536,11 +4610,15 @@
     "standalone": "ucr/92",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 128001,
     "standalone_len": 128001,
     "offset": 0,
     "overlap": 128001,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 128000,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3551,11 +4629,15 @@
     "standalone": "ucr/55",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 38501,
     "standalone_len": 38501,
     "offset": 0,
     "overlap": 38501,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 38500,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3563,14 +4645,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/215",
+    "standalone": "ucr/221",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 298340,
-    "standalone_len": 299990,
-    "offset": 1650,
+    "standalone_len": 298340,
+    "offset": 0,
     "overlap": 298340,
-    "equal_frac": 0.9937
+    "equal_frac": 1.0,
+    "value_changes": 279749,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3581,11 +4667,15 @@
     "standalone": "ucr/73",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 90000,
     "standalone_len": 90000,
     "offset": 0,
     "overlap": 90000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 89999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3596,11 +4686,15 @@
     "standalone": "ucr/225",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 199999,
     "standalone_len": 199999,
     "offset": 0,
     "overlap": 199999,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 162506,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3611,11 +4705,15 @@
     "standalone": "ucr/110",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 80001,
     "standalone_len": 80001,
     "offset": 0,
     "overlap": 80001,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 74181,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3623,14 +4721,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/123",
+    "standalone": "ucr/186",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 200000,
     "standalone_len": 200000,
     "offset": 0,
     "overlap": 200000,
-    "equal_frac": 0.9958
+    "equal_frac": 1.0,
+    "value_changes": 193307,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3641,11 +4743,15 @@
     "standalone": "ucr/146",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29950,
     "standalone_len": 29950,
     "offset": 0,
     "overlap": 29950,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28371,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3656,11 +4762,15 @@
     "standalone": "ucr/223",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 180386,
     "standalone_len": 180386,
     "offset": 0,
     "overlap": 180386,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 146312,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3671,11 +4781,15 @@
     "standalone": "ucr/33",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7415,
     "standalone_len": 7415,
     "offset": 0,
     "overlap": 7415,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7414,
+    "label_agreement": 0.9997,
+    "part": "series"
    }
   },
   {
@@ -3683,14 +4797,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/113",
+    "standalone": "ucr/118",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8184,
     "standalone_len": 8184,
     "offset": 0,
     "overlap": 8184,
-    "equal_frac": 0.9939
+    "equal_frac": 1.0,
+    "value_changes": 7907,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -3701,11 +4819,15 @@
     "standalone": "ucr/39",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29950,
     "standalone_len": 29950,
     "offset": 0,
     "overlap": 29950,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29945,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3716,11 +4838,15 @@
     "standalone": "ucr/54",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 6684,
     "standalone_len": 6684,
     "offset": 0,
     "overlap": 6684,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 6683,
+    "label_agreement": 0.9997,
+    "part": "series"
    }
   },
   {
@@ -3731,11 +4857,15 @@
     "standalone": "ucr/26",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7601,
     "standalone_len": 7601,
     "offset": 0,
     "overlap": 7601,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7600,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -3746,11 +4876,15 @@
     "standalone": "ucr/102",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 24667,
     "standalone_len": 24667,
     "offset": 0,
     "overlap": 24667,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 24665,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -3761,11 +4895,15 @@
     "standalone": "ucr/84",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 40000,
     "standalone_len": 40000,
     "offset": 0,
     "overlap": 40000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 39999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3776,11 +4914,15 @@
     "standalone": "ucr/30",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7500,
     "standalone_len": 7500,
     "offset": 0,
     "overlap": 7500,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7499,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -3791,11 +4933,15 @@
     "standalone": "ucr/202",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 41790,
     "standalone_len": 41790,
     "offset": 0,
     "overlap": 41790,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 39959,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3806,11 +4952,15 @@
     "standalone": "ucr/193",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 40000,
     "standalone_len": 40000,
     "offset": 0,
     "overlap": 40000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 35722,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3818,14 +4968,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/197",
+    "standalone": "ucr/200",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 128001,
-    "standalone_len": 130001,
+    "standalone_len": 128001,
     "offset": 0,
     "overlap": 128001,
-    "equal_frac": 0.9995
+    "equal_frac": 1.0,
+    "value_changes": 119887,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3836,11 +4990,15 @@
     "standalone": "ucr/250",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 10468,
     "standalone_len": 10468,
     "offset": 0,
     "overlap": 10468,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 10408,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -3851,11 +5009,15 @@
     "standalone": "ucr/7",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8184,
     "standalone_len": 8184,
     "offset": 0,
     "overlap": 8184,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 8183,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -3866,11 +5028,15 @@
     "standalone": "ucr/131",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 12000,
     "standalone_len": 12000,
     "offset": 0,
     "overlap": 12000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11914,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -3878,14 +5044,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/213",
+    "standalone": "ucr/219",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 299840,
-    "standalone_len": 300000,
-    "offset": 160,
+    "standalone_len": 299840,
+    "offset": 0,
     "overlap": 299840,
-    "equal_frac": 0.9978
+    "equal_frac": 1.0,
+    "value_changes": 281683,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3893,14 +5063,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/121",
+    "standalone": "ucr/125",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 0.9937
+    "equal_frac": 1.0,
+    "value_changes": 22830,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3911,11 +5085,15 @@
     "standalone": "ucr/37",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30001,
     "standalone_len": 30001,
     "offset": 0,
     "overlap": 30001,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29993,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3926,11 +5104,15 @@
     "standalone": "ucr/67",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8000,
     "standalone_len": 9998,
     "offset": 0,
     "overlap": 8000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7999,
+    "label_agreement": 0.9996,
+    "part": "series"
    }
   },
   {
@@ -3941,11 +5123,15 @@
     "standalone": "ucr/216",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 299890,
     "standalone_len": 299890,
     "offset": 0,
     "overlap": 299890,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 282398,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -3956,11 +5142,15 @@
     "standalone": "ucr/134",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7601,
     "standalone_len": 7601,
     "offset": 0,
     "overlap": 7601,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7573,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -3971,11 +5161,15 @@
     "standalone": "ucr/120",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11412,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -3986,11 +5180,15 @@
     "standalone": "ucr/68",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 9998,
     "standalone_len": 9998,
     "offset": 0,
     "overlap": 9998,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 9997,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -4001,11 +5199,15 @@
     "standalone": "ucr/139",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7500,
     "standalone_len": 7500,
     "offset": 0,
     "overlap": 7500,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7473,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -4016,11 +5218,15 @@
     "standalone": "ucr/40",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30066,
     "standalone_len": 30066,
     "offset": 0,
     "overlap": 30066,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 30059,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4028,14 +5234,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/132",
+    "standalone": "ucr/133",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7501,
     "standalone_len": 7501,
     "offset": 0,
     "overlap": 7501,
-    "equal_frac": 0.99
+    "equal_frac": 1.0,
+    "value_changes": 7480,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -4046,11 +5256,15 @@
     "standalone": "ucr/224",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 199753,
     "standalone_len": 199753,
     "offset": 0,
     "overlap": 199753,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 177765,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4061,11 +5275,15 @@
     "standalone": "ucr/12",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29999,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -4076,11 +5294,15 @@
     "standalone": "ucr/137",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7500,
     "standalone_len": 7500,
     "offset": 0,
     "overlap": 7500,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7473,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -4091,11 +5313,15 @@
     "standalone": "ucr/231",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 59000,
     "standalone_len": 59000,
     "offset": 0,
     "overlap": 59000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 55642,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4103,14 +5329,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/197",
+    "standalone": "ucr/199",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 129489,
-    "standalone_len": 130001,
+    "standalone_len": 129489,
     "offset": 0,
     "overlap": 129489,
-    "equal_frac": 0.997
+    "equal_frac": 1.0,
+    "value_changes": 121321,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4121,11 +5351,15 @@
     "standalone": "ucr/168",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 50000,
     "standalone_len": 65000,
     "offset": 0,
     "overlap": 50000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 45519,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4136,11 +5370,15 @@
     "standalone": "ucr/159",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 11388,
     "standalone_len": 11388,
     "offset": 0,
     "overlap": 11388,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 10667,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -4151,11 +5389,15 @@
     "standalone": "ucr/181",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 90000,
     "standalone_len": 90000,
     "offset": 0,
     "overlap": 90000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 81646,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4163,14 +5405,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/113",
+    "standalone": "ucr/115",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8184,
     "standalone_len": 8184,
     "offset": 0,
     "overlap": 8184,
-    "equal_frac": 0.9968
+    "equal_frac": 1.0,
+    "value_changes": 7905,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -4181,11 +5427,15 @@
     "standalone": "ucr/5",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8184,
     "standalone_len": 8184,
     "offset": 0,
     "overlap": 8184,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 8183,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -4196,11 +5446,15 @@
     "standalone": "ucr/91",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 129489,
     "standalone_len": 129489,
     "offset": 0,
     "overlap": 129489,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 129488,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4211,11 +5465,15 @@
     "standalone": "ucr/87",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 60000,
     "standalone_len": 60000,
     "offset": 0,
     "overlap": 60000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 59999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4223,14 +5481,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/113",
+    "standalone": "ucr/114",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8184,
     "standalone_len": 8184,
     "offset": 0,
     "overlap": 8184,
-    "equal_frac": 0.9971
+    "equal_frac": 1.0,
+    "value_changes": 7906,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -4241,11 +5503,15 @@
     "standalone": "ucr/153",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29931,
     "standalone_len": 29931,
     "offset": 0,
     "overlap": 29931,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28865,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -4253,14 +5519,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/153",
+    "standalone": "ucr/212",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29931,
     "standalone_len": 29931,
     "offset": 0,
     "overlap": 29931,
-    "equal_frac": 0.9906
+    "equal_frac": 1.0,
+    "value_changes": 29097,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4268,14 +5538,37 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/146",
+    "standalone": "ucr/147",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29950,
     "standalone_len": 29950,
     "offset": 0,
     "overlap": 29950,
-    "equal_frac": 0.9968
+    "equal_frac": 1.0,
+    "value_changes": 28374,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/503_UCR_id_201_Facility_tr_50000_1st_593450.csv",
+   "source": "UCR",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "ucr/239",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "columns_equal": 1,
+    "tsb_len": 897667,
+    "standalone_len": 897667,
+    "offset": 0,
+    "overlap": 897667,
+    "equal_frac": 1.0,
+    "value_changes": 2650,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4286,11 +5579,15 @@
     "standalone": "ucr/8",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8184,
     "standalone_len": 8184,
     "offset": 0,
     "overlap": 8184,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 8183,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -4301,11 +5598,15 @@
     "standalone": "ucr/62",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 64000,
     "standalone_len": 64000,
     "offset": 0,
     "overlap": 64000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 63999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4316,11 +5617,15 @@
     "standalone": "ucr/95",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8184,
     "standalone_len": 8184,
     "offset": 0,
     "overlap": 8184,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 8183,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -4331,11 +5636,15 @@
     "standalone": "ucr/171",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 64000,
     "standalone_len": 64000,
     "offset": 0,
     "overlap": 64000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 57816,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4346,11 +5655,15 @@
     "standalone": "ucr/57",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 38269,
     "standalone_len": 38269,
     "offset": 0,
     "overlap": 38269,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 38268,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4361,11 +5674,15 @@
     "standalone": "ucr/144",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7501,
     "standalone_len": 7501,
     "offset": 0,
     "overlap": 7501,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7475,
+    "label_agreement": 0.9997,
+    "part": "series"
    }
   },
   {
@@ -4376,11 +5693,15 @@
     "standalone": "ucr/213",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 300000,
     "standalone_len": 300000,
     "offset": 0,
     "overlap": 300000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 281830,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4391,11 +5712,15 @@
     "standalone": "ucr/119",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11436,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4406,11 +5731,15 @@
     "standalone": "ucr/53",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 6684,
     "standalone_len": 6684,
     "offset": 0,
     "overlap": 6684,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 6683,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -4421,11 +5750,15 @@
     "standalone": "ucr/207",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 39870,
     "standalone_len": 39870,
     "offset": 0,
     "overlap": 39870,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 39268,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4433,14 +5766,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/173",
+    "standalone": "ucr/176",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 9998,
-    "standalone_len": 10001,
+    "standalone_len": 9998,
     "offset": 0,
     "overlap": 9998,
-    "equal_frac": 0.9919
+    "equal_frac": 1.0,
+    "value_changes": 9819,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -4451,11 +5788,15 @@
     "standalone": "ucr/204",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 41999,
     "standalone_len": 41999,
     "offset": 0,
     "overlap": 41999,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 40146,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4466,11 +5807,15 @@
     "standalone": "ucr/248",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8432,
     "standalone_len": 8432,
     "offset": 0,
     "overlap": 8432,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 8366,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -4478,14 +5823,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/154",
+    "standalone": "ucr/155",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 29931,
     "standalone_len": 29931,
     "offset": 0,
     "overlap": 29931,
-    "equal_frac": 0.9951
+    "equal_frac": 1.0,
+    "value_changes": 29097,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -4496,11 +5845,15 @@
     "standalone": "ucr/163",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 38501,
     "standalone_len": 38501,
     "offset": 0,
     "overlap": 38501,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 32383,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4511,11 +5864,15 @@
     "standalone": "ucr/101",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30066,
     "standalone_len": 30066,
     "offset": 0,
     "overlap": 30066,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 30058,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4523,14 +5880,18 @@
    "source": "UCR",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "ucr/163",
+    "standalone": "ucr/165",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 38269,
-    "standalone_len": 38501,
-    "offset": 232,
+    "standalone_len": 38269,
+    "offset": 0,
     "overlap": 38269,
-    "equal_frac": 0.9926
+    "equal_frac": 1.0,
+    "value_changes": 32197,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4541,11 +5902,15 @@
     "standalone": "ucr/22",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 12000,
     "standalone_len": 12000,
     "offset": 0,
     "overlap": 12000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11980,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -4556,11 +5921,15 @@
     "standalone": "ucr/208",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 40870,
     "standalone_len": 40870,
     "offset": 0,
     "overlap": 40870,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 40542,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4571,11 +5940,15 @@
     "standalone": "ucr/130",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 12000,
     "standalone_len": 12000,
     "offset": 0,
     "overlap": 12000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11914,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -4586,11 +5959,15 @@
     "standalone": "ucr/35",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7501,
     "standalone_len": 7501,
     "offset": 0,
     "overlap": 7501,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7499,
+    "label_agreement": 0.9998,
+    "part": "series"
    }
   },
   {
@@ -4601,11 +5978,15 @@
     "standalone": "ucr/220",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 299790,
     "standalone_len": 299790,
     "offset": 0,
     "overlap": 299790,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 289137,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4616,11 +5997,15 @@
     "standalone": "ucr/52",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 11308,
     "standalone_len": 11308,
     "offset": 0,
     "overlap": 11308,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11304,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -4631,11 +6016,15 @@
     "standalone": "ucr/97",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 12000,
     "standalone_len": 12000,
     "offset": 0,
     "overlap": 12000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 11995,
+    "label_agreement": 0.9999,
+    "part": "series"
    }
   },
   {
@@ -4646,11 +6035,15 @@
     "standalone": "ucr/18",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 30000,
     "standalone_len": 30000,
     "offset": 0,
     "overlap": 30000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 29999,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4661,11 +6054,15 @@
     "standalone": "ucr/93",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 79795,
     "standalone_len": 79795,
     "offset": 0,
     "overlap": 79795,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 79794,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4676,11 +6073,34 @@
     "standalone": "ucr/167",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 65000,
     "standalone_len": 65000,
     "offset": 0,
     "overlap": 65000,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 59367,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/531_SMAP_id_1_Sensor_tr_1811_1st_4510.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/R-1",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "columns_equal": 1,
+    "tsb_len": 7244,
+    "standalone_len": 10118,
+    "offset": 2874,
+    "overlap": 7244,
+    "equal_frac": 1.0,
+    "value_changes": 2,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4691,11 +6111,15 @@
     "standalone": "smap/E-9",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8302,
     "standalone_len": 11182,
     "offset": 2880,
     "overlap": 8302,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 1302,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4706,11 +6130,34 @@
     "standalone": "smap/P-2",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8209,
     "standalone_len": 11030,
     "offset": 2821,
     "overlap": 8209,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 6268,
+    "label_agreement": 0.9667,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/534_SMAP_id_4_Sensor_tr_1968_1st_4370.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/D-8",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "columns_equal": 1,
+    "tsb_len": 7874,
+    "standalone_len": 10476,
+    "offset": 2602,
+    "overlap": 7874,
+    "equal_frac": 1.0,
+    "value_changes": 2,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4721,11 +6168,15 @@
     "standalone": "smap/A-6",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 4453,
     "standalone_len": 5135,
     "offset": 682,
     "overlap": 4453,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 877,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4736,11 +6187,15 @@
     "standalone": "smap/G-6",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8640,
     "standalone_len": 11521,
     "offset": 2881,
     "overlap": 8640,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 8639,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4751,11 +6206,34 @@
     "standalone": "smap/E-7",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8310,
     "standalone_len": 11079,
     "offset": 2769,
     "overlap": 8310,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 3682,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/538_SMAP_id_8_Sensor_tr_2007_1st_3650.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/G-7",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "columns_equal": 1,
+    "tsb_len": 8029,
+    "standalone_len": 10475,
+    "offset": 2446,
+    "overlap": 8029,
+    "equal_frac": 1.0,
+    "value_changes": 97,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4766,11 +6244,15 @@
     "standalone": "smap/D-11",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7431,
     "standalone_len": 10042,
     "offset": 2611,
     "overlap": 7431,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 80,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4781,11 +6263,15 @@
     "standalone": "smap/A-3",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8205,
     "standalone_len": 10941,
     "offset": 2736,
     "overlap": 8205,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2793,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4796,11 +6282,34 @@
     "standalone": "smap/S-1",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7331,
     "standalone_len": 10149,
     "offset": 2818,
     "overlap": 7331,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7152,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_u/542_SMAP_id_12_Sensor_tr_1908_1st_4690.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/G-4",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "columns_equal": 1,
+    "tsb_len": 7632,
+    "standalone_len": 10183,
+    "offset": 2551,
+    "overlap": 7632,
+    "equal_frac": 1.0,
+    "value_changes": 397,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4811,11 +6320,15 @@
     "standalone": "smap/A-4",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8080,
     "standalone_len": 10770,
     "offset": 2690,
     "overlap": 8080,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 5499,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4826,11 +6339,15 @@
     "standalone": "smap/A-2",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 7914,
     "standalone_len": 10562,
     "offset": 2648,
     "overlap": 7914,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2469,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4841,11 +6358,15 @@
     "standalone": "smap/A-5",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 4693,
     "standalone_len": 5398,
     "offset": 705,
     "overlap": 4693,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 1375,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4856,11 +6377,15 @@
     "standalone": "smap/G-1",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8469,
     "standalone_len": 11289,
     "offset": 2820,
     "overlap": 8469,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 8366,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4871,11 +6396,15 @@
     "standalone": "smap/E-8",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8532,
     "standalone_len": 11412,
     "offset": 2880,
     "overlap": 8532,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2691,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4886,11 +6415,15 @@
     "standalone": "smap/F-3",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8376,
     "standalone_len": 11256,
     "offset": 2880,
     "overlap": 8376,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 8375,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4901,11 +6434,15 @@
     "standalone": "smap/T-3",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 1,
     "tsb_len": 8579,
     "standalone_len": 11455,
     "offset": 2876,
     "overlap": 8579,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2407,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4914,13 +6451,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "msl/S-2",
-    "standalone_col": 0,
-    "tsb_col": 0,
+    "standalone_col": 5,
+    "tsb_col": 5,
+    "columns_equal": 55,
     "tsb_len": 1827,
     "standalone_len": 2753,
     "offset": 926,
     "overlap": 1827,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 1631,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4931,11 +6472,15 @@
     "standalone": "msl/P-11",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 55,
     "tsb_len": 3535,
     "standalone_len": 7504,
     "offset": 3969,
     "overlap": 3535,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 3521,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4943,14 +6488,18 @@
    "source": "MSL",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "msl/C-2",
-    "standalone_col": 9,
-    "tsb_col": 23,
+    "standalone": "msl/T-12",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "columns_equal": 55,
     "tsb_len": 2430,
-    "standalone_len": 2815,
-    "offset": 320,
+    "standalone_len": 3575,
+    "offset": 1145,
     "overlap": 2430,
-    "equal_frac": 0.9996
+    "equal_frac": 1.0,
+    "value_changes": 2429,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4961,11 +6510,15 @@
     "standalone": "msl/F-4",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 55,
     "tsb_len": 3422,
     "standalone_len": 5666,
     "offset": 2244,
     "overlap": 3422,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 3421,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4976,11 +6529,15 @@
     "standalone": "msl/F-7",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 55,
     "tsb_len": 5054,
     "standalone_len": 7565,
     "offset": 2511,
     "overlap": 5054,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 3203,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -4991,11 +6548,15 @@
     "standalone": "msl/F-5",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 55,
     "tsb_len": 3922,
     "standalone_len": 6520,
     "offset": 2598,
     "overlap": 3922,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 3921,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5003,14 +6564,18 @@
    "source": "MSL",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "msl/C-2",
-    "standalone_col": 31,
-    "tsb_col": 25,
+    "standalone": "msl/D-14",
+    "standalone_col": 14,
+    "tsb_col": 14,
+    "columns_equal": 55,
     "tsb_len": 2625,
-    "standalone_len": 2815,
-    "offset": 111,
+    "standalone_len": 6300,
+    "offset": 3675,
     "overlap": 2625,
-    "equal_frac": 0.9985
+    "equal_frac": 1.0,
+    "value_changes": 1711,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5021,11 +6586,15 @@
     "standalone": "msl/P-15",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 55,
     "tsb_len": 2856,
     "standalone_len": 6538,
     "offset": 3682,
     "overlap": 2856,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2732,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5033,14 +6602,18 @@
    "source": "MSL",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "msl/C-2",
-    "standalone_col": 9,
-    "tsb_col": 41,
+    "standalone": "msl/T-4",
+    "standalone_col": 5,
+    "tsb_col": 5,
+    "columns_equal": 55,
     "tsb_len": 2217,
-    "standalone_len": 2815,
-    "offset": 427,
+    "standalone_len": 4489,
+    "offset": 2272,
     "overlap": 2217,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 972,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5051,11 +6624,15 @@
     "standalone": "msl/P-10",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 55,
     "tsb_len": 6100,
     "standalone_len": 10408,
     "offset": 4308,
     "overlap": 6100,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 5647,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5063,14 +6640,18 @@
    "source": "MSL",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "msl/C-2",
-    "standalone_col": 31,
-    "tsb_col": 31,
+    "standalone": "msl/M-7",
+    "standalone_col": 5,
+    "tsb_col": 5,
+    "columns_equal": 55,
     "tsb_len": 2156,
-    "standalone_len": 2815,
-    "offset": 165,
+    "standalone_len": 3743,
+    "offset": 1587,
     "overlap": 2156,
-    "equal_frac": 0.9991
+    "equal_frac": 1.0,
+    "value_changes": 1322,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5078,14 +6659,18 @@
    "source": "MSL",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "msl/C-2",
-    "standalone_col": 9,
-    "tsb_col": 41,
+    "standalone": "msl/T-5",
+    "standalone_col": 5,
+    "tsb_col": 5,
+    "columns_equal": 55,
     "tsb_len": 2218,
-    "standalone_len": 2815,
-    "offset": 427,
+    "standalone_len": 4490,
+    "offset": 2272,
     "overlap": 2218,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 928,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5093,14 +6678,18 @@
    "source": "MSL",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "msl/P-10",
+    "standalone": "msl/P-14",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 55,
     "tsb_len": 6100,
-    "standalone_len": 10408,
-    "offset": 4308,
+    "standalone_len": 8980,
+    "offset": 2880,
     "overlap": 6100,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 5647,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5108,14 +6697,18 @@
    "source": "MSL",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "msl/C-2",
-    "standalone_col": 31,
-    "tsb_col": 43,
+    "standalone": "msl/M-5",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "columns_equal": 55,
     "tsb_len": 2303,
-    "standalone_len": 2815,
-    "offset": 323,
+    "standalone_len": 4335,
+    "offset": 2032,
     "overlap": 2303,
-    "equal_frac": 0.9991
+    "equal_frac": 1.0,
+    "value_changes": 2009,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5123,14 +6716,18 @@
    "source": "MSL",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "msl/C-2",
-    "standalone_col": 9,
-    "tsb_col": 6,
+    "standalone": "msl/T-9",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "columns_equal": 55,
     "tsb_len": 1096,
-    "standalone_len": 2815,
-    "offset": 489,
+    "standalone_len": 1535,
+    "offset": 439,
     "overlap": 1096,
-    "equal_frac": 0.9982
+    "equal_frac": 1.0,
+    "value_changes": 983,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5138,14 +6735,18 @@
    "source": "MSL",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "msl/C-2",
-    "standalone_col": 9,
-    "tsb_col": 29,
+    "standalone": "msl/M-6",
+    "standalone_col": 5,
+    "tsb_col": 5,
+    "columns_equal": 55,
     "tsb_len": 2049,
-    "standalone_len": 2815,
-    "offset": 648,
+    "standalone_len": 3614,
+    "offset": 1565,
     "overlap": 2049,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 1501,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5154,13 +6755,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-1-2",
-    "standalone_col": 1,
-    "tsb_col": 1,
+    "standalone_col": 13,
+    "tsb_col": 13,
+    "columns_equal": 38,
     "tsb_len": 23694,
     "standalone_len": 47388,
     "offset": 23694,
     "overlap": 23694,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23693,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5169,13 +6774,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-3-6",
-    "standalone_col": 0,
-    "tsb_col": 0,
+    "standalone_col": 13,
+    "tsb_col": 13,
+    "columns_equal": 38,
     "tsb_len": 28726,
     "standalone_len": 57452,
     "offset": 28726,
     "overlap": 28726,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28725,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5184,13 +6793,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-2-3",
-    "standalone_col": 0,
-    "tsb_col": 0,
+    "standalone_col": 10,
+    "tsb_col": 10,
+    "columns_equal": 38,
     "tsb_len": 23689,
     "standalone_len": 47377,
     "offset": 23688,
     "overlap": 23689,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23688,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5199,13 +6812,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-3-7",
-    "standalone_col": 0,
-    "tsb_col": 0,
+    "standalone_col": 19,
+    "tsb_col": 19,
+    "columns_equal": 38,
     "tsb_len": 28705,
     "standalone_len": 57410,
     "offset": 28705,
     "overlap": 28705,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28704,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5214,13 +6831,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-3-8",
-    "standalone_col": 1,
-    "tsb_col": 1,
+    "standalone_col": 13,
+    "tsb_col": 13,
+    "columns_equal": 38,
     "tsb_len": 28704,
     "standalone_len": 57407,
     "offset": 28703,
     "overlap": 28704,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28703,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5229,13 +6850,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-2-9",
-    "standalone_col": 1,
-    "tsb_col": 1,
+    "standalone_col": 13,
+    "tsb_col": 13,
+    "columns_equal": 38,
     "tsb_len": 28722,
     "standalone_len": 57444,
     "offset": 28722,
     "overlap": 28722,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28721,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5244,13 +6869,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-2-1",
-    "standalone_col": 0,
-    "tsb_col": 0,
+    "standalone_col": 19,
+    "tsb_col": 19,
+    "columns_equal": 38,
     "tsb_len": 23694,
     "standalone_len": 47387,
     "offset": 23693,
     "overlap": 23694,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23693,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5259,13 +6888,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-1-3",
-    "standalone_col": 1,
-    "tsb_col": 1,
+    "standalone_col": 22,
+    "tsb_col": 22,
+    "columns_equal": 38,
     "tsb_len": 21203,
     "standalone_len": 47405,
     "offset": 26202,
     "overlap": 21203,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 21202,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5274,13 +6907,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-1-7",
-    "standalone_col": 1,
-    "tsb_col": 1,
+    "standalone_col": 22,
+    "tsb_col": 22,
+    "columns_equal": 38,
     "tsb_len": 23697,
     "standalone_len": 47394,
     "offset": 23697,
     "overlap": 23697,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23696,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5289,13 +6926,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-3-4",
-    "standalone_col": 1,
-    "tsb_col": 1,
+    "standalone_col": 13,
+    "tsb_col": 13,
+    "columns_equal": 38,
     "tsb_len": 23687,
     "standalone_len": 47374,
     "offset": 23687,
     "overlap": 23687,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23686,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5304,13 +6945,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-3-2",
-    "standalone_col": 0,
-    "tsb_col": 0,
+    "standalone_col": 18,
+    "tsb_col": 18,
+    "columns_equal": 38,
     "tsb_len": 22703,
     "standalone_len": 47405,
     "offset": 24702,
     "overlap": 22703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 22702,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5319,13 +6964,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-3-9",
-    "standalone_col": 0,
-    "tsb_col": 0,
+    "standalone_col": 10,
+    "tsb_col": 10,
+    "columns_equal": 38,
     "tsb_len": 28713,
     "standalone_len": 57426,
     "offset": 28713,
     "overlap": 28713,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28712,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5334,13 +6983,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-2-2",
-    "standalone_col": 1,
-    "tsb_col": 1,
+    "standalone_col": 18,
+    "tsb_col": 18,
+    "columns_equal": 38,
     "tsb_len": 23700,
     "standalone_len": 47399,
     "offset": 23699,
     "overlap": 23700,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23699,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5349,13 +7002,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-2-6",
-    "standalone_col": 0,
-    "tsb_col": 0,
+    "standalone_col": 13,
+    "tsb_col": 13,
+    "columns_equal": 38,
     "tsb_len": 28743,
     "standalone_len": 57486,
     "offset": 28743,
     "overlap": 28743,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28742,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5364,13 +7021,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-3-1",
-    "standalone_col": 0,
-    "tsb_col": 0,
+    "standalone_col": 10,
+    "tsb_col": 10,
+    "columns_equal": 38,
     "tsb_len": 28700,
     "standalone_len": 57400,
     "offset": 28700,
     "overlap": 28700,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28699,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5379,13 +7040,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-1-1",
-    "standalone_col": 0,
-    "tsb_col": 0,
+    "standalone_col": 13,
+    "tsb_col": 13,
+    "columns_equal": 38,
     "tsb_len": 28479,
     "standalone_len": 56958,
     "offset": 28479,
     "overlap": 28479,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28478,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5394,13 +7059,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-1-5",
-    "standalone_col": 1,
-    "tsb_col": 1,
+    "standalone_col": 18,
+    "tsb_col": 18,
+    "columns_equal": 38,
     "tsb_len": 23706,
     "standalone_len": 47411,
     "offset": 23705,
     "overlap": 23706,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23705,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5409,13 +7078,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-3-11",
-    "standalone_col": 0,
-    "tsb_col": 0,
+    "standalone_col": 18,
+    "tsb_col": 18,
+    "columns_equal": 38,
     "tsb_len": 28696,
     "standalone_len": 57391,
     "offset": 28695,
     "overlap": 28696,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 28695,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5424,13 +7097,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-2-7",
-    "standalone_col": 1,
-    "tsb_col": 1,
+    "standalone_col": 15,
+    "tsb_col": 15,
+    "columns_equal": 38,
     "tsb_len": 23696,
     "standalone_len": 47392,
     "offset": 23696,
     "overlap": 23696,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23695,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5439,13 +7116,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-2-8",
-    "standalone_col": 0,
-    "tsb_col": 0,
+    "standalone_col": 14,
+    "tsb_col": 14,
+    "columns_equal": 38,
     "tsb_len": 23703,
     "standalone_len": 47405,
     "offset": 23702,
     "overlap": 23703,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23702,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5454,13 +7135,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-1-4",
-    "standalone_col": 1,
-    "tsb_col": 1,
+    "standalone_col": 19,
+    "tsb_col": 19,
+    "columns_equal": 38,
     "tsb_len": 21207,
     "standalone_len": 47413,
     "offset": 26206,
     "overlap": 21207,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 21206,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5469,13 +7154,36 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smd/machine-3-10",
-    "standalone_col": 0,
-    "tsb_col": 0,
+    "standalone_col": 13,
+    "tsb_col": 13,
+    "columns_equal": 38,
     "tsb_len": 23693,
     "standalone_len": 47385,
     "offset": 23692,
     "overlap": 23693,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 23692,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/115_PSM_id_1_Facility_tr_50000_1st_129872.csv",
+   "source": "PSM",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "psm/all",
+    "standalone_col": 9,
+    "tsb_col": 9,
+    "columns_equal": 25,
+    "tsb_len": 217624,
+    "standalone_len": 220322,
+    "offset": 2698,
+    "overlap": 87841,
+    "equal_frac": 1.0,
+    "value_changes": 87840,
+    "label_agreement": 1.0,
+    "part": "test split"
    }
   },
   {
@@ -5486,11 +7194,15 @@
     "standalone": "smap/P-2",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 25,
     "tsb_len": 8209,
     "standalone_len": 11030,
     "offset": 2821,
     "overlap": 8209,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 6482,
+    "label_agreement": 0.9667,
+    "part": "series"
    }
   },
   {
@@ -5501,11 +7213,34 @@
     "standalone": "smap/E-8",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 25,
     "tsb_len": 8532,
     "standalone_len": 11412,
     "offset": 2880,
     "overlap": 8532,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 3074,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/146_SMAP_id_3_Sensor_tr_2128_1st_5000.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/E-11",
+    "standalone_col": 5,
+    "tsb_col": 5,
+    "columns_equal": 25,
+    "tsb_len": 8514,
+    "standalone_len": 11394,
+    "offset": 2880,
+    "overlap": 8514,
+    "equal_frac": 1.0,
+    "value_changes": 1060,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5516,11 +7251,53 @@
     "standalone": "smap/E-13",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 25,
     "tsb_len": 8640,
     "standalone_len": 11520,
     "offset": 2880,
     "overlap": 8640,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 5806,
+    "label_agreement": 0.9779,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/148_SMAP_id_5_Sensor_tr_2011_1st_5060.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/B-1",
+    "standalone_col": 5,
+    "tsb_col": 5,
+    "columns_equal": 25,
+    "tsb_len": 8044,
+    "standalone_len": 10479,
+    "offset": 2435,
+    "overlap": 8044,
+    "equal_frac": 1.0,
+    "value_changes": 87,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/149_SMAP_id_6_Sensor_tr_2128_1st_5000.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/E-12",
+    "standalone_col": 5,
+    "tsb_col": 5,
+    "columns_equal": 25,
+    "tsb_len": 8512,
+    "standalone_len": 11392,
+    "offset": 2880,
+    "overlap": 8512,
+    "equal_frac": 1.0,
+    "value_changes": 983,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5531,11 +7308,15 @@
     "standalone": "smap/E-7",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 25,
     "tsb_len": 8310,
     "standalone_len": 11079,
     "offset": 2769,
     "overlap": 8310,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 3936,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5546,11 +7327,53 @@
     "standalone": "smap/D-6",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 25,
     "tsb_len": 7884,
     "standalone_len": 10478,
     "offset": 2594,
     "overlap": 7884,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2528,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/152_SMAP_id_9_Sensor_tr_2073_1st_5600.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/E-5",
+    "standalone_col": 5,
+    "tsb_col": 5,
+    "columns_equal": 25,
+    "tsb_len": 8294,
+    "standalone_len": 11174,
+    "offset": 2880,
+    "overlap": 8294,
+    "equal_frac": 1.0,
+    "value_changes": 974,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/153_SMAP_id_10_Sensor_tr_1840_1st_4030.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/G-2",
+    "standalone_col": 5,
+    "tsb_col": 5,
+    "columns_equal": 25,
+    "tsb_len": 7361,
+    "standalone_len": 9839,
+    "offset": 2478,
+    "overlap": 7361,
+    "equal_frac": 1.0,
+    "value_changes": 1348,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5561,11 +7384,15 @@
     "standalone": "smap/G-1",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 25,
     "tsb_len": 8469,
     "standalone_len": 11289,
     "offset": 2820,
     "overlap": 8469,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 8368,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5574,13 +7401,17 @@
    "has_standalone_counterpart_dataset": true,
    "match": {
     "standalone": "smap/D-5",
-    "standalone_col": 0,
-    "tsb_col": 0,
+    "standalone_col": 5,
+    "tsb_col": 5,
+    "columns_equal": 25,
     "tsb_len": 7628,
     "standalone_len": 10189,
     "offset": 2561,
     "overlap": 7628,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 1480,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5591,11 +7422,72 @@
     "standalone": "smap/A-5",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 25,
     "tsb_len": 4693,
     "standalone_len": 5398,
     "offset": 705,
     "overlap": 4693,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 1375,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/157_SMAP_id_14_Sensor_tr_2126_1st_5000.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/E-10",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "columns_equal": 25,
+    "tsb_len": 8505,
+    "standalone_len": 11385,
+    "offset": 2880,
+    "overlap": 8505,
+    "equal_frac": 1.0,
+    "value_changes": 1473,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/158_SMAP_id_15_Sensor_tr_2075_1st_5610.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/E-6",
+    "standalone_col": 5,
+    "tsb_col": 5,
+    "columns_equal": 25,
+    "tsb_len": 8300,
+    "standalone_len": 11180,
+    "offset": 2880,
+    "overlap": 8300,
+    "equal_frac": 1.0,
+    "value_changes": 969,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/159_SMAP_id_16_Sensor_tr_1757_1st_2650.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/G-7",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "columns_equal": 25,
+    "tsb_len": 7029,
+    "standalone_len": 10475,
+    "offset": 3446,
+    "overlap": 7029,
+    "equal_frac": 1.0,
+    "value_changes": 93,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5606,11 +7498,15 @@
     "standalone": "smap/S-1",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 25,
     "tsb_len": 7331,
     "standalone_len": 10149,
     "offset": 2818,
     "overlap": 7331,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 7163,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5618,14 +7514,37 @@
    "source": "SMAP",
    "has_standalone_counterpart_dataset": true,
    "match": {
-    "standalone": "smap/A-1",
-    "standalone_col": 8,
-    "tsb_col": 19,
+    "standalone": "smap/E-9",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "columns_equal": 25,
     "tsb_len": 8302,
-    "standalone_len": 11520,
-    "offset": 180,
+    "standalone_len": 11182,
+    "offset": 2880,
     "overlap": 8302,
-    "equal_frac": 0.9904
+    "equal_frac": 1.0,
+    "value_changes": 1931,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/162_SMAP_id_19_Sensor_tr_1908_1st_4690.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/G-4",
+    "standalone_col": 0,
+    "tsb_col": 0,
+    "columns_equal": 25,
+    "tsb_len": 7632,
+    "standalone_len": 10183,
+    "offset": 2551,
+    "overlap": 7632,
+    "equal_frac": 1.0,
+    "value_changes": 399,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5636,11 +7555,53 @@
     "standalone": "smap/A-3",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 25,
     "tsb_len": 8205,
     "standalone_len": 10941,
     "offset": 2736,
     "overlap": 8205,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 3811,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/164_SMAP_id_21_Sensor_tr_1976_1st_4200.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/G-3",
+    "standalone_col": 5,
+    "tsb_col": 5,
+    "columns_equal": 25,
+    "tsb_len": 7907,
+    "standalone_len": 10531,
+    "offset": 2624,
+    "overlap": 7907,
+    "equal_frac": 1.0,
+    "value_changes": 1437,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/165_SMAP_id_22_Sensor_tr_2129_1st_5000.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/E-1",
+    "standalone_col": 5,
+    "tsb_col": 5,
+    "columns_equal": 25,
+    "tsb_len": 8516,
+    "standalone_len": 11396,
+    "offset": 2880,
+    "overlap": 8516,
+    "equal_frac": 1.0,
+    "value_changes": 963,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5651,11 +7612,15 @@
     "standalone": "smap/A-6",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 25,
     "tsb_len": 4453,
     "standalone_len": 5135,
     "offset": 682,
     "overlap": 4453,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 877,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5666,11 +7631,15 @@
     "standalone": "smap/F-3",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 25,
     "tsb_len": 8376,
     "standalone_len": 11256,
     "offset": 2880,
     "overlap": 8376,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 8375,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   },
   {
@@ -5681,12 +7650,55 @@
     "standalone": "smap/T-3",
     "standalone_col": 0,
     "tsb_col": 0,
+    "columns_equal": 25,
     "tsb_len": 8579,
     "standalone_len": 11455,
     "offset": 2876,
     "overlap": 8579,
-    "equal_frac": 1.0
+    "equal_frac": 1.0,
+    "value_changes": 2447,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/169_SMAP_id_26_Sensor_tr_1811_1st_4510.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/R-1",
+    "standalone_col": 5,
+    "tsb_col": 5,
+    "columns_equal": 25,
+    "tsb_len": 7244,
+    "standalone_len": 10118,
+    "offset": 2874,
+    "overlap": 7244,
+    "equal_frac": 1.0,
+    "value_changes": 54,
+    "label_agreement": 1.0,
+    "part": "series"
+   }
+  },
+  {
+   "tsb": "tsb_ad_m/170_SMAP_id_27_Sensor_tr_2160_1st_4690.csv",
+   "source": "SMAP",
+   "has_standalone_counterpart_dataset": true,
+   "match": {
+    "standalone": "smap/A-1",
+    "standalone_col": 5,
+    "tsb_col": 5,
+    "columns_equal": 25,
+    "tsb_len": 8640,
+    "standalone_len": 11520,
+    "offset": 2880,
+    "overlap": 8640,
+    "equal_frac": 1.0,
+    "value_changes": 1397,
+    "label_agreement": 1.0,
+    "part": "series"
    }
   }
- ]
+ ],
+ "unresolved": []
 }

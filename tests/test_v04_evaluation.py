@@ -473,3 +473,17 @@ def test_full_page_never_links_unpublished_runs(tmp_path):
         assert ("results fetch" in page) == (tag is not None)
         assert ("not published as a snapshot yet" in page) == (tag is None)
         assert "/benchmarks/results/" not in page  # full runs are never in the repository
+
+
+def test_window_of_one_is_recorded_as_pointwise(tmp_path):
+    """knn scores single points by default, so it never makes a page look mixed."""
+
+    def used(**kw):
+        return plan_experiment({"model": "knn", **kw}).cfg["score_alignment_used"]
+
+    assert used() == used(score_alignment="native") == "pointwise"
+    assert used(model_params={"window": 8}) == "center"
+    assert used(model_params={"window": 8}, score_alignment="native") == "end"
+    for model in ("knn", "sub_pca"):
+        _run(tmp_path, model)
+    assert "All windowed detectors use `center`" in leaderboard_markdown(tmp_path)

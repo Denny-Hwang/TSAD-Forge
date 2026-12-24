@@ -17,7 +17,7 @@
 | **S-H-ESD** (`sesd`) | Gen1 모델 | Twitter 프로덕션 탐지기 (robust STL + ESD 통계량) | 논문 기반 자체 구현 (Twitter R 코드는 GPL-3 — 미접촉) |
 | **Spectral Residual** (`spectral_residual`) | Gen2 모델 | Microsoft Azure Anomaly Detector의 핵심 알고리즘 (KDD 2019) | 논문 기반 자체 구현 |
 | **HBOS** (`hbos`) | Gen2 모델 | 가장 빠른 실무 baseline (PyOD 단골) | 논문 기반 자체 구현 |
-| **ForgeEnsemble** (`ensemble_simple`) | 제안 baseline | 저비용·이질 탐지기 4종(sub_pca, sub_knn, iforest, SR)의 순위 합의; 분산을 줄이는 기준선이 목적이다. Gen0–2 스냅샷에서는 멤버를 이기지 **못한다**: macro VUS-PR 0.320, 멤버 평균 0.325, 가장 좋은 멤버(`sub_knn`) 0.411 | 자체 기법, Apache-2.0 |
+| **ForgeEnsemble** (`ensemble_simple`) | 제안 baseline | 저비용·이질 탐지기 4종(sub_pca, sub_knn, iforest, SR)의 순위 합의; 분산을 줄이는 기준선이 목적이다. Gen0–2 실행에서는 멤버를 이기지 **못한다**: macro VUS-PR 0.352, 멤버 평균 0.353, 가장 좋은 멤버(`sub_knn`) 0.458 | 자체 기법, Apache-2.0 |
 
 제안은 의도적으로 겸손하다: **ForgeEnsemble은 Gen0(baseline)으로 등록** — 신규성 주장이
 아니라 "발표되는 모델이라면 최소한 이겨야 할 기준점"이다. 실제로 몇 세대가 이걸 넘는지

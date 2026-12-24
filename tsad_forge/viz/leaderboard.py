@@ -209,7 +209,9 @@ def _chance_note(sources: dict[str, int]) -> str:
 
 
 def _alignment_note(df: pd.DataFrame) -> str:
-    used = set(df["score_alignment"].astype(str)) - {"pointwise"}
+    # the 2026-12-24 runs recorded "end" for knn, whose default window of 1 has no alignment
+    pointwise = (df["model"] == "knn") & (df["score_alignment"] == "end")
+    used = set(df.loc[~pointwise, "score_alignment"].astype(str)) - {"pointwise"}
     old = (
         "the v0.3 rule (window score on the window's last point, except `matrix_profile`, which"
         " takes the maximum over covering windows)"
@@ -684,7 +686,7 @@ def leaderboard_markdown(
             " datasets without a license documented in this repository (e.g. Yahoo S5, SWaT,"
             " WSD, Exathlon) are excluded until their terms are verified."
             f" Each underlying series is counted once: {counts['dup']} further TSB-AD series that"
-            " are value-identical copies of a standalone entity (UCR, SMD, NAB, SMAP, MSL, MGAB;"
+            " are value-identical copies of a standalone entity (UCR, SMD, NAB, SMAP, MSL, MGAB, PSM;"
             " `benchmarks/dataset_overlap.json`, a lower bound) are dropped and the standalone"
             " copy with its official split is kept."
             f" {counts['raw']:,} entities with a defined metric before filtering, {n_series:,}"
@@ -705,7 +707,8 @@ def leaderboard_markdown(
             f"Snapshot [`{tag}`]({_RELEASE_URL}/{tag}):"
             if tag
             else f"Protocol v0.4 runs ({summary.attrs['run_origin']}; run files not published as a"
-            f" snapshot yet, the v0.3 runs stay in [`{old_tag}`]({_RELEASE_URL}/{old_tag})):"
+            " snapshot yet, VUS-PR per series is in `benchmarks/full_v04_vus_pr.csv`;"
+            f" the v0.3 runs stay in [`{old_tag}`]({_RELEASE_URL}/{old_tag})):"
         )
         head_note = [
             '!!! warning "Full profile — Gen0–2 on CPU only"',
