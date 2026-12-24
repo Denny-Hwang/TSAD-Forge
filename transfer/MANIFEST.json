@@ -1,0 +1,59 @@
+{
+  "format_version": 2,
+  "name": "results-full-cpu-v04",
+  "created": "2026-12-24T21:00:32+00:00",
+  "tsad_forge_version": "0.3.0",
+  "packed_at_commit": "216f98bebd46",
+  "packed_with_dirty_tree": false,
+  "result_commits": [
+    "216f98bebd46"
+  ],
+  "counts": {
+    "runs": 19778,
+    "metric_rows": 334570,
+    "models": 21,
+    "datasets": 11,
+    "failures": 2,
+    "scores": 0
+  },
+  "score_parts": [],
+  "data_manifests": {
+    "mba": "78fa37b00d8ae1e6d0152ca9babbc67ada6555c63773ad304ff0ff33fbbbe54a",
+    "mgab": "840cd857531b56075d78952e39d6147a5aef362dff3f087766130e30c5136bd7",
+    "msl": "c3e9f7bc93b170d884eab4b8140f57afdf60f04c0f44903ee737b459c569a3ac",
+    "nab": "8d43eb335a9b5b7132664e0a3cab309be6010559f18d787f1364691eb8c96ef8",
+    "psm": "3c97bed4bb8d6794d850b78ad3cf316a0a9d8e3c1af3ae6d8894c94810e53355",
+    "skab": "2c238b0276300d60941bc56fcd53d940e7de1f9e54ac6edbe1694d21eeb81bf9",
+    "smap": "c3e9f7bc93b170d884eab4b8140f57afdf60f04c0f44903ee737b459c569a3ac",
+    "smd": "7a68d8de1229db661eb3f5a9fc946828d82510c40f2c5538a43416ec3f018eb3",
+    "tsb_ad_m": "bb20094fa939c2ffdfdeaa02d36d0c0c51dc18d73eb4ec90aed87a99f6b79645",
+    "tsb_ad_u": "734ad3ff294cb276bf480dd1da64229cd5cb85b3d347192e6c3ea055957f03ea",
+    "ucr": "a8a489f8b642c777901baddb34fd2a54b7c0e5ef38d52c52a78ab1cc39c328ad"
+  },
+  "license_gate": {
+    "applied": true,
+    "verified_tsb_sources": [
+      "mgab",
+      "msl",
+      "nab",
+      "psm",
+      "smap",
+      "smd",
+      "ucr"
+    ]
+  },
+  "files": {
+    "failures.jsonl": {
+      "sha256": "e8f6e10c0ff40183eff2befa29b21b2c24e3d61f07ebbe26dced023f7d793992",
+      "bytes": 3274
+    },
+    "results.parquet": {
+      "sha256": "a66fb1b9427ce78f407580b16774c6d2863a119b7bc2df02217ceccb65e8c881",
+      "bytes": 2935110
+    },
+    "runs.jsonl": {
+      "sha256": "1d1d83b6cac8f389112394ec1302e0966aeaeaca36ba2e66da4ed495dee9ae38",
+      "bytes": 33524392
+    }
+  }
+}
