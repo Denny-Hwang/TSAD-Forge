@@ -20,6 +20,7 @@ nav:
       - ch08 Thresholding: learn/ch08_thresholding.md
       - ch09 Industrial practice: learn/ch09_industrial.md
       - ch10 Reading benchmarks: learn/ch10_reading_benchmarks.md
+  - Detect (which alarms to visit): detect.md
   - Roadmap: roadmap.md
   - Methodology: methodology.md
   - Model catalog: models.md
@@ -75,6 +76,7 @@ plugins:
             ch09 Industrial practice: ch09 산업 적용
             ch10 Reading benchmarks: ch10 벤치마크 읽는 법
             Leaderboard: 리더보드
+            Detect (which alarms to visit): Detect (보러 갈 경보 고르기)
             Roadmap: 로드맵
             Methodology: 방법론
             Forecasting benchmarks: 예측 벤치마크

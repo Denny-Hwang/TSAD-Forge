@@ -19,7 +19,14 @@ TIMESTAMP_COLS = ("timestamp", "time", "datetime", "date")
 LABEL_COLS = ("label", "labels", "is_anomaly", "anomaly")
 
 
-def load_file(path: str | Path, train_ratio: float = 0.3) -> TSADDataset:
+def read_frame(
+    path: str | Path,
+) -> tuple[pd.DataFrame, np.ndarray | None, np.ndarray | None]:
+    """파일을 (수치 채널, timestamps, labels)로 읽는다. 결측(NaN)은 채우지 않고 그대로 둔다.
+
+    timestamp/label 열이 없으면 해당 항목은 None. 결측 위치가 필요한 호출자(detect)와
+    보간된 배열이 필요한 load_file이 함께 쓴다.
+    """
     path = Path(path)
     if not path.exists():
         raise FileNotFoundError(path)
@@ -39,19 +46,30 @@ def load_file(path: str | Path, train_ratio: float = 0.3) -> TSADDataset:
 
     label_col = next((c for c in df.columns if c.lower() in LABEL_COLS), None)
     if label_col is not None:
-        labels_full = df[label_col].to_numpy().astype(int)
+        labels = df[label_col].to_numpy().astype(int)
         df = df.drop(columns=[label_col])
-        has_labels = True
     else:
-        labels_full = np.zeros(len(df), dtype=int)
-        has_labels = False
+        labels = None
 
-    values = df.select_dtypes(include=[np.number]).to_numpy(dtype=np.float64)
-    if values.shape[1] == 0:
+    channels = df.select_dtypes(include=[np.number])
+    if channels.shape[1] == 0:
         raise ValueError("no numeric columns found in file")
-    if np.isnan(values).any():
-        # 결측은 선형 보간 (문서화된 기본 동작)
-        values = pd.DataFrame(values).interpolate(limit_direction="both").to_numpy(dtype=np.float64)
+    return channels, timestamps, labels
+
+
+def interpolate_missing(values: np.ndarray) -> np.ndarray:
+    """결측은 선형 보간 (문서화된 기본 동작)."""
+    if not np.isnan(values).any():
+        return values
+    return pd.DataFrame(values).interpolate(limit_direction="both").to_numpy(dtype=np.float64)
+
+
+def load_file(path: str | Path, train_ratio: float = 0.3) -> TSADDataset:
+    path = Path(path)
+    channels, timestamps, labels = read_frame(path)
+    has_labels = labels is not None
+    labels_full = labels if labels is not None else np.zeros(len(channels), dtype=int)
+    values = interpolate_missing(channels.to_numpy(dtype=np.float64))
 
     split = int(len(values) * train_ratio)
     if has_labels:
