@@ -22,7 +22,8 @@
 
 ## 라벨 희소·불규칙 샘플링·cold start
 
-- **라벨 희소**: threshold-free 지표(VUS)로 모델을 고르고, conformal로 오탐률을 보장
+- **라벨 희소**: threshold-free 지표(VUS)로 모델을 고르고, *같은 운전 조건의* 정상
+  데이터로 보정한 conformal로 임계값을 정한다
 - **불규칙 샘플링**: SSM의 Δ 이산화 가정(ch06)이 깨진다 — 리샘플링하거나
   간격을 특징으로 추가. Matrix Profile도 균일 샘플링 가정임에 주의.
 - **cold start**: 신규 장비·신규 레시피에는 train이 없다 — 파운데이션 모델
@@ -38,12 +39,19 @@ tsad-forge run --model sub_pca --data my_sensor.csv
 # label 열이 있으면 전체 지표 산출
 tsad-forge run --model iforest --data my_labeled.csv --seed 0
 
-# EVT 임계값으로
-tsad-forge run --model sub_pca --data my_sensor.csv --config configs/default.yaml
+# 목표 오탐률을 바꾸거나 EVT 임계값을 쓰려면
+tsad-forge run --model sub_pca --data my_sensor.csv --threshold-alpha 0.001
+tsad-forge run --model sub_pca --data my_sensor.csv --threshold spot
+
+# 온라인 운영: 점수가 미래 지점에 의존하지 않게
+tsad-forge run --model sub_pca --data my_sensor.csv --score-alignment end
 ```
 
 CSV 규약: 숫자 열 = 채널, `timestamp` 열(옵션) = 정렬, `label` 열(옵션) = 0/1.
 결측은 선형 보간된다. 첫 이상 이전 구간이 train으로 쓰인다 (unsupervised 가정 유지).
 
-**시작 조합 권장**: `sub_pca` + `conformal` — 단순·빠름·오탐 보장. 그 다음에야
-딥러닝을 검토하라 (리더보드가 그 근거다).
+**시작 조합 권장**: `sub_pca` + `conformal`(기본 임계값) — 단순하고 빠르다. 오탐률 목표는
+장비가 학습 구간과 같은 조건으로 돌 때만 성립한다. 목표를 1%로 두고 잰 중앙값은 NAB에서 3.6%,
+운전 조건이 바뀌는 SKAB에서 100%였다 ([ch08](ch08_thresholding.md)). 실행 중 `calibration-shift`
+경고가 나오면 알람을 믿기 전에 regime별로 나누거나 다시 보정하라. 그 다음에야 딥러닝을
+검토하라 (리더보드가 그 근거다).

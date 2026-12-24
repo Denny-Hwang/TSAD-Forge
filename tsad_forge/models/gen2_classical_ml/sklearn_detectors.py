@@ -1,7 +1,7 @@
 """scikit-learn(BSD-3) 기반 고전 ML 탐지기 — pip 의존성, 코드 복사 없음.
 
 공통 설계: window>1이면 슬라이딩 윈도우 임베딩 후 novelty 점수를 계산하고
-point 점수로 되돌린다 (끝점 할당). 단변량 시계열에서는 윈도우 임베딩이 필수적이다.
+point 점수로 되돌린다 (정렬 규칙은 models/_window.py). 단변량 시계열에서는 윈도우 임베딩이 필수적이다.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from sklearn.ensemble import IsolationForest
 from sklearn.neighbors import LocalOutlierFactor, NearestNeighbors
 from sklearn.svm import OneClassSVM
 
-from tsad_forge.models._window import embed_windows, window_scores_to_points
+from tsad_forge.models._window import embed_windows
 from tsad_forge.models.base import BaseDetector
 from tsad_forge.models.registry import register_model
 
@@ -20,6 +20,7 @@ class _WindowedDetector(BaseDetector):
     """윈도우 임베딩 + train 서브샘플링 공통 로직."""
 
     generation = "gen2"
+    native_alignment = "end"
     max_train_windows = 20000  # 대형 데이터셋에서의 계산량 상한 (시드 고정 서브샘플)
 
     def __init__(self, seed: int = 0, window: int = 1, **params) -> None:
@@ -39,7 +40,7 @@ class _WindowedDetector(BaseDetector):
 
     def _to_points(self, window_scores: np.ndarray, T: int) -> np.ndarray:
         w = T - len(window_scores) + 1
-        return window_scores_to_points(window_scores, T, w)
+        return self._points(window_scores, T, w)
 
 
 @register_model("lof")

@@ -12,6 +12,12 @@ that file into the rule used by the primary leaderboard:
 
 Macro averages group entities by *source dataset* (``source_group``), so a TSB-AD series from
 NAB and a standalone NAB series belong to the same group.
+
+The UCR archive also repeats itself: 200 of its 250 series are an original recording or a
+distorted / noisy copy of one, with the same training length and the same labelled anomaly
+(``data/ucr_families.json``, from the file names). Copies are averaged into one unit, so pooled
+means, rank averages, bootstrap intervals and the Friedman test do not treat them as independent
+evidence (``merge_variant_families``).
 """
 
 from __future__ import annotations
@@ -19,11 +25,13 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 
 import pandas as pd
 
 DEFAULT_OVERLAP_FILE = Path("benchmarks/dataset_overlap.json")
+UCR_FAMILIES_FILE = Path(__file__).resolve().parents[1] / "data" / "ucr_families.json"
 _TSB_RE = re.compile(r"^\d+_([A-Za-z0-9]+)_")
 
 # License gate. TSB-AD is curated from ~40 public datasets whose terms differ, and the TSB-AD
@@ -72,6 +80,36 @@ def load_entity_filter(
     """Filter for the primary aggregate; ``overlap_file=None`` applies only the license gate."""
     dups = load_overlap_exclusions(overlap_file) if overlap_file else set()
     return EntityFilter(frozenset(dups), license_gate)
+
+
+@cache
+def _ucr_family_of() -> dict[int, int]:
+    """UCR archive index -> smallest index of its variant family (multi-member families only)."""
+    families = json.loads(UCR_FAMILIES_FILE.read_text())["families"]
+    return {i: min(f) for f in families for i in f}
+
+
+def _ucr_index(channel: str) -> int | None:
+    m = re.match(r"(\d{1,3})(?:_UCR_Anomaly_|$)", str(channel))
+    return int(m.group(1)) if m else None
+
+
+def merge_variant_families(df: pd.DataFrame) -> pd.DataFrame:
+    """Relabel UCR variants of one recording to a shared ``entity`` (needs an entity column).
+
+    Downstream pivots average rows with the same entity, so a family becomes the mean of its
+    members. A series whose siblings are not in ``df`` keeps its own label.
+    """
+    ucr = df["dataset"].astype(str) == "ucr"
+    if not ucr.any():
+        return df
+    index = df.loc[ucr, "channel"].map(_ucr_index)
+    family = index.map(_ucr_family_of())
+    n_members = index.groupby(family).transform("nunique")
+    merge = n_members[n_members > 1].index
+    df = df.copy()
+    df.loc[merge, "entity"] = [f"ucr/family-{int(f):03d}" for f in family.loc[merge]]
+    return df
 
 
 def is_license_verified(dataset: str, channel: str = "all") -> bool:

@@ -25,7 +25,6 @@ seeds: [0, 1, 2]
 defaults:
   normalize: zscore
   normalize_params: { std_floor: 0.01 }
-  threshold: { method: quantile, q: 0.99 }
   sliding_window: auto
   device: auto
 

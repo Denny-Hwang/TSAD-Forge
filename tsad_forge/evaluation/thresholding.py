@@ -1,15 +1,20 @@
 """임계값 모듈 (CLAUDE.md §4) — 임계값은 모델이 아닌 이 모듈의 책임.
 
-- quantile: 점수 분포 q-분위수
+- quantile: 점수 분포 q-분위수. test 점수에 직접 적용하므로 이상이 없어도 항상 (1-q)만큼을
+  이상으로 표시한다 (v0.3 기본값; 지금은 train으로 보정하는 conformal이 기본이다).
 - spot / dspot: EVT 기반 (Siffer et al., KDD 2017) — 논문 수식 기반 자체 구현.
   (원 저자 참조 구현은 GPL-3이므로 코드를 일절 참조/복사하지 않았다.)
 - conformal: split-conformal — 보정(calibration) 점수 분포 기반 유한표본 보장 임계값.
+
+spot/dspot/conformal은 train(정상) 점수로 보정한다. 보정은 train과 test의 정상 점수가 같은
+분포일 때만 유효하므로, `calibration_shift`로 어긋남을 재고 심하면 경고한다.
 
 임계값 기반 지표(F1 계열)와 threshold-free 지표(VUS 등)는 분리 보고한다.
 """
 
 from __future__ import annotations
 
+import warnings
 from collections.abc import Callable
 
 import numpy as np
@@ -123,16 +128,25 @@ def dspot_threshold(
     """DSPOT: 이동평균 drift를 제거한 잔차에 SPOT을 적용, 마지막 drift를 더해 복원.
 
     스트리밍이 아닌 배치 평가용 단순화: 전체 시퀀스의 local drift 제거 후 단일 z_q 산출.
+    calibration(예: train 점수)이 있으면 그 잔차로 꼬리를 적합한다.
     """
     x = np.asarray(scores, dtype=np.float64)
     if x.size <= depth + 2:
         return spot_threshold(x, q=q, level=level, calibration=calibration)
-    kernel = np.ones(depth) / depth
-    drift = np.convolve(x, kernel, mode="valid")[:-1]  # x[depth:]의 직전-윈도우 평균
-    residuals = x[depth:] - drift
-    cal_res = residuals if calibration is None else None
+    residuals, drift = _remove_drift(x, depth)
+    cal_res = None
+    if calibration is not None:
+        cal = np.asarray(calibration, dtype=np.float64)
+        if cal.size > depth + 2:  # 잔차를 만들 만큼 길 때만 보정에 쓴다
+            cal_res = _remove_drift(cal, depth)[0]
     z = spot_threshold(residuals, q=q, level=level, calibration=cal_res)
     return float(z + drift[-1])
+
+
+def _remove_drift(x: np.ndarray, depth: int) -> tuple[np.ndarray, np.ndarray]:
+    """(잔차, drift): x[depth:]에서 직전 depth개 지점의 평균을 뺀다."""
+    drift = np.convolve(x, np.ones(depth) / depth, mode="valid")[:-1]
+    return x[depth:] - drift, drift
 
 
 def conformal_threshold(
@@ -143,7 +157,9 @@ def conformal_threshold(
 ) -> float:
     """Split-conformal: 보정 점수의 ceil((n+1)(1-alpha))/n 분위수.
 
-    보정 표본이 정상(교환가능)일 때 오탐률 <= alpha의 유한표본 보장.
+    보정 표본과 test의 정상 점수가 교환가능할 때만 오탐률 <= alpha가 보장된다. 운전 조건이
+    바뀐 시계열에서는 성립하지 않는다 (calibration_shift 참조). 표본이 1/alpha - 1개보다
+    적으면 보정 최댓값을 쓰며, 이때도 보장은 성립하지 않는다.
     calibration이 없으면 scores 자체를 사용(보장 약화 — 결과 해석 주의).
     """
     if not 0.0 < alpha < 1.0:
@@ -151,7 +167,8 @@ def conformal_threshold(
     cal = np.asarray(calibration if calibration is not None else scores, dtype=np.float64)
     n = cal.size
     rank = min(int(np.ceil((n + 1) * (1 - alpha))), n)
-    return float(np.sort(cal)[rank - 1])
+    # 예측은 score >= threshold다. 보정 분위수와 같은 점수는 이상이 아니므로 한 ulp 올린다
+    return float(np.nextafter(np.sort(cal)[rank - 1], np.inf))
 
 
 THRESHOLDERS: dict[str, Callable[..., float]] = {
@@ -163,6 +180,39 @@ THRESHOLDERS: dict[str, Callable[..., float]] = {
 
 # train(정상) 점수를 보정에 쓰는 방법들
 NEEDS_CALIBRATION = {"spot", "dspot", "conformal"}
+
+
+#: test 점수의 중앙값이 train 점수의 이 분위보다 높으면 경고한다
+SHIFT_WARNING_LEVEL = 0.9
+
+
+def calibration_shift(train_scores: np.ndarray, scores: np.ndarray) -> float:
+    """test 점수 중앙값이 train 점수 분포에서 놓이는 분위 (0~1).
+
+    같은 분포면 0.5 근처다. 중앙값은 드문 이상에 거의 흔들리지 않으므로, 0.9를 넘으면
+    test 절반 이상의 점수가 train의 상위 10%보다 높다는 뜻이다. 이상이 아니라 운전 조건이나
+    분포가 달라졌을 가능성이 크고, train으로 보정한 임계값의 오탐률은 믿을 수 없다.
+    동점은 절반만 센다 (상수에 가까운 점수에서 0이나 1로 튀지 않게).
+    """
+    cal = np.sort(np.asarray(train_scores, dtype=np.float64))
+    med = float(np.median(np.asarray(scores, dtype=np.float64)))
+    lo, hi = np.searchsorted(cal, med, side="left"), np.searchsorted(cal, med, side="right")
+    return float((lo + hi) / 2 / max(cal.size, 1))
+
+
+def warn_if_shifted(shift: float, method: str) -> bool:
+    """보정이 깨진 것으로 보이면 UserWarning을 내고 True를 반환한다."""
+    if shift <= SHIFT_WARNING_LEVEL:
+        return False
+    warnings.warn(
+        f"[calibration-shift] the median test score sits at the {shift:.0%} quantile of the "
+        f"train scores, so train and test do not look alike. The '{method}' threshold is "
+        "calibrated on train and its false-alarm target does not hold here. Recalibrate on "
+        "normal data from the current operating condition, or set the threshold by hand.",
+        UserWarning,
+        stacklevel=3,
+    )
+    return True
 
 
 def apply_threshold(

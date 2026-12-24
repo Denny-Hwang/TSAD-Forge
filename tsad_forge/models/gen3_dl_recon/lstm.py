@@ -33,6 +33,7 @@ class _LSTMForecast(nn.Module):
 
 class _LSTMBase(TorchDetector):
     generation = "gen3"
+    native_alignment = None  # 예측 오차는 윈도우 마지막 지점의 점수다
     horizon = 1
 
     def __init__(self, seed: int = 0, window: int = 64, hidden: int = 64, **kw):

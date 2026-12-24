@@ -8,7 +8,7 @@ Detectors from 1930s control charts to 2020s foundation models, one evaluation p
 
 [Leaderboard](https://denny-hwang.github.io/TSAD-Forge/leaderboard/) ·
 [Learn (ch01–ch10)](https://denny-hwang.github.io/TSAD-Forge/learn/) ·
-[Results snapshot](https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124) ·
+[v0.3 results snapshot](https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124) ·
 [Docs](https://denny-hwang.github.io/TSAD-Forge/) ·
 [한국어](README.ko.md)
 
@@ -18,20 +18,22 @@ Detectors from 1930s control charts to 2020s foundation models, one evaluation p
 
 </div>
 
-| Detectors | Datasets | Published runs¹ | Evaluated series¹ | Learning track |
+| Detectors | Datasets | Full-profile runs¹ | Evaluated series¹ | Learning track |
 | :---: | :---: | :---: | :---: | :---: |
-| **40+**, Gen 0–5 | **14** loaders (3 access-restricted) | **19,780**, 0 failed | **485** from 9 source datasets | **10** chapters + notebooks, EN/KO |
+| **40+**, Gen 0–5 | **14** loaders (3 access-restricted) | **19,778**, 2 failed | **457** from 9 source datasets | **10** chapters + notebooks, EN/KO |
 
-<sub>¹ Snapshot `results-full-cpu-20261124` (2026-11-24): Gen 0–2 only, 21 detectors, CPU. Of 854 entities with a defined VUS-PR in the snapshot, 369 TSB-AD copies of standalone entities are left out (a further 667 TSB-AD series from sources without a documented license are not published at all). Definitions and counting rules: [headline numbers](docs/headline-numbers.md).</sub>
+<sub>¹ Protocol v0.4, 2026-12-24: Gen 0–2 only, 21 detectors, CPU. Of 854 entities with a defined VUS-PR, 397 TSB-AD copies of standalone entities are left out (a further 667 TSB-AD series from sources without a documented license are not used at all). Definitions and counting rules: [headline numbers](docs/headline-numbers.md).</sub>
 
 ## What the numbers say so far
 
-![VUS-PR by detector, Gen 0–2, 485 entities](docs/assets/readme_leaderboard.png)
+![VUS-PR by detector, Gen 0–2, 457 series in 349 independent units](docs/assets/readme_leaderboard.png)
 
 VUS-PR (macro mean over 9 source datasets; deterministic detectors use 1 seed, IForest 3). **Read this with its limits:**
 
 - **Gen 0–2 only.** Deep-learning, state-space and foundation models are implemented and smoke-tested, but their full-profile run is waiting for a CUDA machine. This chart cannot say whether newer generations beat older ones.
-- **Simple detectors lead here.** Sub-KNN (Gen 2, 0.42) is first under every aggregation and when any one dataset is left out; EWMA, Sub-PCA, Matrix Profile and KNN follow with overlapping bootstrap rank intervals. The rank of most others depends on how results are aggregated (pooled, macro, per-entity rank): e.g. EWMA is 6th pooled but 2nd macro. The [rank-robustness table](https://denny-hwang.github.io/TSAD-Forge/leaderboard/full/) shows this instead of hiding it.
+- **Simple detectors lead here.** Sub-KNN (Gen 2, 0.46) is first under every aggregation and when any one dataset is left out. Sub-PCA (Gen 1, 0.41) is second; EWMA, KNN, PCA-T²/SPE and Hotelling T² follow with overlapping bootstrap rank intervals. The rank of most others depends on how results are aggregated: e.g. LOF is 3rd pooled, 7th macro and 11th once the share that random scores would get is removed. The [rank-robustness table](https://denny-hwang.github.io/TSAD-Forge/leaderboard/full/) shows this instead of hiding it.
+- **Random scores already get 0.22.** The `chance-adj.` column rescales each series so that random is 0 and perfect is 1; Sub-KNN keeps 0.35 on that scale.
+- **Evaluation choices move ranks.** With one score alignment for every detector, Matrix Profile fell from 5th to 17th; the older v0.3 runs gave it a rule of its own ([what changed](docs/headline-numbers.md#from-v03), [methodology](docs/methodology.md#score-alignment)).
 - **Rankings are not point-adjusted.** Point-adjusted F1 inflates scores until random output looks state-of-the-art (Kim et al., AAAI 2022); here it exists only behind `--legacy-pa`, with a warning.
 
 ## Quickstart
@@ -57,12 +59,12 @@ Apple Silicon: use `uv venv --python 3.11 .venv && uv pip install -e ".[dev,dl]"
 | **New to TSAD** | [Learning track](docs/learn/index.md): ten chapters (Korean text, English terms) with a notebook each, from control charts to Mamba and foundation models, then evaluation and thresholds |
 | **Comparing methods** | [Leaderboard](https://denny-hwang.github.io/TSAD-Forge/leaderboard/), [model catalog](docs/models.md) (what each row measures, reimplementation vs. upstream), [methodology](docs/methodology.md) |
 | **Applying to your data** | `tsad-forge run --data your.csv`, then [ch09](docs/learn/ch09_industrial.md) (regimes vs. faults, sparse labels, cold start) |
-| **Reproducing or extending** | [Results snapshot](https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124) (`tsad-forge results fetch`), [CONTRIBUTING](CONTRIBUTING.md), [roadmap](docs/roadmap.md) |
+| **Reproducing or extending** | [v0.3 results snapshot](https://github.com/Denny-Hwang/TSAD-Forge/releases/tag/results-full-cpu-20261124) (`tsad-forge results fetch`), [CONTRIBUTING](CONTRIBUTING.md), [roadmap](docs/roadmap.md) |
 
 ## How an experiment runs
 
-1. **Data**: `tsad-forge download <dataset>` fetches public data with a pinned SHA-256 manifest. Datasets are never committed; access-restricted ones (SWaT, WADI, Yahoo S5) ship an application guide and a loader only.
-2. **Detector**: every model implements `fit(train)` and `score(test)` and returns a continuous anomaly score. Thresholding is a separate step (SPOT/DSPOT, conformal, quantile).
+1. **Data**: `tsad-forge download <dataset>` fetches public data and records a SHA-256 manifest; eight sources are checked against pinned values, UCR and SMAP/MSL have none yet. Datasets are never committed; access-restricted ones (SWaT, WADI, Yahoo S5) ship an application guide and a loader only.
+2. **Detector**: every model implements `fit(train)` and `score(test)` and returns a continuous anomaly score. Thresholding is a separate step (conformal by default, SPOT/DSPOT, quantile).
 3. **Run**: a config fixes seeds and hyperparameters; each run records a `config_hash`, the commit, runtime and memory, and stores the raw scores so metrics can be recomputed.
 4. **Evaluate**: primary metric VUS-PR; also VUS-ROC, AUC-PR/ROC, affiliation-F1, range-F1, event-F1 and standard F1. Metric implementations are checked against the TSB-AD reference.
 5. **Read**: the leaderboard states its aggregation, shows a bootstrap interval and rank spread, and keeps TSB-AD as a separate protocol track.

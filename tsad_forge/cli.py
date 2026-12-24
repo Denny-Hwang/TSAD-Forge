@@ -18,6 +18,8 @@ from pathlib import Path
 
 import yaml
 
+from tsad_forge.runner.protocols import DEFAULT_PROTOCOL, PROTOCOLS, protocol_defaults
+
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="tsad-forge", description=__doc__)
@@ -48,7 +50,38 @@ def build_parser() -> argparse.ArgumentParser:
         help="VUS buffer width: integer, or 'auto' for per-series ACF period (default: 100)",
     )
     run.add_argument(
-        "--threshold-q", type=float, default=None, help="quantile threshold q (default 0.99)"
+        "--threshold",
+        choices=["conformal", "spot", "dspot", "quantile"],
+        default=None,
+        help="threshold method (default: conformal, calibrated on the train scores; "
+        "quantile is a fixed fraction of the TEST scores)",
+    )
+    run.add_argument(
+        "--threshold-alpha",
+        type=float,
+        default=None,
+        help="target false-alarm rate of the conformal threshold (default 0.01)",
+    )
+    run.add_argument(
+        "--threshold-q",
+        type=float,
+        default=None,
+        help="quantile: test-score quantile (default 0.99); spot/dspot: tail probability "
+        "(default 1e-4). Without --threshold this selects the quantile method",
+    )
+    run.add_argument(
+        "--score-alignment",
+        choices=["center", "end", "max", "native"],
+        default=None,
+        help="where a window's score goes: center (default), end (causal), max over covering "
+        "windows, or native (each detector's v0.3 rule)",
+    )
+    run.add_argument(
+        "--protocol",
+        choices=sorted(PROTOCOLS),
+        default=None,
+        help=f"evaluation defaults for alignment and threshold (default: {DEFAULT_PROTOCOL}); "
+        "overrides the config file, more specific flags override it",
     )
     run.add_argument(
         "--force", action="store_true", help="rerun even if a result exists (disable resume)"
@@ -168,9 +201,33 @@ def build_parser() -> argparse.ArgumentParser:
         help="benchmarks/dataset_overlap.json: count each underlying series once "
         "(drops TSB-AD copies of standalone entities from charts and the primary aggregate)",
     )
+    viz.add_argument(
+        "--no-variant-families",
+        action="store_true",
+        help="count UCR copies of one recording as separate entities (v0.3 behavior)",
+    )
     viz.add_argument("--catalog-out", default="docs/models.md", help="model catalog page")
 
     return p
+
+
+def _threshold_flags(args: argparse.Namespace) -> dict | None:
+    """--threshold / --threshold-q / --threshold-alpha -> config의 threshold (없으면 None)."""
+    q, alpha = args.threshold_q, args.threshold_alpha
+    method = args.threshold or (
+        "quantile" if q is not None else "conformal" if alpha is not None else None
+    )
+    if method is None:
+        return None
+    if q is not None and method == "conformal":
+        raise SystemExit("--threshold-q does not apply to conformal; use --threshold-alpha")
+    if alpha is not None and method != "conformal":
+        raise SystemExit(f"--threshold-alpha applies to conformal, not {method}")
+    return {
+        "method": method,
+        **({"q": q} if q is not None else {}),
+        **({"alpha": alpha} if alpha is not None else {}),
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -277,18 +334,20 @@ def main(argv: list[str] | None = None) -> int:
         from tsad_forge.viz.leaderboard import save_leaderboard
 
         exclude = None
+        families = not args.no_variant_families
         if args.overlap_file or args.profile == "full":
             from tsad_forge.runner.aggregation import load_entity_filter
 
             # full profile: license gate always on; duplicates dropped when the overlap file is given
             exclude = load_entity_filter(args.overlap_file, license_gate=True)
-        generate_all(args.results_dir, args.out_dir, args.data_dir, exclude=exclude)
+        generate_all(args.results_dir, args.out_dir, args.data_dir, exclude, families)
         generate_eda(Path(args.out_dir).parent / "eda", args.data_dir)
         lb = save_leaderboard(
             args.results_dir,
             args.leaderboard_out,
             profile=args.profile,
             overlap_file=args.overlap_file,
+            variant_families=families,
         )
         print(f"leaderboard: {lb}")
         from tsad_forge.models.cards import save_catalog
@@ -302,6 +361,8 @@ def main(argv: list[str] | None = None) -> int:
         overrides: dict = {}
         if args.config:
             overrides.update(yaml.safe_load(args.config.read_text()) or {})
+        if args.protocol:
+            overrides.update(protocol_defaults(args.protocol))
         flags = {
             "model": args.model,
             "data": args.data,
@@ -309,13 +370,15 @@ def main(argv: list[str] | None = None) -> int:
             "results_dir": args.results_dir,
             "device": args.device,
             "legacy_pa": True if args.legacy_pa else None,
+            "score_alignment": args.score_alignment,
         }
         if args.sliding_window is not None:
             sw = args.sliding_window
             flags["sliding_window"] = sw if sw == "auto" else int(sw)
         overrides.update({k: v for k, v in flags.items() if v is not None})
-        if args.threshold_q is not None:
-            overrides["threshold"] = {"method": "quantile", "q": args.threshold_q}
+        threshold = _threshold_flags(args)
+        if threshold:
+            overrides["threshold"] = threshold
         if args.data_param:
             dp = {}
             for item in args.data_param:

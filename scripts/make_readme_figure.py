@@ -70,7 +70,8 @@ def main() -> int:
     ax.set_xlabel("VUS-PR, macro mean over source datasets (95% bootstrap CI)", fontsize=8)
     ax.set_title(
         f"TSAD-Forge full profile: {args.title_note}\n"
-        f"{pivot.shape[1]:,} entities, {n_groups} source datasets, each series counted once, license-verified sources only",
+        f"{summary.attrs['n_series']:,} series in {pivot.shape[1]:,} independent units, "
+        f"{n_groups} source datasets, license-verified sources only",
         fontsize=9,
     )
     handles = [

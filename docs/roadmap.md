@@ -18,11 +18,11 @@ guides only.
 | **S-H-ESD** (`sesd`) | Gen1 model | Twitter's production anomaly detector (robust STL + ESD statistic) | paper-based own impl (Twitter's R code is GPL-3 — untouched) |
 | **Spectral Residual** (`spectral_residual`) | Gen2 model | the algorithm behind Microsoft Azure Anomaly Detector (KDD 2019) | paper-based own impl |
 | **HBOS** (`hbos`) | Gen2 model | the fastest widely-used practical baseline (PyOD staple) | paper-based own impl |
-| **ForgeEnsemble** (`ensemble_simple`) | proposed baseline | rank-consensus of 4 cheap diverse detectors (sub_pca, sub_knn, iforest, SR); outlier-ensemble theory says diversity beats any single member on average | own method, Apache-2.0 |
+| **ForgeEnsemble** (`ensemble_simple`) | proposed baseline | rank-consensus of 4 cheap diverse detectors (sub_pca, sub_knn, iforest, SR); meant as a variance-reducing reference. In the Gen0–2 runs it does **not** beat its members: macro VUS-PR 0.352 against 0.353 for their mean and 0.458 for the best one (`sub_knn`) | own method, Apache-2.0 |
 
 Our proposal is deliberately humble: **ForgeEnsemble is registered under Gen0
 (baselines)** — it is the reference any published model should beat, not a novelty
-claim. Check the leaderboard to see how many generations actually clear it.
+claim. Most Gen1–2 detectors clear it in the current snapshot.
 
 ## Recommended next — datasets
 
@@ -65,7 +65,7 @@ claim. Check the leaderboard to see how many generations actually clear it.
 ## Not recommended (and why)
 
 - **Yahoo S5 / SWaT / WADI redistribution** — license forbids; application guides ship instead.
-- **NAB scoring code, SKAB code, Twitter AnomalyDetection code** — AGPL/GPL; we use
+- **NAB scoring code (AGPL-3.0), SKAB code and Twitter AnomalyDetection code (GPL-3.0)** — we use
   data only (NAB/SKAB) or reimplement from papers (S-H-ESD).
 - **MERLIN / DADA vendoring** — license unclear at audit time; tracked in
   THIRD_PARTY_NOTICES until upstream clarifies.

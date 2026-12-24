@@ -26,6 +26,10 @@ from tsad_forge.evaluation.metrics import DEFAULT_SLIDING_WINDOW, compute_metric
 # Reproduced from stored scores. Runtime/diagnostic fields (``diag_*``, counts) are not metrics.
 SKIP_KEYS = {"n_predicted_anomalies"}
 
+# Metrics introduced after results were first published. Their absence from an older run is not
+# an integrity problem; when a run does store them, they are compared like any other metric.
+ADDED_METRICS = {"vus_pr_adj"}
+
 
 def _is_metric(key: str) -> bool:
     return not key.startswith("diag_") and key not in SKIP_KEYS and key != "threshold"
@@ -57,6 +61,8 @@ def rescore_record(j: dict, scores_dir: str | Path, tol: float = 1e-6) -> list[d
     rows = []
     for key in sorted(k for k in set(stored) | set(new) if _is_metric(k)):
         old_v, new_v = stored.get(key), new.get(key)
+        if old_v is None and key in ADDED_METRICS:
+            continue
         if old_v is None or new_v is None:
             diff, ok = float("nan"), False  # a metric appeared or vanished
         else:

@@ -4,5 +4,6 @@
 # 않으므로 별도 변형이 없다. MPS 수치는 CUDA/논문 수치와 비교할 수 없다.
 extends: mamba_ablation.yaml
 results_dir: benchmarks/results_mps
+protocol: v0.3 # same settings as the committed CPU rows this campaign is compared with
 defaults:
   device: mps

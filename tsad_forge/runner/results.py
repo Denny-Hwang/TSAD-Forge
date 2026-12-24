@@ -52,7 +52,11 @@ DEVICE_SUFFIX: dict[str, str] = {"mps": "@mps"}
 #: load_all_results가 RESULT_COLUMNS 뒤에 덧붙이는 집계용 열.
 #: device = 실행 JSON의 config.device (없으면 레거시 cpu),
 #: run_model = 파일명(run_id)에 쓰인 원래 모델 이름 (장치 접미사 없음).
-LOADED_COLUMNS = [*RESULT_COLUMNS, "device", "run_model"]
+#: score_alignment = 실제로 적용된 정렬 (runner/protocols.py). 기록이 없는 결과는 "v0.3".
+LOADED_COLUMNS = [*RESULT_COLUMNS, "device", "score_alignment", "run_model"]
+
+#: 정렬이 기록되기 전(v0.3 이하)의 결과를 나타내는 값
+LEGACY_ALIGNMENT = "v0.3"
 
 
 def config_hash(config: dict) -> str:
@@ -62,7 +66,7 @@ def config_hash(config: dict) -> str:
 
 
 #: 해시 대상에서 빠지는 실행 부수 설정 (결과 수치에 영향 없음)
-HASH_EXCLUDED_KEYS = ("results_dir", "save_raw_scores")
+HASH_EXCLUDED_KEYS = ("results_dir", "save_raw_scores", "score_alignment_used")
 
 #: config에 나중에 추가된 키의 "레거시 동작" 값. 값이 이것과 같으면 해시에서 뺀다 —
 #: 새 키를 도입해도 그 키가 생기기 전의 결과(같은 동작)의 해시가 바뀌지 않게 하는
@@ -72,6 +76,7 @@ HASH_EXEMPT_DEFAULTS: dict = {
     "device": "cpu",  # 해석된 실행 장치; 기존 결과는 전부 CPU
     "normalize_params": {},  # std_floor/clip 미사용 = 레거시 z-score
     "model_version": 1,  # BaseDetector.model_version; 재구현 시 올라간다
+    "score_alignment": "native",  # 모델별 v0.3 정렬 (runner.experiment.resolve_alignment)
     "model_alias": None,  # 결과 라벨 (ablation 변형 구분); 미지정 시 해시 불변
 }
 
@@ -206,13 +211,10 @@ def result_exists(
     return (Path(results_dir) / f"{rid}.parquet").exists()
 
 
-def _run_device(parquet: Path) -> str:
-    """실행 JSON의 config.device. JSON이나 키가 없으면 레거시 결과 = cpu."""
+def _run_config(parquet: Path) -> dict:
+    """실행 JSON의 config (JSON이 없으면 빈 dict = 레거시 결과)."""
     js = parquet.with_suffix(".json")
-    if not js.exists():
-        return "cpu"
-    config = json.loads(js.read_text()).get("config") or {}
-    return str(config.get("device") or "cpu")
+    return (json.loads(js.read_text()).get("config") or {}) if js.exists() else {}
 
 
 def _label_devices(df: pd.DataFrame) -> pd.DataFrame:
@@ -248,8 +250,12 @@ def load_all_results(results_dir: str | Path, dedup: bool = True) -> pd.DataFram
     frames = []
     for f in files:
         frame = pd.read_parquet(f)
-        if "device" not in frame.columns:  # 스냅샷 parquet에는 이미 있다
-            frame["device"] = _run_device(f)
+        # 스냅샷 parquet에는 device가 이미 있다 (score_alignment는 v0.4 스냅샷부터)
+        config = {} if "device" in frame.columns else _run_config(f)
+        if "device" not in frame.columns:
+            frame["device"] = str(config.get("device") or "cpu")
+        if "score_alignment" not in frame.columns:
+            frame["score_alignment"] = str(config.get("score_alignment_used") or LEGACY_ALIGNMENT)
         frames.append(frame)
     df = _label_devices(pd.concat(frames, ignore_index=True))
     if dedup:

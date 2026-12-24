@@ -56,6 +56,7 @@ class _GDN(nn.Module):
 @register_model("gdn")
 class GDNDetector(TorchDetector):
     generation = "gen4"
+    native_alignment = None  # 점수 = 마지막 지점의 예측 편차
 
     def __init__(self, seed: int = 0, window: int = 32, embed_dim: int = 32, topk: int = 5, **kw):
         super().__init__(seed=seed, window=window, embed_dim=embed_dim, topk=topk, **kw)

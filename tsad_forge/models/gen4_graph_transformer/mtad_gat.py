@@ -42,6 +42,7 @@ class _MTADGAT(nn.Module):
 @register_model("mtad_gat")
 class MTADGATDetector(TorchDetector):
     generation = "gen4"
+    native_alignment = None  # 예측 항이 마지막 지점에 속한다 (재구성 항과 합산)
 
     def __init__(self, seed: int = 0, window: int = 32, hidden: int = 64, gamma: float = 0.5, **kw):
         super().__init__(seed=seed, window=window, hidden=hidden, gamma=gamma, **kw)

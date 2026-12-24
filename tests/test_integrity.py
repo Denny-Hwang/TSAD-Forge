@@ -20,6 +20,7 @@ from tsad_forge.models.base import BaseDetector
 from tsad_forge.models.registry import register_model
 from tsad_forge.runner.environment import environment_fingerprint, resolve_device
 from tsad_forge.runner.experiment import resolve_config, run_experiment
+from tsad_forge.runner.protocols import protocol_defaults
 from tsad_forge.runner.results import (
     add_entity_column,
     experiment_hash,
@@ -41,7 +42,8 @@ GOLDEN_HASHES = {
 
 
 def _cpu_cfg(**overrides):
-    cfg = resolve_config({"results_dir": "x", **overrides})
+    # 커밋된 결과는 v0.3 프로토콜로 돌았다: 그 설정을 고르면 해시가 그대로여야 한다
+    cfg = resolve_config({"results_dir": "x", **protocol_defaults("v0.3"), **overrides})
     cfg["device"] = resolve_device(cfg["device"], uses_torch=False)
     return cfg
 

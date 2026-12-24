@@ -19,10 +19,10 @@
 ## 독립 데이터셋과의 중복
 
 TSB-AD는 이 저장소가 따로 로드하는 데이터셋에서 큐레이션되었다. 값 수준 비교 결과 1,070개 중
-369개가 독립 엔티티(UCR, SMD, NAB, SMAP, MSL, MGAB)의 정확한 사본이며, TSB-AD 자체 train/test
+397개가 독립 엔티티(UCR, SMD, NAB, SMAP, MSL, MGAB, PSM)의 정확한 사본이며, TSB-AD 자체 train/test
 분할을 쓴다. 주 리더보드는 독립 데이터셋 사본을 남기고 TSB-AD를 별도 트랙으로 보고한다 —
-[방법론](../methodology.md#counting-once) 참조. 이 수는 재검토 중이다: 27개가 더 사본으로 보인다
-([대표 수치](../headline-numbers.md#under-review)).
+[방법론](../methodology.md#counting-once) 참조. 397개는 라이선스가 확인된 원천의
+시리즈 전부다.
 
 **라이선스 게이트.** TSB-AD 저장소는 Apache-2.0이지만 그것이 큐레이션한 데이터셋은 각자의
 조건을 가지며, 아카이브에는 독립 데이터셋으로는 접근이 제한된 Yahoo S5(259개)와 SWaT 샘플도

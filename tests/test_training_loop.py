@@ -65,8 +65,10 @@ def _legacy_fit_score(det, X_train, X_test):
 
 @pytest.mark.parametrize("name", ["ae", "usad", "lstm_ad", "anomaly_transformer"])
 def test_default_options_reproduce_legacy_loop(name):
-    new = get_model(name, seed=0, device="cpu", **SMALL).fit(TRAIN).score(TEST)
-    legacy_det = get_model(name, seed=0, device="cpu", **SMALL)
+    # 비교 대상은 학습 루프다. 레거시는 v0.3 정렬(native)이므로 새 쪽도 같은 정렬로 둔다.
+    params = {**SMALL, "seed": 0, "device": "cpu", "score_alignment": "native"}
+    new = get_model(name, **params).fit(TRAIN).score(TEST)
+    legacy_det = get_model(name, **params)
     legacy = _legacy_fit_score(legacy_det, TRAIN, TEST)
     np.testing.assert_array_equal(new, legacy)
 

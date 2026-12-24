@@ -21,12 +21,12 @@
    how late it fires, how often it alarms where nothing happened, at its run's threshold.
 6. **The generation-evolution chart last, and only with its caveat.** It answers "does newer
    mean better?" only if every generation is present with a comparable training budget. In the
-   current published snapshot Gen 3–5 are absent (full) or under-trained (lite DL), so it
+   current full runs Gen 3–5 are absent (full) or under-trained (lite DL), so it
    cannot answer the question yet.
 
 ## The honest limitations of these results
 
-- The full snapshot is Gen 0–2 on CPU. Gen 3–5 wait for a GPU run.
+- The full profile is Gen 0–2 on CPU. Gen 3–5 wait for a GPU run.
 - The lite profile is a subset, and its DL configs are a CPU smoke budget (few epochs, no
   tuning) — they understate those models, and nothing was tuned in their favor against Gen 1–2
   either.

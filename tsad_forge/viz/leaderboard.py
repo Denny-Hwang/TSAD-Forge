@@ -15,13 +15,16 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+from tsad_forge.evaluation.metrics import chance_adjusted, vus_pr_chance
 from tsad_forge.models.cards import get_card
 from tsad_forge.runner.aggregation import (
     EntityFilter,
     drop_duplicated_entities,
     group_of_entity,
+    merge_variant_families,
 )
 from tsad_forge.runner.results import (
+    LEGACY_ALIGNMENT,
     add_entity_column,
     frame_run_ids,
     load_all_results,
@@ -121,15 +124,125 @@ def friedman_pvalue(pivot: pd.DataFrame) -> tuple[float, int, int] | None:
     return float(p), complete.shape[0], complete.shape[1]
 
 
+_SERIES_KEY = ["dataset", "channel", "data_hash"]
+
+
+def chance_levels(df: pd.DataFrame, results_dir: str | Path) -> pd.DataFrame:
+    """Chance-level VUS-PR per series: index (dataset, channel, data_hash), columns chance, source.
+
+    ``source`` says where the value comes from, in order of preference:
+
+    - ``stored``: ``diag_vus_pr_chance`` written by the run (v0.4 results);
+    - ``labels``: closed form recomputed from the labels in ``scores/<run_id>.npz``;
+    - ``dummy``: the random-score baseline's VUS-PR on that series, a sampled estimate used
+      only when neither of the above is available.
+    """
+    parts = []
+    stored = df[df["metric"] == "diag_vus_pr_chance"].groupby(_SERIES_KEY)["value"].mean()
+    parts.append(stored.to_frame("chance").assign(source="stored"))
+    windows = df[df["metric"] == "diag_vus_window"].drop_duplicates(_SERIES_KEY)
+    scores_dir = Path(results_dir) / "scores"
+    rows = {}
+    if scores_dir.exists():
+        todo = windows[~windows.set_index(_SERIES_KEY).index.isin(stored.index)]
+        for key, run, w in zip(
+            todo[_SERIES_KEY].itertuples(index=False, name=None),
+            frame_run_ids(todo),
+            todo["value"],
+            strict=True,
+        ):
+            npz = scores_dir / f"{run}.npz"
+            if npz.exists():
+                labels = np.load(npz)["labels"]
+                # same cap as compute_metrics
+                rows[key] = vus_pr_chance(labels, min(int(w), max(len(labels) // 4, 1)))
+    if rows:
+        idx = pd.MultiIndex.from_tuples(rows, names=_SERIES_KEY)
+        parts.append(pd.DataFrame({"chance": list(rows.values()), "source": "labels"}, index=idx))
+    dummy = df[(df["metric"] == PRIMARY_METRIC) & (df["model"] == "dummy")]
+    parts.append(
+        dummy.groupby(_SERIES_KEY)["value"].mean().to_frame("chance").assign(source="dummy")
+    )
+    out = pd.concat([p for p in parts if len(p)] or parts[:1])
+    return out[~out.index.duplicated()]
+
+
+def adjusted_pivot(
+    results_dir: str | Path,
+    exclude: EntityFilter | set[tuple[str, str]] | None = None,
+    variant_families: bool = True,
+) -> tuple[pd.DataFrame, dict[str, int]]:
+    """(pivot of chance-adjusted VUS-PR, number of series per chance source).
+
+    Adjusted per series before any averaging: ``(VUS-PR - chance) / (1 - chance)``. The
+    published VUS-PR is not changed; 0 means no better than random scores on that series.
+    """
+    df = drop_duplicated_entities(load_all_results(results_dir), exclude)
+    chance = chance_levels(df, results_dir)
+    m = add_entity_column(df[df["metric"] == PRIMARY_METRIC])
+    if variant_families:
+        m = merge_variant_families(m)
+    m = m.join(chance, on=_SERIES_KEY)
+    m = m[m["chance"] < 1.0]
+    m["value"] = chance_adjusted(m["value"], m["chance"])
+    pivot = m.pivot_table(
+        index=["generation", "model"], columns="entity", values="value", aggfunc="mean"
+    )
+    sources = m.drop_duplicates(_SERIES_KEY)["source"].value_counts()
+    return pivot, {str(k): int(v) for k, v in sources.items()}
+
+
+def _chance_note(sources: dict[str, int]) -> str:
+    how = {
+        "stored": "closed form, stored with the run",
+        "labels": "closed form, from the labels stored with the raw scores",
+        "dummy": "estimated by the `dummy` random-score row",
+    }
+    detail = "; ".join(f"{how[k]}: {n} series" for k, n in sources.items())
+    return (
+        "`chance-adj.` rescales VUS-PR per series so that 0 is what random scores get and 1 is"
+        " perfect: (VUS-PR − chance) / (1 − chance), the adjustment of AutoVUS (Sylligardos et"
+        " al., arXiv:2611.30385) applied to our fixed buffer. Chance grows with the anomaly ratio"
+        f" and the buffer width, so raw means favor datasets with many anomalies. Chance level"
+        f" here: {detail}."
+    )
+
+
+def _alignment_note(df: pd.DataFrame) -> str:
+    # the 2026-12-24 runs recorded "end" for knn, whose default window of 1 has no alignment
+    pointwise = (df["model"] == "knn") & (df["score_alignment"] == "end")
+    used = set(df.loc[~pointwise, "score_alignment"].astype(str)) - {"pointwise"}
+    old = (
+        "the v0.3 rule (window score on the window's last point, except `matrix_profile`, which"
+        " takes the maximum over covering windows)"
+    )
+    if used == {LEGACY_ALIGNMENT}:
+        return (
+            f"**Score alignment.** These runs use {old}. It is not the same for every detector and"
+            " favors `matrix_profile`; v0.4 runs use one rule for all"
+            " (see [methodology](../methodology.md))."
+        )
+    if len(used) <= 1:
+        return f"**Score alignment.** All windowed detectors use `{next(iter(used), 'center')}`."
+    names = ", ".join(f"`{u}`" if u != LEGACY_ALIGNMENT else old for u in sorted(used))
+    return (
+        f"**Warning: this page mixes score alignments** ({names}). Rows are not comparable until"
+        " every model is run with the same setting (`run_all.py --protocol`)."
+    )
+
+
 def build_leaderboard(
     results_dir: str | Path,
     metric: str = PRIMARY_METRIC,
     exclude: EntityFilter | set[tuple[str, str]] | None = None,
+    variant_families: bool = True,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return (pivot, summary) frames.
 
     pivot: index=(generation, model), columns=entity, values=metric (seed mean)
     summary: per-model mean metric, mean rank, entity coverage, runtime, config refs
+    variant_families: average UCR copies of one recording into one entity (v0.4). ``False``
+    counts all 250 archive series separately, as v0.3 did.
     """
     df = load_all_results(results_dir)
     if df.empty:
@@ -140,6 +253,9 @@ def build_leaderboard(
     if m.empty:
         raise ValueError(f"metric '{metric}' not found in results")
     m = add_entity_column(m)
+    n_series = m["entity"].nunique()
+    if variant_families:
+        m = merge_variant_families(m)
 
     pivot = m.pivot_table(
         index=["generation", "model"], columns="entity", values="value", aggfunc="mean"
@@ -183,7 +299,21 @@ def build_leaderboard(
     ]
     # attrs는 join/round를 거치며 보존이 보장되지 않으므로 마지막에 다시 붙인다
     summary.attrs["n_shared_entities"] = len(shared)
+    summary.attrs["n_series"] = n_series
+    summary.attrs["alignment_note"] = _alignment_note(df)
+    summary.attrs["run_origin"] = _run_origin(df)
+    summary.attrs["legacy_protocol"] = bool((df["score_alignment"] == LEGACY_ALIGNMENT).all())
     return pivot.round(4), summary
+
+
+def _config_cell(cfg: str, link: str | None, example_run: str) -> str:
+    """Config hash, linked to the run JSON in the repo (``link=None``) or to a release page;
+    ``link=""`` means that the run files are not published, so there is nothing to link."""
+    code = f'<code style="font-size:0.72rem;">{cfg}</code>'
+    if link == "":
+        return code
+    href = link or f"{_RESULTS_BLOB_URL}/{example_run}.json"
+    return f'<a href="{href}" title="example run JSON (full config + metrics)">{code}</a>'
 
 
 def _summary_html(
@@ -192,6 +322,7 @@ def _summary_html(
     config_link: str | None = None,
     macro: bool = False,
 ) -> str:
+    adj = "adj" in summary.columns
     head_cells = "".join(
         f'<th style="{_TH}">{h}</th>'
         for h in [
@@ -200,6 +331,7 @@ def _summary_html(
             "fidelity",
             f"mean {metric} [95% CI]",
             *([f"dataset-macro {metric}"] if macro else []),
+            *([f"chance-adj. {'macro' if macro else 'mean'}"] if adj else []),
             f"shared-entity {metric}",
             "norm. rank",
             "entities",
@@ -211,6 +343,7 @@ def _summary_html(
     for idx, r in summary.iterrows():
         gen, model = str(idx[0]), str(idx[1])  # type: ignore[index]  # MultiIndex(gen, model)
         tint = _GEN_TINT.get(gen, "")
+        adj_cell = "–" if not adj or pd.isna(r["adj"]) else f"{r['adj']:.3f}"
         cfg = str(r["config_hash"]).split(",")[0]
         ci = (
             f' <span style="font-size:0.72rem;color:#5f5e5b;">'
@@ -230,15 +363,14 @@ def _summary_html(
                 if macro
                 else ""
             )
+            + (f'<td style="{_TD}text-align:right;">{adj_cell}</td>' if adj else "")
             + f'<td style="{_TD}text-align:right;">'
             + ("–" if pd.isna(r[f"shared_{metric}"]) else f'{r[f"shared_{metric}"]:.3f}')
             + "</td>"
             f'<td style="{_TD}text-align:right;">{r["norm_rank"]:.2f}</td>'
             f'<td style="{_TD}text-align:right;">{int(r["n_entities"])}</td>'
             f'<td style="{_TD}text-align:right;">{r["mean_runtime_s"]:.2f}</td>'
-            f'<td style="{_TD}"><a href="{config_link or _RESULTS_BLOB_URL + "/" + r["example_run"] + ".json"}" '
-            f'title="example run JSON (full config + metrics)">'
-            f'<code style="font-size:0.72rem;">{cfg}</code></a></td>'
+            f'<td style="{_TD}">{_config_cell(cfg, config_link, r["example_run"])}</td>'
             "</tr>"
         )
     return (
@@ -328,8 +460,22 @@ def _has_dl_rows(summary: pd.DataFrame) -> bool:
     return bool(gens & {"gen3", "gen4", "gen5"})
 
 
-FULL_SNAPSHOT_TAG = "results-full-cpu-20261124"
+# Release that holds the run files behind the full page, per protocol (None: not published yet)
+FULL_SNAPSHOT_TAGS: dict[str, str | None] = {
+    LEGACY_ALIGNMENT: "results-full-cpu-20261124",
+    "v0.4": None,
+}
 _RELEASE_URL = "https://github.com/Denny-Hwang/TSAD-Forge/releases/tag"
+
+
+def _run_origin(df: pd.DataFrame) -> str:
+    """Dates and commits of the runs, for a page whose run files are not published."""
+    days = sorted({str(t)[:10] for t in df["timestamp"].dropna()}) if "timestamp" in df else []
+    commits = (
+        sorted({str(c)[:7] for c in df["commit_hash"].dropna()}) if "commit_hash" in df else []
+    )
+    when = "" if not days else days[0] if len(days) == 1 else f"{days[0]} to {days[-1]}"
+    return ", ".join(x for x in (when, f"commit {', '.join(commits)}" if commits else "") if x)
 
 
 def _dataset_of(entity: str) -> str:
@@ -397,8 +543,10 @@ def _rk(x: float) -> str:
 
 
 def _robustness_html(rb: pd.DataFrame) -> str:
+    adj = "rank_adj" in rb.columns
     heads = [
         "generation", "model", "rank: pooled", "rank: dataset-macro", "rank: norm.",
+        *(["rank: chance-adj. macro"] if adj else []),
         "macro rank, leave-one-dataset-out", "macro rank, bootstrap 95%", "P(top-3)",
     ]  # fmt: skip
     head = "".join(f'<th style="{_TH}">{h}</th>' for h in heads)
@@ -412,7 +560,8 @@ def _robustness_html(rb: pd.DataFrame) -> str:
             f'<td style="{_TD}text-align:right;">{_rk(r["rank_pooled"])}</td>'
             f'<td style="{_TD}text-align:right;">{_rk(r["rank_macro"])}</td>'
             f'<td style="{_TD}text-align:right;">{_rk(r["rank_norm"])}</td>'
-            f'<td style="{_TD}text-align:right;">{_rk(r["lodo_best"])}–{_rk(r["lodo_worst"])}</td>'
+            + (f'<td style="{_TD}text-align:right;">{_rk(r["rank_adj"])}</td>' if adj else "")
+            + f'<td style="{_TD}text-align:right;">{_rk(r["lodo_best"])}–{_rk(r["lodo_worst"])}</td>'
             f'<td style="{_TD}text-align:right;">{_rk(r["boot_lo"])}–{_rk(r["boot_hi"])}</td>'
             f'<td style="{_TD}text-align:right;">{r["p_top3"]:.2f}</td></tr>'
         )
@@ -461,9 +610,11 @@ def leaderboard_markdown(
     metric: str = PRIMARY_METRIC,
     profile: str = "lite",
     overlap_file: str | Path | None = None,
+    variant_families: bool = True,
 ) -> str:
     """Leaderboard page. ``profile='full'`` adds the per-source macro view, the rank
-    robustness table and (with ``overlap_file``) the deduplicated primary aggregate."""
+    robustness table and (with ``overlap_file``) the deduplicated primary aggregate.
+    ``variant_families=False`` counts UCR copies of one recording separately (v0.3)."""
     if profile not in ("lite", "full"):
         raise ValueError(f"profile must be 'lite' or 'full', got {profile!r}")
     full = profile == "full"
@@ -476,7 +627,7 @@ def leaderboard_markdown(
         )
 
         flt = load_entity_filter(overlap_file, license_gate=True)
-        raw, _ = build_leaderboard(results_dir, metric)
+        raw, _ = build_leaderboard(results_dir, metric, variant_families=False)
         cols = list(raw.columns)
         n_lic = sum(not is_license_verified(*c.split("#")[0].partition("/")[::2]) for c in cols)
         n_dup = sum(
@@ -488,11 +639,27 @@ def leaderboard_markdown(
         from tsad_forge.runner.aggregation import EntityFilter
 
         pivot_all, _ = build_leaderboard(
-            results_dir, metric, exclude=EntityFilter(frozenset(), True)
+            results_dir, metric, exclude=EntityFilter(frozenset(), True), variant_families=False
         )  # license gate only: the TSB-AD protocol track keeps duplicated series
     else:
         pivot_all = None
-    pivot, summary = build_leaderboard(results_dir, metric, exclude=flt)
+    pivot, summary = build_leaderboard(
+        results_dir, metric, exclude=flt, variant_families=variant_families
+    )
+    adj_pivot, chance_note = None, ""
+    if metric == PRIMARY_METRIC:
+        adj_pivot, sources = adjusted_pivot(results_dir, flt, variant_families)
+        chance_note = _chance_note(sources)
+    n_series = summary.attrs["n_series"]
+    legacy = summary.attrs["legacy_protocol"]
+    proto = " --protocol v0.3" if legacy else ""
+    tag = FULL_SNAPSHOT_TAGS[LEGACY_ALIGNMENT if legacy else "v0.4"]
+    hbos_note = (
+        " `hbos` was corrected in v0.4 (model version 2), so a rerun changes its row."
+        if legacy
+        else ""
+    )
+    alignment_note = summary.attrs["alignment_note"]
     # keep pivot rows in summary (rank) order
     pivot = pivot.loc[summary.index]
     fr = friedman_pvalue(pivot)
@@ -513,21 +680,39 @@ def leaderboard_markdown(
         macro = _macro_by_dataset(pivot)
         n_groups = pivot.columns.map(_dataset_of).nunique()
         dedup_note = (
-            f" **Counting rules.** License gate: {counts['license']} TSB-AD series from source"
+            " **Counting rules.** License gate: "
+            + (f"{counts['license']} " if counts["license"] else "")
+            + "TSB-AD series from source"
             " datasets without a license documented in this repository (e.g. Yahoo S5, SWaT,"
             " WSD, Exathlon) are excluded until their terms are verified."
             f" Each underlying series is counted once: {counts['dup']} further TSB-AD series that"
-            " are value-identical copies of a standalone entity (UCR, SMD, NAB, SMAP, MSL, MGAB;"
+            " are value-identical copies of a standalone entity (UCR, SMD, NAB, SMAP, MSL, MGAB, PSM;"
             " `benchmarks/dataset_overlap.json`, a lower bound) are dropped and the standalone"
             " copy with its official split is kept."
-            f" {counts['raw']:,} entities with a defined metric before filtering, {len(pivot.columns):,}"
-            f" after. The primary ordering is the mean VUS-PR macro-averaged over {n_groups}"
+            f" {counts['raw']:,} entities with a defined metric before filtering, {n_series:,}"
+            f" after"
+            + (
+                f", in {len(pivot.columns):,} independent units: UCR series that are distorted or"
+                " noisy copies of one recording are averaged into one unit"
+                " (`tsad_forge/data/ucr_families.json`)."
+                if len(pivot.columns) < n_series
+                else "."
+            )
+            + f" The primary ordering is the mean VUS-PR macro-averaged over {n_groups}"
             " source datasets (each source weighs the same, however many entities it has);"
             " pooled and rank-based aggregations are in the rank-robustness table."
         )
+        old_tag = FULL_SNAPSHOT_TAGS[LEGACY_ALIGNMENT]
+        source = (
+            f"Snapshot [`{tag}`]({_RELEASE_URL}/{tag}):"
+            if tag
+            else f"Protocol v0.4 runs ({summary.attrs['run_origin']}; run files not published as a"
+            " snapshot yet, VUS-PR per series is in `benchmarks/full_v04_vus_pr.csv`;"
+            f" the v0.3 runs stay in [`{old_tag}`]({_RELEASE_URL}/{old_tag})):"
+        )
         head_note = [
             '!!! warning "Full profile — Gen0–2 on CPU only"',
-            f"    Snapshot [`{FULL_SNAPSHOT_TAG}`]({_RELEASE_URL}/{FULL_SNAPSHOT_TAG}):"
+            f"    {source}"
             f" the CPU part of `configs/full.yaml` (21 models, Gen0–2)."
             " **Gen3–5 (deep learning, SSM, foundation) are not part of this page** —"
             " they await the GPU run, so this page says nothing about whether newer"
@@ -537,19 +722,23 @@ def leaderboard_markdown(
         ]
         summary_view = summary.copy()
         summary_view["macro"] = macro.reindex(summary_view.index).round(4)
+        rb = rank_robustness(pivot)
+        if adj_pivot is not None:
+            summary_view["adj"] = _macro_by_dataset(adj_pivot).reindex(summary_view.index)
+            rb["rank_adj"] = summary_view["adj"].rank(ascending=False, method="min")
         summary_view = summary_view.sort_values("macro", ascending=False)
-        link = f"{_RELEASE_URL}/{FULL_SNAPSHOT_TAG}"
+        link = f"{_RELEASE_URL}/{tag}" if tag else ""
         summary_html = _summary_html(summary_view, metric, config_link=link, macro=True)
         pivot_html = (
             _pivot_html(_dataset_pivot(pivot))
             + (
                 "\n\n## Rank robustness\n\n"
                 "A rank is only meaningful together with how it was aggregated. Ranks (1 = best)"
-                " under three aggregations, the range of the macro rank when each source dataset"
+                " under each aggregation, the range of the macro rank when each source dataset"
                 " is dropped in turn, and a stratified bootstrap (entities resampled within each"
                 " source dataset, 1,000 draws, seed 0) 95% interval. Wide ranges mean the ordering"
                 " of that model is **not** established by these data.\n\n"
-                + _robustness_html(rank_robustness(pivot).loc[summary_view.index])
+                + _robustness_html(rb.loc[summary_view.index])
             )
             + (
                 "\n\n## TSB-AD protocol track\n\n"
@@ -564,10 +753,16 @@ def leaderboard_markdown(
         )
         pivot_title = "## Model × dataset (mean over the dataset's entities)"
         repro = (
-            "Reproduce with `python benchmarks/run_all.py --profile configs/full.yaml"
-            " --models <Gen0–2 models>` or fetch the snapshot with `tsad-forge results fetch"
-            f" --base-url {_RELEASE_URL.replace('/tag', '/download')}/{FULL_SNAPSHOT_TAG}`"
-            " — each row's config hash resolves to the run JSON inside the snapshot."
+            f"Reproduce with `python benchmarks/run_all.py --profile configs/full.yaml{proto}"
+            " --models <Gen0–2 models>`"
+            + (
+                " or fetch the snapshot with `tsad-forge results fetch"
+                f" --base-url {_RELEASE_URL.replace('/tag', '/download')}/{tag}`"
+                " — each row's config hash resolves to the run JSON inside the snapshot."
+                if tag
+                else ", which writes one JSON per run under the config hash shown in each row."
+            )
+            + hbos_note
         )
     else:
         head_note = [
@@ -579,13 +774,16 @@ def leaderboard_markdown(
             " those qualifiers.",
             "",
         ]
+        if adj_pivot is not None:
+            summary["adj"] = adj_pivot.mean(axis=1).reindex(summary.index)
         summary_html = _summary_html(summary, metric)
         pivot_html = _pivot_html(pivot)
         pivot_title = "## Model × dataset"
         repro = (
-            "Reproduce with `python benchmarks/run_all.py --profile configs/lite.yaml`"
-            " (Gen0–2) and `--profile configs/lite_dl.yaml` (Gen3–4)"
+            f"Reproduce with `python benchmarks/run_all.py --profile configs/lite.yaml{proto}`"
+            f" (Gen0–2) and `--profile configs/lite_dl.yaml{proto}` (Gen3–4)"
             " — each row's config hash resolves to its full configuration in the results JSON."
+            + hbos_note
         )
     lines = [
         f"# Leaderboard — {metric.upper().replace('_', '-')}"
@@ -601,6 +799,9 @@ def leaderboard_markdown(
         friedman_line,
         "",
         _coverage_line(summary, metric),
+        "",
+        *([chance_note, ""] if chance_note else []),
+        alignment_note,
         "",
         "`fidelity` (see the [model catalog](../models.md)): **simplified** rows measure"
         " this repository's simplified reimplementation, not the original method.",
@@ -626,8 +827,11 @@ def save_leaderboard(
     metric: str = PRIMARY_METRIC,
     profile: str = "lite",
     overlap_file: str | Path | None = None,
+    variant_families: bool = True,
 ) -> Path:
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(leaderboard_markdown(results_dir, metric, profile, overlap_file))
+    out_path.write_text(
+        leaderboard_markdown(results_dir, metric, profile, overlap_file, variant_families)
+    )
     return out_path

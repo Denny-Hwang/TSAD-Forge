@@ -38,6 +38,7 @@ class _OmniNet(nn.Module):
 @register_model("omni_anomaly")
 class OmniAnomalyDetector(TorchDetector):
     generation = "gen3"
+    native_alignment = None  # 점수 = 마지막 스텝의 NLL
 
     def __init__(self, seed: int = 0, window: int = 64, hidden: int = 64, latent: int = 8, **kw):
         super().__init__(seed=seed, window=window, hidden=hidden, latent=latent, **kw)
