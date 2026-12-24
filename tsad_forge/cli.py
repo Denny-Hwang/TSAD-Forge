@@ -2,6 +2,7 @@
 
 tsad-forge run --model dummy --data synthetic
 tsad-forge run --model zscore --data path/to/your.csv        # BYOD
+tsad-forge detect path/to/your.csv                          # segments worth a look
 tsad-forge download <dataset>
 tsad-forge list models|datasets
 tsad-forge results pack|verify|fetch   # 결과 스냅샷 (GitHub Release 자산)
@@ -97,6 +98,29 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="KEY=VALUE",
         help="loader kwarg, repeatable (e.g. --data-param machine=machine-1-1)",
     )
+
+    dt = sub.add_parser(
+        "detect", help="list alarm segments of an unlabeled CSV/parquet, with telemetry evidence"
+    )
+    dt.add_argument("data", type=Path, help="CSV/parquet; numeric columns are channels")
+    dt.add_argument("--model", default="ewma", help="registered model name (default: ewma)")
+    dt.add_argument(
+        "--alpha", type=float, default=0.01, help="target false-alarm rate on normal data"
+    )
+    dt.add_argument(
+        "--train-ratio", type=float, default=0.3, help="leading share assumed normal (default 0.3)"
+    )
+    dt.add_argument(
+        "--train-end", default=None, help="timestamp that ends the normal span (overrides ratio)"
+    )
+    dt.add_argument(
+        "--min-run", type=int, default=6, help="samples of one repeated value that count as frozen"
+    )
+    dt.add_argument(
+        "--merge-gap", type=int, default=1, help="join alarms at most this many samples apart"
+    )
+    dt.add_argument("--seed", type=int, default=0)
+    dt.add_argument("--out", type=Path, default=None, help="write segments to .csv or .json")
 
     dl = sub.add_parser("download", help="download a public dataset with checksum manifest")
     dl.add_argument("dataset")
@@ -221,6 +245,9 @@ def main(argv: list[str] | None = None) -> int:
             for name in list_datasets():
                 print(name)
         return 0
+
+    if args.command == "detect":
+        return _detect(args)
 
     if args.command == "download":
         from tsad_forge.data.download import download_dataset
@@ -362,6 +389,41 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     return 1
+
+
+def _detect(args: argparse.Namespace) -> int:
+    from tsad_forge.triage import detect
+
+    if args.out and args.out.suffix.lower() not in {".csv", ".json"}:
+        print(f"unsupported output type: {args.out.suffix} (use .csv or .json)", file=sys.stderr)
+        return 2
+    segments, summary = detect(
+        args.data,
+        model=args.model,
+        alpha=args.alpha,
+        train_ratio=args.train_ratio,
+        train_end=args.train_end,
+        min_run=args.min_run,
+        merge_gap=args.merge_gap,
+        seed=args.seed,
+    )
+    print(
+        f"{summary['n_segments']} alarm segment(s), {summary['n_check_telemetry']} of them "
+        f"check_telemetry; {summary['flagged_share']:.1%} of {summary['n_test']} samples flagged"
+    )
+    if summary["frozen_samples_without_alarm"]:
+        print(f"{summary['frozen_samples_without_alarm']} frozen sample(s) raised no alarm")
+    if len(segments):
+        print(segments.to_string(index=False))
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        if args.out.suffix.lower() == ".json":
+            payload = {"summary": summary, "segments": segments.to_dict(orient="records")}
+            args.out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
+        else:
+            segments.to_csv(args.out, index=False)
+        print(f"written to {args.out}")
+    return 0
 
 
 if __name__ == "__main__":

@@ -24,6 +24,17 @@ Snapshot: `results-full-cpu-20261124` (results dated 2026-11-24, commits `112d4d
 | Metric rows | 275,540 | One row = one (run, metric). Not a count of experiments. | `MANIFEST.json` → `counts.metric_rows` |
 | Learning track | **10** chapters | `docs/learn/ch01`–`ch10`, each with an English and a Korean page and one notebook. | `docs/learn/`, `notebooks/` |
 
+## Under review: 369 duplicates and 485 series {#under-review}
+
+Read 485 as an **upper bound**. The duplicate search behind the 369 gave up on signals that repeat
+one value thousands of times, and 27 of the 28 TSB-AD series still in the 485 look like copies of
+a standalone entity: 9 with equal values, 15 with the same length, labels and change points, and 3
+that are likely but not confirmed. The search is fixed in `scripts/check_dataset_overlap.py`;
+`benchmarks/dataset_overlap.json` and every number on this page are unchanged until it has been
+re-run on the full data. If all 27 are confirmed, 458 series remain. `sub_knn` and `ewma` stay 1st
+and 2nd by macro VUS-PR, while places 3 to 10 change order
+([details](https://github.com/Denny-Hwang/TSAD-Forge/blob/main/reports/frozen_stretches_20261224.md)).
+
 ## What is deliberately not a headline
 
 - **Standalone + TSB-AD entity totals.** Adding the TSB-AD series to the standalone ones counts

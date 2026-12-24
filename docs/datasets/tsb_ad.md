@@ -23,7 +23,9 @@ TSB-AD is curated from datasets this repository also loads on their own. By valu
 comparison, 369 of the 1,070 series are exact copies of standalone entities (UCR, SMD, NAB,
 SMAP, MSL, MGAB), under TSB-AD's own train/test split. The primary leaderboard keeps the
 standalone copy and reports TSB-AD as a separate track — see
-[methodology](../methodology.md#counting-once).
+[methodology](../methodology.md#counting-once). The count is under review: 27 more series look like
+copies ([headline numbers](../headline-numbers.md#under-review)).
+
 **License gate.** The TSB-AD repository is Apache-2.0, but the datasets it curates have their own
 terms, and the archive ships Yahoo S5 (259 series) and SWaT samples that are access-restricted as
 standalone datasets. Only series whose source dataset has a license documented in this repository
