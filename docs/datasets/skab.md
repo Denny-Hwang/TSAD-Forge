@@ -5,8 +5,8 @@
 - **Source**: https://github.com/waico/SKAB (Katser & Kozitsin, 2020)
 - **Contents**: water-circulation testbed with 8 sensors; 35 experiments
   (valve1/valve2/other) plus one anomaly-free run, 1-second sampling
-- **License**: the repository is AGPL-3.0 — **code is never copied**. Only the data
-  CSVs are used (the authors state the data is free to use; citation required).
+- **License**: the repository is GPL-3.0 (its `LICENSE` file, checked 2026-12-24; earlier versions
+  of this card said AGPL-3.0) — **code is never copied**. Only the data CSVs are used (the authors state the data is free to use; citation required).
 - **Download**: `tsad-forge download skab` or `--subset valve1`
 - **Loader**: `load_skab(experiment="valve1/0")` — train comes from `anomaly-free.csv`
 

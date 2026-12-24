@@ -19,6 +19,7 @@ README와 리더보드 페이지에 나오는 모든 수치는 여기서 정의�
 | 제외: 라이선스 게이트 | **667**개 | 로컬 실행에서 VUS-PR이 정의된 1,521개 중, 이 저장소에 라이선스가 문서화되지 않은 원천의 TSB-AD 시리즈(YAHOO 254, WSD 111, Exathlon 59, SVDB 51, OPPORTUNITY 37, GHL 25, MITDB 21, ... SWaT 3). 각 라이선스가 확인될 때까지 제외하며 게시 스냅샷에 들어 있지 않다. | `tsad_forge/runner/aggregation.py`의 `LICENSE_VERIFIED_TSB_SOURCES` |
 | 제외: 중복 | **369**개 | 남은 TSB-AD 시리즈 중 독립 엔티티와 값이 정확히 같은 것. 같은 시리즈를 한 번만 세고, 공식 분할을 가진 독립 사본을 남긴다. 하한(정확 일치만). | [방법론](methodology.md#counting-once), `benchmarks/dataset_overlap.json` |
 | **평가 시리즈**(대표 수치) | **485**개 | 854 − 369 (로컬 실행 기준 1,521 − 667 − 369). | `tsad-forge viz --profile full --overlap-file benchmarks/dataset_overlap.json` |
+| 독립 단위 | **377**개 | 485개 시리즈에서 같은 기록의 UCR 사본(원본, `DISTORTED`, `NOISE`)을 하나로 평균한 수. UCR 250개는 독립 단위 142개다. v0.4부터 모든 평균, 순위, 구간, 검정에 쓴다. | `tsad_forge/data/ucr_families.json`; `--no-variant-families`는 485개로 센다 |
 | 원천 데이터셋 | **9**개 | macro 평균에 쓰는 그룹: UCR, SMD, NAB, SMAP, MSL, MGAB, SKAB, PSM, MBA(남은 TSB-AD 시리즈는 원천 그룹에 합류). PSM과 MBA는 시리즈가 각각 1개다. | `tsad_forge/runner/aggregation.py` |
 | 지표 행 | 275,540 | 1행 = (run, 지표). 실험 수가 아니다. | `MANIFEST.json` → `counts.metric_rows` |
 | 학습 트랙 | **10**개 챕터 | `docs/learn/ch01`–`ch10`, 챕터마다 영어·한국어 페이지와 노트북 1개. | `docs/learn/`, `notebooks/` |

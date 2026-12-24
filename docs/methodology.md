@@ -12,9 +12,14 @@ including the policies that could bias results if left implicit.
   and all runs are stored individually (seed averages are computed at
   aggregation time, never before).
 - **Thresholding** is separated from models: continuous scores are produced by
-  the model, decisions by the `thresholding` module (quantile by default;
-  SPOT/DSPOT and conformal available). Threshold-free metrics (VUS-PR primary)
-  are always reported alongside.
+  the model, decisions by the `thresholding` module (conformal by default;
+  SPOT/DSPOT and quantile available, see [below](#threshold-default)). Threshold-free
+  metrics (VUS-PR primary) are always reported alongside.
+- **One score alignment for all windowed detectors** (`score_alignment`, default
+  `center`), see [below](#score-alignment).
+- **Protocol versions**: the two defaults above are bundled as `--protocol v0.4`
+  (default) and `--protocol v0.3` (the settings of every published result so far),
+  for both `tsad-forge run` and `benchmarks/run_all.py`.
 - **Raw scores are stored** (`benchmarks/results/scores/*.npz`) so every metric
   can be recomputed without re-running models.
 - **Normalization options** (`normalize_params`): `std_floor` lower-bounds the
@@ -39,7 +44,69 @@ including the policies that could bias results if left implicit.
   CPU/CUDA row of the same model, entity and seed. CPU and CUDA runs share the
   model name, so a newer CUDA run still supersedes an older CPU run. Each run
   JSON also records an environment fingerprint (Python/library versions, CUDA,
-  GPU name — no host identity) and `git_dirty`.
+  GPU name — no host identity) and `git_dirty`. A `git_dirty: true` run cannot be
+  traced to an exact code state: of the 1,806 committed lite runs, 1,328 are dirty and
+  478 predate the field. `run_all.py` now warns before it starts from a dirty tree.
+
+### Score alignment {#score-alignment}
+
+A windowed detector scores a window of `w` points; a metric needs one score per point.
+Where the window's score is placed changes VUS-PR by more than the gap between most
+neighbors on the leaderboard, so it is part of the protocol and not of the detector
+(`tsad_forge/models/_window.py`):
+
+| `score_alignment` | The window's score goes to | Looks ahead | Note |
+|---|---|---|---|
+| `center` (default) | its middle point | about `w/2` points | the padding TSB-AD uses for PCA, KNN, IForest and HBOS |
+| `end` | its last point | no | use this for online deployment and when reading `mean_detection_delay` |
+| `max` | every point it covers, keeping the maximum | `w − 1` points | widens every peak by `w − 1` points |
+| `native` | the detector's v0.3 rule: `max` for `matrix_profile`, `end` for the rest | – | mixes rules; kept to reproduce published results |
+
+It applies to `sub_pca`, `sub_knn`, `lof`, `ocsvm`, `iforest`, `hbos`, `knn` (only with
+`window > 1`), `matrix_profile`, the window-reconstruction networks, and the members of
+`ensemble_simple`. It does not apply to pointwise detectors, nor to models whose score
+belongs to the window's last point by definition (forecast errors in `lstm_ad`, `lstm_p`,
+`gdn`, `mtad_gat`; the last-step likelihood of `omni_anomaly`). The rule that was applied is
+recorded as `score_alignment_used`.
+
+**How much it matters.** `scripts/realign_scores.py` placed the stored scores of the published
+Gen 0–2 snapshot again with one rule for every detector (485 series in 377 units, no detector
+re-run; result in `benchmarks/score_alignment.json`). VUS-PR, seed mean:
+
+| | v0.3 as published | `center` for all | `max` for all |
+|---|---:|---:|---:|
+| `sub_knn`, macro (rank) | 0.411 (1) | 0.447 (1) | 0.477 (1) |
+| `sub_pca`, macro (rank) | 0.363 (3) | 0.398 (2) | 0.417 (2) |
+| `ewma`, macro (rank) | 0.374 (2) | 0.374 (3) | 0.374 (3) |
+| `matrix_profile`, macro (rank) | 0.360 (5) | not recoverable | 0.360 (6) |
+| `sub_knn`, UCR only | 0.211 | 0.261 | 0.358 |
+| `matrix_profile`, UCR only | 0.314 | not recoverable | 0.314 |
+
+The macro order changes little, but the published lead of `matrix_profile` on UCR came from its
+alignment: under the same `max` rule `sub_knn` is ahead. `matrix_profile` was stored after the
+maximum was taken, so its `center` value needs a rerun. `max` gives the highest numbers because
+wide peaks fit the VUS buffer; that is a property of the metric and not a reason to prefer it.
+
+### Threshold default {#threshold-default}
+
+v0.3 used the 0.99 quantile of the **test** scores. That marks 1% of the points whether or
+not anything happened: 70 of 7,000 points on clean noise, every time. The default is now
+split-conformal at `alpha = 0.01`, calibrated on the **train** scores.
+
+The false-alarm target holds only while normal test points score like train points. The run
+therefore records `diag_calibration_shift`, the quantile of the train scores at which the
+median test score sits (0.5 = no shift), and warns above 0.9. Measured on 58 NAB and 34 SKAB
+series with `zscore`, `ewma` and `sub_pca` (seed 0; false alarms counted on normal points):
+
+| | Median false-alarm rate, target 1% | Runs with a warning |
+|---|---:|---:|
+| NAB: `zscore` / `ewma` / `sub_pca` | 0.9% / 1.2% / 3.6% | 5% / 10% / 17% |
+| SKAB: `zscore` / `ewma` / `sub_pca` | 100% / 100% / 100% | 91% / 97% / 100% |
+
+SKAB trains on a run with other operating conditions than its tests, so no threshold
+calibrated on that train run can work there. The warning caught 108 of the 120 runs whose
+false-alarm rate exceeded 10%, and fired on 9 of the other 156. It is a tripwire, not a guarantee.
+VUS-PR and the other threshold-free metrics are not affected by this default.
 
 ## Profiles
 
@@ -51,7 +118,7 @@ including the policies that could bias results if left implicit.
 | `full` | complete matrix (adds access-restricted datasets when placed locally) | all detectors on all entities | GPU for Gen 3–5 |
 
 `open` extends `full` and only narrows the dataset list, so the model matrix, normalization and
-thresholds are identical (`tests/test_profiles.py` enforces that no restricted dataset can enter it).
+evaluation protocol are identical (`tests/test_profiles.py` enforces that no restricted dataset can enter it).
 
 ## Hyperparameter policy
 
@@ -115,6 +182,16 @@ run (`diag_epochs_run`).
   **shared-entity** mean over only the entities *every* model ran on. The
   generation chart likewise draws only entities covered by every generation,
   one point per (model, entity).
+- **Chance-adjusted VUS-PR** (`vus_pr_adj`, column `chance-adj.`): random scores do not get
+  VUS-PR 0. Their expected value is the mean of the buffered labels, so it grows with the
+  anomaly ratio and the buffer width (0.86 on MBA, where `sub_knn` also gets 0.86). The
+  adjusted value is `(VUS-PR − chance) / (1 − chance)`, computed per series before averaging:
+  0 is random, 1 is perfect, negative is worse than random. The baseline and the formula are
+  those of AutoVUS (Sylligardos et al., [arXiv:2611.30385](https://arxiv.org/abs/2611.30385)),
+  applied to our fixed buffer instead of their adaptive one. VUS-PR stays the primary metric;
+  the adjusted column shows how much of a mean is luck. Read its macro mean with care: where
+  chance is high the scale is stretched, so the single MBA series (chance 0.86) moves it a lot.
+- **UCR variants count once** ([rule 2](#counting-once)).
 - Data variants without a channel key (e.g. `synthetic` with different
   `n_dims`) are separate entities, suffixed with their data hash.
 - Results are deduplicated by experiment identity
@@ -154,14 +231,23 @@ silently replaced, and no data of unclear terms is used:
    a standalone NAB series share one group). The primary ordering is the mean VUS-PR over
    groups, each group weighing the same however many entities it has; a pooled entity mean
    would be set by whichever source has the most series (UCR 250, NAB 52, SMAP 54, ...). After
-   steps 0–1 there are **485 entities in 9 groups** (UCR, SMD, NAB, SMAP, MSL, MGAB, SKAB, PSM, MBA);
+   steps 0–1 there are **485 series in 9 groups** (UCR, SMD, NAB, SMAP, MSL, MGAB, SKAB, PSM, MBA);
    PSM and MBA are one series each, so the bootstrap intervals matter.
+   *Since v0.4*, UCR copies of one recording are first averaged into one unit. 200 of the 250
+   archive series are an original or its distorted/noisy copy with the same training length and
+   the same labelled anomaly, which leaves 142 independent units (`tsad_forge/data/ucr_families.json`,
+   built from the file names by `scripts/make_ucr_families.py`) and **377 units** overall.
+   Counting all 250 separately overstates the evidence behind pooled means, normalized ranks,
+   bootstrap intervals and the Friedman test. `tsad-forge viz --no-variant-families` restores the
+   old counting. The grouping is a lower bound: recordings of one subject with different
+   anomalies stay separate.
 3. **Show how much the ranking depends on 0–2.** The rank-robustness table lists pooled,
    macro and normalized-rank positions, the range of the macro rank when each source is left
-   out, and a stratified bootstrap interval. In the Gen0–2 snapshot the pooled and macro
-   orderings differ (e.g. `ewma` is 6th pooled and 2nd macro; `stl_residual` 3rd pooled and
-   8th macro), so a bare rank without its aggregation is not reported. `sub_knn` is 1st under
-   every aggregation and every leave-one-out.
+   out, a stratified bootstrap interval, and the rank after chance adjustment. In the Gen0–2
+   snapshot the orderings differ (e.g. `stl_residual` is 4th pooled, 8th macro and 3rd
+   chance-adjusted; `matrix_profile` is 2nd pooled, 5th macro and 14th chance-adjusted), so a
+   bare rank without its aggregation is not reported. `sub_knn` is 1st under every aggregation
+   and every leave-one-out.
 4. **TSB-AD stays a separate track, as a license-verified subset.** The TSB-AD-U/M series of
    verified sources (no deduplication) are reported per variant. This is a small subset of the
    archive, so it is **not** comparable with the TSB-AD paper's numbers.
@@ -175,7 +261,9 @@ past, then the state is updated — unlike batch models, which score the test
 set after seeing all of it. The two families appear in the same tables, but
 this asymmetry favors batch models; read online rows as a harder setting.
 `mean_detection_delay` (steps from event start to first alarm; missed events
-are charged the full event length) is reported for threshold-based runs.
+are charged the full event length) is reported for threshold-based runs. Under `center` or
+`max` alignment a window's score reaches points before the window has ended, so that delay is
+not achievable online; run with `--score-alignment end` when delay matters.
 
 ## Label sensitivity {#label-sensitivity}
 

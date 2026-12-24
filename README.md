@@ -26,12 +26,14 @@ Detectors from 1930s control charts to 2020s foundation models, one evaluation p
 
 ## What the numbers say so far
 
-![VUS-PR by detector, Gen 0–2, 485 entities](docs/assets/readme_leaderboard.png)
+![VUS-PR by detector, Gen 0–2, 485 series in 377 independent units](docs/assets/readme_leaderboard.png)
 
 VUS-PR (macro mean over 9 source datasets; deterministic detectors use 1 seed, IForest 3). **Read this with its limits:**
 
 - **Gen 0–2 only.** Deep-learning, state-space and foundation models are implemented and smoke-tested, but their full-profile run is waiting for a CUDA machine. This chart cannot say whether newer generations beat older ones.
-- **Simple detectors lead here.** Sub-KNN (Gen 2, 0.42) is first under every aggregation and when any one dataset is left out; EWMA, Sub-PCA, Matrix Profile and KNN follow with overlapping bootstrap rank intervals. The rank of most others depends on how results are aggregated (pooled, macro, per-entity rank): e.g. EWMA is 6th pooled but 2nd macro. The [rank-robustness table](https://denny-hwang.github.io/TSAD-Forge/leaderboard/full/) shows this instead of hiding it.
+- **Simple detectors lead here.** Sub-KNN (Gen 2, 0.41) is first under every aggregation and when any one dataset is left out; EWMA, Sub-PCA, KNN and Matrix Profile follow with overlapping bootstrap rank intervals. The rank of most others depends on how results are aggregated: e.g. Matrix Profile is 2nd pooled, 5th macro and 14th once the share that random scores would get is removed. The [rank-robustness table](https://denny-hwang.github.io/TSAD-Forge/leaderboard/full/) shows this instead of hiding it.
+- **Random scores already get 0.21.** The `chance-adj.` column rescales each series so that random is 0 and perfect is 1; Sub-KNN keeps 0.24 on that scale.
+- **These runs predate the v0.4 evaluation defaults.** They place window scores with the v0.3 rule, which differs between detectors ([methodology](docs/methodology.md#score-alignment)); `--protocol v0.3` reproduces them, except `hbos`, which v0.4 corrects.
 - **Rankings are not point-adjusted.** Point-adjusted F1 inflates scores until random output looks state-of-the-art (Kim et al., AAAI 2022); here it exists only behind `--legacy-pa`, with a warning.
 
 ## Quickstart
@@ -61,8 +63,8 @@ Apple Silicon: use `uv venv --python 3.11 .venv && uv pip install -e ".[dev,dl]"
 
 ## How an experiment runs
 
-1. **Data**: `tsad-forge download <dataset>` fetches public data with a pinned SHA-256 manifest. Datasets are never committed; access-restricted ones (SWaT, WADI, Yahoo S5) ship an application guide and a loader only.
-2. **Detector**: every model implements `fit(train)` and `score(test)` and returns a continuous anomaly score. Thresholding is a separate step (SPOT/DSPOT, conformal, quantile).
+1. **Data**: `tsad-forge download <dataset>` fetches public data and records a SHA-256 manifest; eight sources are checked against pinned values, UCR and SMAP/MSL have none yet. Datasets are never committed; access-restricted ones (SWaT, WADI, Yahoo S5) ship an application guide and a loader only.
+2. **Detector**: every model implements `fit(train)` and `score(test)` and returns a continuous anomaly score. Thresholding is a separate step (conformal by default, SPOT/DSPOT, quantile).
 3. **Run**: a config fixes seeds and hyperparameters; each run records a `config_hash`, the commit, runtime and memory, and stores the raw scores so metrics can be recomputed.
 4. **Evaluate**: primary metric VUS-PR; also VUS-ROC, AUC-PR/ROC, affiliation-F1, range-F1, event-F1 and standard F1. Metric implementations are checked against the TSB-AD reference.
 5. **Read**: the leaderboard states its aggregation, shows a bootstrap interval and rank spread, and keeps TSB-AD as a separate protocol track.

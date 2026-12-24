@@ -17,4 +17,8 @@
 - Because of that single-anomaly convention, event-level metrics behave almost
   binarily on this archive. Keep that in mind when reading VUS-PR.
 - Files with DISTORTED/NOISE prefixes are variants of the same underlying series —
-  the 250 series are not fully independent.
+  the 250 series are not independent. 200 of them belong to 92 families that share the
+  recording, the training length and the labelled anomaly, which leaves 142 independent
+  units. The leaderboard averages each family into one unit
+  ([methodology](../methodology.md#counting-once)).
+- **No pinned checksum yet**: the download is not verified against a known archive revision.

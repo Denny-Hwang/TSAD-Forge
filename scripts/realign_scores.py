@@ -12,7 +12,10 @@ undone. It is therefore exact under ``max`` (its v0.3 rule) and missing under ``
     python scripts/realign_scores.py --results-dir <unpacked snapshot> --align max \\
         --overlap-file benchmarks/dataset_overlap.json --out realigned_max.parquet --jobs 4
 
-``--shard i/n`` splits the work so that several processes can share it.
+    python scripts/realign_scores.py --summarize realigned_center.parquet realigned_max.parquet \\
+        --json benchmarks/score_alignment.json
+
+Takes about 15 minutes per alignment on 2 cores; ``--shard i/n`` splits the work.
 """
 
 from __future__ import annotations
@@ -31,7 +34,13 @@ from tsad_forge.evaluation.metrics import vus
 from tsad_forge.models._window import window_scores_to_points
 from tsad_forge.models.ensemble import _MEMBERS
 from tsad_forge.models.registry import get_model_class
-from tsad_forge.runner.aggregation import drop_duplicated_entities, load_entity_filter
+from tsad_forge.runner.aggregation import (
+    drop_duplicated_entities,
+    group_of_entity,
+    load_entity_filter,
+    merge_variant_families,
+)
+from tsad_forge.runner.results import add_entity_column
 
 
 def _window(model: str, params: dict) -> int | None:
@@ -93,15 +102,59 @@ def rescore_entity(runs: list[dict], scores_dir: Path, align: str) -> list[dict]
     return rows
 
 
+def summarize(files: list[Path]) -> dict:
+    """Mean VUS-PR per model (macro over sources, pooled over units, UCR only) per alignment."""
+
+    def means(df: pd.DataFrame, col: str) -> dict:
+        df = add_entity_column(df.assign(data_hash=df["dataset"] + df["channel"]))
+        pivot = merge_variant_families(df).pivot_table(index="model", columns="entity", values=col)
+        groups = [group_of_entity(c) for c in pivot.columns]
+        by_source = pivot.T.groupby(groups).mean().T
+        cols = {
+            "macro": by_source.mean(axis=1),
+            "pooled": pivot.mean(axis=1),
+            "ucr": by_source.get("ucr"),
+        }
+        return {
+            k: {str(m): round(float(x), 4) for m, x in v.sort_values(ascending=False).items()}
+            for k, v in cols.items()
+            if v is not None
+        }
+
+    frames = [pd.read_parquet(f) for f in files]
+    out = {"v0.3": means(frames[0], "vus_pr_stored")}
+    for df in frames:
+        done = df.groupby("model")["vus_pr"].transform(lambda s: s.notna().all())
+        out[str(df["align"].iloc[0])] = means(df[done], "vus_pr")
+    return out
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    p.add_argument("--results-dir", type=Path, required=True)
-    p.add_argument("--align", choices=["end", "center", "max"], required=True)
+    p.add_argument("--summarize", type=Path, nargs="+", help="outputs of earlier runs")
+    p.add_argument("--json", type=Path, default=Path("benchmarks/score_alignment.json"))
+    p.add_argument("--results-dir", type=Path)
+    p.add_argument("--align", choices=["end", "center", "max"])
     p.add_argument("--overlap-file", default=None)
-    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--out", type=Path)
     p.add_argument("--jobs", type=int, default=1)
     p.add_argument("--shard", default="0/1", help="i/n: only every n-th series, starting at i")
     args = p.parse_args()
+
+    if args.summarize:
+        payload = {
+            "description": "VUS-PR of the published Gen0-2 snapshot after placing the stored "
+            "window scores with one rule for every detector (scripts/realign_scores.py). v0.3 = "
+            "as published: end, but max for matrix_profile, which cannot be recomputed under "
+            "center from stored scores. hbos is model version 1.",
+            "snapshot": "results-full-cpu-20261124",
+            "vus_pr": summarize(args.summarize),
+        }
+        args.json.write_text(json.dumps(payload, indent=2) + "\n")
+        print(f"summary -> {args.json}")
+        return
+    if not (args.results_dir and args.align and args.out):
+        p.error("--results-dir, --align and --out are required")
 
     with open(args.results_dir / "runs.jsonl") as f:
         runs = [json.loads(line) for line in f]

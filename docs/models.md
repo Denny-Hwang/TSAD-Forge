@@ -22,12 +22,12 @@ Rows marked **simplified** measure *this repository's* simplified reimplementati
 | `online_cusum` | gen1 | Online CUSUM (prequential, Welford statistics) | Page, Biometrika 1954 | reference | — | streaming protocol (score then update); experimental track |
 | `online_ewma` | gen1 | Online EWMA (prequential) | Roberts, Technometrics 1959 | reference | — | streaming protocol (score then update); experimental track |
 | `pca_t2spe` | gen1 | PCA T² + SPE (Q statistic) | Jackson & Mudholkar, Technometrics 1979 | reference | — | — |
-| `poly` | gen1 | Local polynomial one-step residual | TSB-UAD POLY baseline (Paparrizos et al., VLDB 2022) | simplified | — | simplified sliding-window polynomial fit |
+| `poly` | gen1 | Local polynomial one-step residual | TSB-UAD POLY baseline (Paparrizos et al., VLDB 2022) | simplified | — | causal one-step extrapolation from a 20-point window; the TSB-UAD/TSB-AD POLY fits a neighborhood of about ten windows on both sides of each window, so its much higher published scores do not apply to this row |
 | `sesd` | gen1 | S-H-ESD-style seasonal hybrid ESD | Hochenbaum, Vallis & Kejariwal, 2017 ([arXiv](https://arxiv.org/abs/1704.07706)) | paper | [repo](https://github.com/twitter/AnomalyDetection) (GPL-3.0 — not used) | the continuous robust statistic |x - median| / MAD is the score; the ESD decision is left to the thresholding module |
 | `stl_residual` | gen1 | STL decomposition residual | Cleveland et al., J. Official Statistics 1990 | library | [repo](https://github.com/statsmodels/statsmodels) (BSD-3-Clause) | period estimated automatically; channel-wise |z| of residuals, max-aggregated |
 | `sub_pca` | gen1 | Subsequence PCA reconstruction | TSB-AD baseline (Liu & Paparrizos, NeurIPS 2024) | reference | — | — |
 | `zscore` | gen1 | Per-channel |z| maximum | TSAD-Forge | baseline | — | — |
-| `hbos` | gen2 | Histogram-Based Outlier Score | Goldstein & Dengel, KI 2012 | reference | — | — |
+| `hbos` | gen2 | Histogram-Based Outlier Score | Goldstein & Dengel, KI 2012 | reference | — | version 2 (v0.4) fixes out-of-range and bin-edge lookups; results published before v0.4 use version 1 |
 | `iforest` | gen2 | Isolation Forest | Liu et al., ICDM 2008 | library | [repo](https://github.com/scikit-learn/scikit-learn) (BSD-3-Clause) | — |
 | `knn` | gen2 | k-NN distance | Ramaswamy et al., SIGMOD 2000 | library | [repo](https://github.com/scikit-learn/scikit-learn) (BSD-3-Clause) | — |
 | `lof` | gen2 | Local Outlier Factor (novelty mode) | Breunig et al., SIGMOD 2000 | library | [repo](https://github.com/scikit-learn/scikit-learn) (BSD-3-Clause) | — |

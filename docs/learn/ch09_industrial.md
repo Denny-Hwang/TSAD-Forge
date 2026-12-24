@@ -22,8 +22,8 @@ statistically anomalous, but not faults. Mitigations:
 
 ## Sparse labels, irregular sampling, cold start
 
-- **Sparse labels**: select models with threshold-free metrics (VUS), guarantee the
-  false-alarm rate with conformal thresholds
+- **Sparse labels**: select models with threshold-free metrics (VUS), then set the
+  threshold with conformal calibration on normal data *from the same operating condition*
 - **Irregular sampling**: breaks the SSM Δ-discretization assumption (ch06) —
   resample, or add the interval as a feature. Matrix Profile also assumes uniform
   sampling.
@@ -40,12 +40,22 @@ tsad-forge run --model sub_pca --data my_sensor.csv
 
 # with a label column, the full metric suite is computed
 tsad-forge run --model iforest --data my_labeled.csv --seed 0
+
+# another target false-alarm rate, or an EVT threshold
+tsad-forge run --model sub_pca --data my_sensor.csv --threshold-alpha 0.001
+tsad-forge run --model sub_pca --data my_sensor.csv --threshold spot
+
+# online use: do not let a score depend on future points
+tsad-forge run --model sub_pca --data my_sensor.csv --score-alignment end
 ```
 
 CSV conventions: numeric columns = channels, optional `timestamp` column = ordering,
 optional `label` column = 0/1. Missing values are linearly interpolated. The span
 before the first anomaly becomes train (preserving the unsupervised assumption).
 
-**Recommended starting combo**: `sub_pca` + `conformal` — simple, fast, with a
-false-alarm guarantee. Only then consider deep models (the leaderboard is the
-evidence for this ordering).
+**Recommended starting combo**: `sub_pca` + `conformal` (the default threshold) — simple and
+fast. Its false-alarm target holds only while the machine runs as it did in the training
+span; with a 1% target the measured median was 3.6% on NAB and 100% on SKAB, where the
+operating condition changes ([ch08](ch08_thresholding.md)). If the run prints a
+`calibration-shift` warning, split by regime or recalibrate before you trust an alarm. Only
+then consider deep models (the leaderboard is the evidence for this ordering).

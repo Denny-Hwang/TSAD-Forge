@@ -11,8 +11,12 @@
 - **시드**: 결정적 모델은 1회, 확률적(딥러닝) 모델은 시드 3개로 실행하고 모든
   실행을 개별 저장한다 (시드 평균은 집계 시점에만 계산).
 - **임계값은 모델과 분리**: 연속 점수는 모델이, 결정은 `thresholding` 모듈이
-  담당한다 (기본 quantile; SPOT/DSPOT, conformal 제공). threshold-free 지표
-  (주지표 VUS-PR)를 항상 병행 보고한다.
+  담당한다 (기본 conformal; SPOT/DSPOT, quantile 제공 — [아래](#threshold-default) 참조).
+  threshold-free 지표(주지표 VUS-PR)를 항상 병행 보고한다.
+- **모든 윈도우 탐지기에 같은 점수 정렬** (`score_alignment`, 기본 `center`) —
+  [아래](#score-alignment) 참조.
+- **프로토콜 버전**: 위 두 기본값을 `--protocol v0.4`(기본)와 `--protocol v0.3`(지금까지
+  공개된 모든 결과의 설정)으로 묶었다. `tsad-forge run`과 `benchmarks/run_all.py` 모두에서 쓴다.
 - **스코어 원본 저장** (`benchmarks/results/scores/*.npz`) — 모델 재실행 없이
   모든 지표를 재계산할 수 있다.
 - **정규화 옵션** (`normalize_params`): `std_floor`는 train 표준편차의 하한,
@@ -34,7 +38,67 @@
   대체하지 않는다. CPU와 CUDA는 모델 이름이 같으므로 더 최신의 CUDA 실행이 이전
   CPU 실행을 대체하는 규칙은 그대로다.
   각 실행 JSON에는 환경 지문(Python/라이브러리 버전, CUDA, GPU 이름 — 호스트
-  식별 정보 없음)과 `git_dirty`도 기록된다.
+  식별 정보 없음)과 `git_dirty`도 기록된다. `git_dirty: true`인 실행은 정확한 코드 상태를
+  특정할 수 없다: 커밋된 lite 실행 1,806건 중 1,328건이 dirty이고 478건은 이 항목이 생기기
+  전의 결과다. 이제 `run_all.py`는 커밋하지 않은 변경이 있으면 시작 전에 경고한다.
+
+### 점수 정렬 {#score-alignment}
+
+윈도우 탐지기는 `w`개 지점을 묶어 점수를 내지만, 지표에는 지점마다 점수가 하나씩 필요하다.
+윈도우 점수를 어디에 두느냐에 따라 VUS-PR이 리더보드의 이웃 순위 간격보다 크게 바뀐다. 그래서
+정렬은 탐지기가 아니라 프로토콜의 일부다 (`tsad_forge/models/_window.py`):
+
+| `score_alignment` | 윈도우 점수를 두는 곳 | 미래 참조 | 비고 |
+|---|---|---|---|
+| `center` (기본) | 가운데 지점 | 약 `w/2`개 | TSB-AD가 PCA, KNN, IForest, HBOS에 쓰는 패딩 |
+| `end` | 마지막 지점 | 없음 | 온라인 운영과 `mean_detection_delay` 해석에는 이것을 쓴다 |
+| `max` | 윈도우가 덮는 모든 지점, 최댓값 유지 | `w − 1`개 | 모든 봉우리가 `w − 1`만큼 넓어진다 |
+| `native` | 탐지기별 v0.3 규칙: `matrix_profile`은 `max`, 나머지는 `end` | – | 규칙이 섞여 있다. 공개 결과 재현용 |
+
+적용 대상은 `sub_pca`, `sub_knn`, `lof`, `ocsvm`, `iforest`, `hbos`, `knn`(`window > 1`일 때만),
+`matrix_profile`, 윈도우 재구성 신경망, `ensemble_simple`의 멤버다. 지점별 탐지기와, 점수가
+정의상 윈도우의 마지막 지점에 속하는 모델(`lstm_ad`, `lstm_p`, `gdn`, `mtad_gat`의 예측 오차,
+`omni_anomaly`의 마지막 스텝 우도)에는 적용되지 않는다. 실제로 적용된 규칙은
+`score_alignment_used`로 기록된다.
+
+**얼마나 중요한가.** `scripts/realign_scores.py`로 공개된 Gen 0–2 스냅샷의 저장된 점수를 모든
+탐지기에 같은 규칙으로 다시 배치했다(시리즈 485개, 377개 단위, 탐지기 재실행 없음; 결과는
+`benchmarks/score_alignment.json`). VUS-PR, 시드 평균이다:
+
+| | 공개된 v0.3 | 모두 `center` | 모두 `max` |
+|---|---:|---:|---:|
+| `sub_knn`, macro (순위) | 0.411 (1) | 0.447 (1) | 0.477 (1) |
+| `sub_pca`, macro (순위) | 0.363 (3) | 0.398 (2) | 0.417 (2) |
+| `ewma`, macro (순위) | 0.374 (2) | 0.374 (3) | 0.374 (3) |
+| `matrix_profile`, macro (순위) | 0.360 (5) | 복원 불가 | 0.360 (6) |
+| `sub_knn`, UCR만 | 0.211 | 0.261 | 0.358 |
+| `matrix_profile`, UCR만 | 0.314 | 복원 불가 | 0.314 |
+
+macro 순서는 크게 바뀌지 않지만, UCR에서 `matrix_profile`이 앞선 것은 정렬 덕분이었다. 같은
+`max` 규칙을 쓰면 `sub_knn`이 앞선다. `matrix_profile`은 최댓값을 취한 뒤의 점수만 저장되어
+있어 `center` 값을 내려면 다시 실행해야 한다. `max`의 수치가 가장 높은 이유는 넓은 봉우리가
+VUS 버퍼와 잘 맞기 때문이다. 지표의 성질이지 `max`를 고를 근거는 아니다.
+
+### 기본 임계값 {#threshold-default}
+
+v0.3은 **test** 점수의 0.99 분위수를 썼다. 이 방식은 아무 일이 없어도 항상 1%를 이상으로
+표시한다: 깨끗한 잡음 7,000점에서 언제나 70점이다. 이제 기본값은 **train** 점수로 보정한
+split-conformal(`alpha = 0.01`)이다.
+
+오탐률 목표는 test의 정상 지점이 train 지점과 비슷한 점수를 받을 때만 성립한다. 그래서
+실행마다 `diag_calibration_shift`(test 점수 중앙값이 train 점수에서 놓이는 분위, 0.5 = 변화
+없음)를 기록하고 0.9를 넘으면 경고한다. NAB 58개와 SKAB 34개 시계열에서 `zscore`, `ewma`,
+`sub_pca`로 잰 결과다 (시드 0, 정상 지점의 오탐):
+
+| | 오탐률 중앙값 (목표 1%) | 경고가 뜬 실행 |
+|---|---:|---:|
+| NAB: `zscore` / `ewma` / `sub_pca` | 0.9% / 1.2% / 3.6% | 5% / 10% / 17% |
+| SKAB: `zscore` / `ewma` / `sub_pca` | 100% / 100% / 100% | 91% / 97% / 100% |
+
+SKAB는 test와 운전 조건이 다른 실행으로 학습하므로, 그 train으로 보정한 임계값은 어느 것도
+맞지 않는다. 경고는 오탐률이 10%를 넘은 120건 중 108건을 잡았고, 나머지 156건 중 9건에서
+잘못 울렸다. 이상 신호를 알려 줄 뿐 보장은 아니다. VUS-PR 등 threshold-free 지표는 이
+기본값의 영향을 받지 않는다.
 
 ## 프로파일
 
@@ -45,7 +109,7 @@
 | `open` | 접근 신청 없이 누구나 재현 가능한 전부 | `full` 모델 × 공개 다운로드 가능한 모든 데이터셋(SWaT / WADI / Yahoo S5 제외) | 공개 다운로드 |
 | `full` | 전체 매트릭스(접근 제한 데이터는 로컬에 있을 때만 추가) | 전 탐지기 × 전 엔티티 | Gen 3–5는 GPU |
 
-`open`은 `full`을 상속하고 데이터셋 목록만 좁히므로 모델 매트릭스·정규화·임계값이 같다
+`open`은 `full`을 상속하고 데이터셋 목록만 좁히므로 모델 매트릭스·정규화·평가 프로토콜이 같다
 (제한 데이터셋이 들어올 수 없음을 `tests/test_profiles.py`가 강제한다).
 
 ## 하이퍼파라미터 정책
@@ -102,6 +166,15 @@ window 32)이다 — 여기서 나온 DL 수치는 모델 능력을 과소평가
   재척도화 — 경쟁 모델 수가 다른 엔티티끼리 비교 가능)로 정렬하고, *모든* 모델이
   실행된 엔티티만으로 낸 **공통 엔티티 평균**을 함께 표시한다. 세대 차트도 모든
   세대가 커버한 엔티티만, (모델, 엔티티)당 한 점으로 그린다.
+- **우연 보정 VUS-PR** (`vus_pr_adj`, `chance-adj.` 열): 무작위 점수의 VUS-PR은 0이 아니다.
+  그 기댓값은 버퍼를 붙인 라벨의 평균이라 이상 비율과 버퍼 폭이 클수록 커진다(MBA에서 0.86이며
+  `sub_knn`도 0.86이다). 보정값은 `(VUS-PR − 우연) / (1 − 우연)`이고, 평균하기 전에 시계열마다
+  계산한다: 0은 무작위, 1은 완벽, 음수는 무작위보다 나쁨이다. 기준선과 식은 AutoVUS(Sylligardos
+  et al., [arXiv:2611.30385](https://arxiv.org/abs/2611.30385))의 것이며, 적응형 버퍼 대신
+  우리의 고정 버퍼에 적용했다. 주지표는 그대로 VUS-PR이고, 보정 열은 평균의 얼마가 우연인지
+  보여 준다. 다만 우연 수준이 높으면 척도가 늘어나므로, MBA 한 시리즈(우연 0.86)가 보정 macro
+  평균을 크게 움직인다는 점에 주의한다.
+- **UCR 변형은 한 번만 센다** ([규칙 2](#counting-once)).
 - 채널 키가 없는 데이터 변형(예: `n_dims`가 다른 `synthetic`)은 데이터 해시
   접미사를 붙여 별도 엔티티로 취급한다.
 - 결과는 실험 정체성 (model, dataset, channel, seed, data-hash) 기준으로
@@ -138,11 +211,18 @@ MIT-BIH 계열(SVDB, MITDB, LTDB)과 PSM의 TSB-AD 판은 우리 MBA/PSM 로더�
    NAB 시리즈는 한 그룹), 그룹 평균 VUS-PR의 평균으로 정렬한다. 그룹마다 엔티티 수와
    무관하게 같은 가중이다. 엔티티 pooled 평균은 시리즈가 가장 많은 원천(UCR 250개, SMAP 54개,
    NAB 52개 ...)이 정해 버린다. 0–1단계 후 **9개 그룹(UCR, SMD, NAB, SMAP, MSL, MGAB, SKAB,
-   PSM, MBA)에 엔티티 485개**가 남고, PSM과 MBA는 시리즈가 각각 1개라 bootstrap 구간이 중요하다.
+   PSM, MBA)에 시리즈 485개**가 남고, PSM과 MBA는 시리즈가 각각 1개라 bootstrap 구간이 중요하다.
+   *v0.4부터* 같은 기록의 UCR 사본은 먼저 하나로 평균한다. 아카이브 250개 중 200개가 원본이거나,
+   학습 길이와 라벨된 이상이 같은 왜곡·잡음 사본이다. 묶으면 독립 단위 142개
+   (`tsad_forge/data/ucr_families.json`, 파일명에서 `scripts/make_ucr_families.py`로 생성), 전체
+   **377개 단위**가 남는다. 250개를 따로 세면 pooled 평균, 정규화 순위, bootstrap 구간, Friedman
+   검정의 근거를 과장하게 된다. `tsad-forge viz --no-variant-families`로 예전 방식을 쓸 수 있다.
+   이 묶음은 하한이다: 같은 대상에서 이상이 다른 기록은 따로 둔다.
 3. **순위가 0–2에 얼마나 의존하는지 보여 준다.** 순위 견고성 표에 pooled / macro /
    정규화 순위의 위치, 원천 데이터셋을 하나씩 뺐을 때 macro 순위의 범위, 층화 bootstrap
-   구간을 싣는다. Gen0–2 스냅샷에서 pooled와 macro 순서가 다르다(예: `ewma`는 pooled 6위,
-   macro 2위, `stl_residual`은 pooled 3위, macro 8위). 그래서 집계 방식 없는 순위만 단독으로
+   구간, 우연 보정 후의 순위를 싣는다. Gen0–2 스냅샷에서 순서가 서로 다르다(예: `stl_residual`은
+   pooled 4위, macro 8위, 우연 보정 3위, `matrix_profile`은 pooled 2위, macro 5위, 우연 보정
+   14위). 그래서 집계 방식 없는 순위만 단독으로
    보고하지 않는다. `sub_knn`은 모든 집계 방식과 모든 하나 빼기에서 1위다.
 4. **TSB-AD는 라이선스 확인된 부분집합으로 별도 트랙에 둔다.** 확인된 원천의 TSB-AD-U/M
    시리즈(중복 제거 없음)를 변형별로 보고한다. 아카이브의 작은 부분집합이므로 TSB-AD
@@ -156,7 +236,9 @@ MIT-BIH 계열(SVDB, MITDB, LTDB)과 PSM의 TSB-AD 판은 우리 MBA/PSM 로더�
 상태를 갱신한다 — test 전체를 본 뒤 채점하는 배치 모델과 다르다. 같은 표에
 나타나지만 이 비대칭은 배치 모델에 유리하다; 온라인 행은 더 어려운 설정으로
 읽어야 한다. 임계값 기반 실행에는 `mean_detection_delay`(이벤트 시작 → 첫
-경보까지 steps; 미탐 이벤트는 이벤트 길이 전체를 부과)를 보고한다.
+경보까지 steps; 미탐 이벤트는 이벤트 길이 전체를 부과)를 보고한다. `center`나 `max`
+정렬에서는 윈도우가 끝나기 전의 지점에도 점수가 놓이므로 이 지연은 온라인에서 얻을 수 없는
+값이다. 지연이 중요하면 `--score-alignment end`로 실행한다.
 
 ## 라벨 민감도 {#label-sensitivity}
 
