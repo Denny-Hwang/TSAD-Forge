@@ -299,8 +299,19 @@ def build_leaderboard(
     summary.attrs["n_shared_entities"] = len(shared)
     summary.attrs["n_series"] = n_series
     summary.attrs["alignment_note"] = _alignment_note(df)
+    summary.attrs["run_origin"] = _run_origin(df)
     summary.attrs["legacy_protocol"] = bool((df["score_alignment"] == LEGACY_ALIGNMENT).all())
     return pivot.round(4), summary
+
+
+def _config_cell(cfg: str, link: str | None, example_run: str) -> str:
+    """Config hash, linked to the run JSON in the repo (``link=None``) or to a release page;
+    ``link=""`` means that the run files are not published, so there is nothing to link."""
+    code = f'<code style="font-size:0.72rem;">{cfg}</code>'
+    if link == "":
+        return code
+    href = link or f"{_RESULTS_BLOB_URL}/{example_run}.json"
+    return f'<a href="{href}" title="example run JSON (full config + metrics)">{code}</a>'
 
 
 def _summary_html(
@@ -357,9 +368,7 @@ def _summary_html(
             f'<td style="{_TD}text-align:right;">{r["norm_rank"]:.2f}</td>'
             f'<td style="{_TD}text-align:right;">{int(r["n_entities"])}</td>'
             f'<td style="{_TD}text-align:right;">{r["mean_runtime_s"]:.2f}</td>'
-            f'<td style="{_TD}"><a href="{config_link or _RESULTS_BLOB_URL + "/" + r["example_run"] + ".json"}" '
-            f'title="example run JSON (full config + metrics)">'
-            f'<code style="font-size:0.72rem;">{cfg}</code></a></td>'
+            f'<td style="{_TD}">{_config_cell(cfg, config_link, r["example_run"])}</td>'
             "</tr>"
         )
     return (
@@ -449,8 +458,22 @@ def _has_dl_rows(summary: pd.DataFrame) -> bool:
     return bool(gens & {"gen3", "gen4", "gen5"})
 
 
-FULL_SNAPSHOT_TAG = "results-full-cpu-20261124"
+# Release that holds the run files behind the full page, per protocol (None: not published yet)
+FULL_SNAPSHOT_TAGS: dict[str, str | None] = {
+    LEGACY_ALIGNMENT: "results-full-cpu-20261124",
+    "v0.4": None,
+}
 _RELEASE_URL = "https://github.com/Denny-Hwang/TSAD-Forge/releases/tag"
+
+
+def _run_origin(df: pd.DataFrame) -> str:
+    """Dates and commits of the runs, for a page whose run files are not published."""
+    days = sorted({str(t)[:10] for t in df["timestamp"].dropna()}) if "timestamp" in df else []
+    commits = (
+        sorted({str(c)[:7] for c in df["commit_hash"].dropna()}) if "commit_hash" in df else []
+    )
+    when = "" if not days else days[0] if len(days) == 1 else f"{days[0]} to {days[-1]}"
+    return ", ".join(x for x in (when, f"commit {', '.join(commits)}" if commits else "") if x)
 
 
 def _dataset_of(entity: str) -> str:
@@ -628,6 +651,7 @@ def leaderboard_markdown(
     n_series = summary.attrs["n_series"]
     legacy = summary.attrs["legacy_protocol"]
     proto = " --protocol v0.3" if legacy else ""
+    tag = FULL_SNAPSHOT_TAGS[LEGACY_ALIGNMENT if legacy else "v0.4"]
     hbos_note = (
         " `hbos` was corrected in v0.4 (model version 2), so a rerun changes its row."
         if legacy
@@ -676,9 +700,16 @@ def leaderboard_markdown(
             " source datasets (each source weighs the same, however many entities it has);"
             " pooled and rank-based aggregations are in the rank-robustness table."
         )
+        old_tag = FULL_SNAPSHOT_TAGS[LEGACY_ALIGNMENT]
+        source = (
+            f"Snapshot [`{tag}`]({_RELEASE_URL}/{tag}):"
+            if tag
+            else f"Protocol v0.4 runs ({summary.attrs['run_origin']}; run files not published as a"
+            f" snapshot yet, the v0.3 runs stay in [`{old_tag}`]({_RELEASE_URL}/{old_tag})):"
+        )
         head_note = [
             '!!! warning "Full profile — Gen0–2 on CPU only"',
-            f"    Snapshot [`{FULL_SNAPSHOT_TAG}`]({_RELEASE_URL}/{FULL_SNAPSHOT_TAG}):"
+            f"    {source}"
             f" the CPU part of `configs/full.yaml` (21 models, Gen0–2)."
             " **Gen3–5 (deep learning, SSM, foundation) are not part of this page** —"
             " they await the GPU run, so this page says nothing about whether newer"
@@ -693,7 +724,7 @@ def leaderboard_markdown(
             summary_view["adj"] = _macro_by_dataset(adj_pivot).reindex(summary_view.index)
             rb["rank_adj"] = summary_view["adj"].rank(ascending=False, method="min")
         summary_view = summary_view.sort_values("macro", ascending=False)
-        link = f"{_RELEASE_URL}/{FULL_SNAPSHOT_TAG}"
+        link = f"{_RELEASE_URL}/{tag}" if tag else ""
         summary_html = _summary_html(summary_view, metric, config_link=link, macro=True)
         pivot_html = (
             _pivot_html(_dataset_pivot(pivot))
@@ -720,9 +751,15 @@ def leaderboard_markdown(
         pivot_title = "## Model × dataset (mean over the dataset's entities)"
         repro = (
             f"Reproduce with `python benchmarks/run_all.py --profile configs/full.yaml{proto}"
-            " --models <Gen0–2 models>` or fetch the snapshot with `tsad-forge results fetch"
-            f" --base-url {_RELEASE_URL.replace('/tag', '/download')}/{FULL_SNAPSHOT_TAG}`"
-            f" — each row's config hash resolves to the run JSON inside the snapshot.{hbos_note}"
+            " --models <Gen0–2 models>`"
+            + (
+                " or fetch the snapshot with `tsad-forge results fetch"
+                f" --base-url {_RELEASE_URL.replace('/tag', '/download')}/{tag}`"
+                " — each row's config hash resolves to the run JSON inside the snapshot."
+                if tag
+                else ", which writes one JSON per run under the config hash shown in each row."
+            )
+            + hbos_note
         )
     else:
         head_note = [

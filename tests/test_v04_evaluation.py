@@ -30,7 +30,12 @@ from tsad_forge.runner.experiment import plan_experiment, resolve_config, run_ex
 from tsad_forge.runner.matrix import apply_protocol, load_profile
 from tsad_forge.runner.protocols import DEFAULT_PROTOCOL, PROTOCOLS, protocol_defaults
 from tsad_forge.runner.results import add_entity_column, load_all_results
-from tsad_forge.viz.leaderboard import adjusted_pivot, build_leaderboard, leaderboard_markdown
+from tsad_forge.viz.leaderboard import (
+    FULL_SNAPSHOT_TAGS,
+    adjusted_pivot,
+    build_leaderboard,
+    leaderboard_markdown,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 WINDOWED = ["sub_pca", "sub_knn", "lof", "ocsvm", "iforest", "hbos", "matrix_profile"]
@@ -455,3 +460,16 @@ def test_all_registered_models_accept_the_alignment_argument():
     for name in list_models():
         if get_model_class(name).native_alignment is not None:
             assert get_model(name, score_alignment="end").score_alignment == "end"
+
+
+def test_full_page_never_links_unpublished_runs(tmp_path):
+    """The full page names a release only when that release holds the runs it shows."""
+    for model in ("zscore", "sub_pca"):
+        _run(tmp_path, model)
+    committed = Path(__file__).parents[1] / "benchmarks" / "results"
+    for key, results_dir in (("v0.3", committed), ("v0.4", tmp_path)):
+        page = leaderboard_markdown(results_dir, profile="full")
+        tag = FULL_SNAPSHOT_TAGS[key]
+        assert ("results fetch" in page) == (tag is not None)
+        assert ("not published as a snapshot yet" in page) == (tag is None)
+        assert "/benchmarks/results/" not in page  # full runs are never in the repository
