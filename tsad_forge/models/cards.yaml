@@ -124,7 +124,8 @@ hbos:
   year: 2012
   implementation: own
   fidelity: reference
-  deviations: []
+  deviations:
+    - version 2 (v0.4) fixes out-of-range and bin-edge lookups; results published before v0.4 use version 1
 
 hotelling_t2:
   title: Hotelling T²
@@ -305,7 +306,7 @@ poly:
   implementation: own
   fidelity: simplified
   deviations:
-    - simplified sliding-window polynomial fit
+    - causal one-step extrapolation from a 20-point window; the TSB-UAD/TSB-AD POLY fits a neighborhood of about ten windows on both sides of each window, so its much higher published scores do not apply to this row
 
 sesd:
   title: S-H-ESD-style seasonal hybrid ESD

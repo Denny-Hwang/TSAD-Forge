@@ -170,7 +170,7 @@ def _ensure_builtin() -> None:
             name="skab",
             loader=load_skab,
             source_url="https://github.com/waico/SKAB",
-            license="repo AGPL — 데이터 파일만 사용, 코드 미사용",
+            license="repo GPL-3.0 — 데이터 파일만 사용, 코드 미사용",
             citation="Katser & Kozitsin, 2020",
         )
     )

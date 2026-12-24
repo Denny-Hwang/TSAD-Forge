@@ -32,6 +32,7 @@ from tsad_forge.runner.aggregation import (
     EntityFilter,
     drop_duplicated_entities,
     group_of_entity,
+    merge_variant_families,
 )
 from tsad_forge.runner.results import (
     add_entity_column,
@@ -105,13 +106,17 @@ def _short(label: str, limit: int = 26) -> str:
 
 
 def _metric_frame(
-    results_dir: str | Path, exclude: EntityFilter | set[tuple[str, str]] | None = None
+    results_dir: str | Path,
+    exclude: EntityFilter | set[tuple[str, str]] | None = None,
+    variant_families: bool = True,
 ) -> pd.DataFrame:
     df = load_all_results(results_dir)
     if df.empty:
         raise FileNotFoundError(f"no results under {results_dir}")
     df = drop_duplicated_entities(df, exclude)  # (dataset, channel) pairs counted elsewhere
     df = add_entity_column(df)
+    if variant_families:
+        df = merge_variant_families(df)
     df["entity"] = df["entity"].map(_short)
     return df
 
@@ -792,9 +797,10 @@ def generate_all(
     out_dir: str | Path = "docs/assets/charts",
     data_dir: str | Path = "data",
     exclude: EntityFilter | set[tuple[str, str]] | None = None,
+    variant_families: bool = True,
 ) -> list[Path]:
     out_dir = Path(out_dir)
-    df = _metric_frame(results_dir, exclude)
+    df = _metric_frame(results_dir, exclude, variant_families)
     paths = [
         generation_evolution(df, out_dir),
         leaderboard_table(df, out_dir),

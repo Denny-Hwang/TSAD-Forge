@@ -5,6 +5,7 @@ config(dict) 기반으로 동작하며 CLI(tsad_forge.cli)와 benchmarks/run_all
 
 from __future__ import annotations
 
+import inspect
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -22,13 +23,23 @@ from tsad_forge.evaluation.protocol import (
     set_seed,
     zscore_normalize,
 )
-from tsad_forge.evaluation.thresholding import NEEDS_CALIBRATION, apply_threshold
+from tsad_forge.evaluation.thresholding import (
+    NEEDS_CALIBRATION,
+    apply_threshold,
+    calibration_shift,
+    warn_if_shifted,
+)
+from tsad_forge.models._window import ALIGNMENTS, NATIVE_ALIGNMENT
+from tsad_forge.models.base import BaseDetector
 from tsad_forge.models.registry import get_model, get_model_class
 from tsad_forge.runner import results as res
 from tsad_forge.runner.environment import environment_fingerprint, resolve_device
 from tsad_forge.runner.measure import PeakRssSampler, cuda_peak_mb, reset_cuda_peak
+from tsad_forge.runner.protocols import protocol_defaults
 
-DEFAULT_CONFIG = {
+DEFAULT_CONFIG: dict = {
+    # score_alignment, threshold: 평가 프로토콜의 기본값 (runner/protocols.py)
+    **protocol_defaults(),
     "model": "dummy",
     # 결과에 기록될 모델 이름 (None = model). 같은 모델의 설정 변형(ablation 등)을
     # 리더보드·중복 제거에서 별도 행으로 다루기 위한 라벨이다.
@@ -40,7 +51,6 @@ DEFAULT_CONFIG = {
     "normalize": "zscore",
     # z-score 옵션: {std_floor: float, clip: float}. 빈 dict = 레거시 동작 (해시 불변)
     "normalize_params": {},
-    "threshold": {"method": "quantile", "q": 0.99},
     # VUS buffer 최대 폭. 정수(레거시 100) 또는 "auto"(시계열별 ACF 주기 — TSB-AD 관례)
     "sliding_window": 100,
     # 실행 장치: "auto" | "cpu" | "cuda" | "cuda:N" | "mps". torch 모델에만 의미가 있고,
@@ -58,11 +68,53 @@ def resolve_config(overrides: dict | None = None) -> dict:
         if v is None:
             continue
         existing = cfg.get(k)
-        if isinstance(v, dict) and isinstance(existing, dict):
+        if k == "threshold":
+            cfg[k] = _resolve_threshold(v, cfg[k])
+        elif isinstance(v, dict) and isinstance(existing, dict):
             existing.update(v)
         else:
             cfg[k] = v
     return cfg
+
+
+def _resolve_threshold(override: dict, default: dict) -> dict:
+    """임계값 설정은 방법이 같을 때만 기본값과 병합한다.
+
+    방법이 다르면 통째로 바꾼다 — 그러지 않으면 conformal의 alpha가 quantile 설정에 섞여
+    같은 실험의 해시가 달라진다.
+    """
+    method = override.get("method")
+    if method is None:
+        unknown = set(override) - set(default)
+        if unknown:
+            raise ValueError(
+                f"threshold setting {sorted(unknown)} needs a 'method' "
+                f"(the default method is '{default['method']}')"
+            )
+        method = default["method"]
+    return {**default, **override} if method == default["method"] else dict(override)
+
+
+def resolve_alignment(requested: str | None, model_cls: type[BaseDetector], params: dict) -> str:
+    """config의 score_alignment를 실험 정체성에 쓸 값으로 해석한다.
+
+    요청이 그 모델의 v0.3 동작과 같거나(또는 정렬이 결과에 영향이 없으면) "native"를
+    반환한다. 그래서 지점별 모델과 window=1 모델의 기존 결과는 해시가 바뀌지 않는다.
+    """
+    if "score_alignment" in params:
+        raise ValueError("set score_alignment at the config top level, not in model_params")
+    requested = requested or NATIVE_ALIGNMENT
+    if requested not in (*ALIGNMENTS, NATIVE_ALIGNMENT):
+        raise ValueError(
+            f"unknown score_alignment '{requested}' "
+            f"(expected one of {(*ALIGNMENTS, NATIVE_ALIGNMENT)})"
+        )
+    native = model_cls.native_alignment
+    if native is None or requested == native:
+        return NATIVE_ALIGNMENT
+    sig = inspect.signature(model_cls.__init__).parameters.get("window")
+    window = params.get("window", sig.default if sig is not None else None)
+    return NATIVE_ALIGNMENT if window == 1 else requested
 
 
 def load_data(cfg: dict) -> TSADDataset:
@@ -118,6 +170,14 @@ def plan_experiment(overrides: dict | None = None) -> RunPlan:
     cfg["device"] = resolve_device(cfg.get("device"), model_cls.uses_torch)
     # 구현 버전은 사용자가 고르는 값이 아니라 코드가 정한다 (재구현 시 결과 분리)
     cfg["model_version"] = int(model_cls.model_version)
+    cfg["score_alignment"] = resolve_alignment(
+        cfg.get("score_alignment"), model_cls, cfg.get("model_params") or {}
+    )
+    # 실제로 적용된 정렬 (해시에는 들어가지 않는 기록; 정렬이 없는 모델은 "pointwise")
+    native = cfg["score_alignment"] == NATIVE_ALIGNMENT
+    cfg["score_alignment_used"] = (
+        (model_cls.native_alignment or "pointwise") if native else cfg["score_alignment"]
+    )
     cfg_hash = res.experiment_hash(cfg)
     dataset_name = Path(str(cfg["data"])).stem if "." in str(cfg["data"]) else str(cfg["data"])
     dp = cfg.get("data_params", {})
@@ -163,6 +223,8 @@ def run_experiment(
     model_kwargs = dict(cfg.get("model_params", {}))
     if model_cls.accepts_device:
         model_kwargs.setdefault("device", cfg["device"])
+    if model_cls.native_alignment is not None:
+        model_kwargs["score_alignment"] = cfg["score_alignment"]
     model = get_model(cfg["model"], seed=cfg["seed"], **model_kwargs)
 
     # 계측 (measure.py): 타이머 구간 안에 프로파일러 없음, RSS는 스레드 샘플링,
@@ -185,7 +247,9 @@ def run_experiment(
     train_scores = None
     if method in NEEDS_CALIBRATION:
         # 보정용 train(정상) 점수 — 임계값 비용이므로 fit/score 런타임에 불포함
-        train_scores = model.score(train)
+        train_scores = check_scores(model.score(train), len(train))
+        shift = calibration_shift(train_scores, scores)
+        warn_if_shifted(shift, method)
     threshold, preds = apply_threshold(scores, method=method, train_scores=train_scores, **th_cfg)
 
     sliding_window = cfg.get("sliding_window", 100)
@@ -210,6 +274,9 @@ def run_experiment(
     # 지배하고 있다는 신호다 (normalize_params.std_floor로 완화).
     metrics["diag_test_input_absmax"] = float(np.abs(test).max()) if test.size else 0.0
     metrics["diag_vus_window"] = float(sliding_window)
+    if train_scores is not None:
+        # test 점수 중앙값의 train 분위 (0.5 = 같은 분포). 1에 가까우면 보정이 깨진 것이다
+        metrics["diag_calibration_shift"] = shift
 
     # 모델이 남긴 진단 지표 (예: 예측 기반 Gen5 어댑터의 fc_mase/fc_wql/fc_crps).
     # 탐지 지표와 나란히 저장해 "예측 잘함 == 탐지 잘함"인지 검증할 수 있게 한다

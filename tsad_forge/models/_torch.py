@@ -33,12 +33,12 @@ from __future__ import annotations
 import contextlib
 import copy
 import math
+from typing import Any
 
 import numpy as np
 import torch
 from torch.utils.data import DataLoader, TensorDataset
 
-from tsad_forge.models._window import window_scores_to_points
 from tsad_forge.models.base import BaseDetector
 
 _LR_SCHEDULES = (None, "cosine", "plateau")
@@ -105,6 +105,7 @@ class TorchDetector(BaseDetector):
 
     generation = "gen3"
     uses_torch = True
+    native_alignment: str | None = "end"
     #: runner가 해석한 실행 장치를 생성자 인자 `device`로 넘겨도 되는 모델
     accepts_device = True
     max_train_windows: int | None = 10000
@@ -131,7 +132,7 @@ class TorchDetector(BaseDetector):
         **params,
     ) -> None:
         # 레거시 기본값과 다른 학습 옵션만 params(get_config)에 남긴다
-        extra = {
+        extra: dict[str, Any] = {
             k: v
             for k, v, legacy in (
                 ("val_ratio", val_ratio, 0.0),
@@ -364,4 +365,4 @@ class TorchDetector(BaseDetector):
             scores.append(out.float().cpu().numpy())
         ws = np.concatenate(scores)
         w = len(X) - len(ws) + 1
-        return window_scores_to_points(ws.astype(np.float64), len(X), w)
+        return self._points(ws.astype(np.float64), len(X), w)

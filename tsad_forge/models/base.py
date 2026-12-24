@@ -15,6 +15,13 @@ from pathlib import Path
 
 import numpy as np
 
+from tsad_forge.models._window import (
+    ALIGNMENTS,
+    DEFAULT_ALIGNMENT,
+    NATIVE_ALIGNMENT,
+    window_scores_to_points,
+)
+
 
 class BaseDetector(ABC):
     """세대 공통 탐지기 인터페이스.
@@ -35,9 +42,14 @@ class BaseDetector(ABC):
     #: 기록하고 1이 아니면 config_hash에 넣어, 구버전 결과가 resume/집계에서 신버전과
     #: 같은 실험으로 취급되지 않게 한다.
     model_version: int = 1
+    #: 윈도우 전체를 요약한 점수를 내는 모델의 v0.3 정렬("end" | "max"). None이면 정렬이
+    #: 적용되지 않는다: 지점별 점수이거나, 점수가 정의상 윈도우의 마지막 지점에 속한다
+    #: (예측 오차, OmniAnomaly의 마지막 스텝 NLL 등). models/_window.py 참조.
+    native_alignment: str | None = None
 
-    def __init__(self, seed: int = 0, **params) -> None:
+    def __init__(self, seed: int = 0, score_alignment: str | None = None, **params) -> None:
         self.seed = seed
+        self.score_alignment = self._resolve_alignment(score_alignment)
         self.params = params
         self._fitted = False
 
@@ -51,6 +63,26 @@ class BaseDetector(ABC):
 
     # --- 공용 헬퍼 ---
 
+    @classmethod
+    def _resolve_alignment(cls, requested: str | None) -> str | None:
+        """요청한 정렬을 실제 정렬로 해석한다 (정렬이 적용되지 않는 모델은 항상 None)."""
+        if requested is not None and requested not in (*ALIGNMENTS, NATIVE_ALIGNMENT):
+            raise ValueError(
+                f"unknown score alignment '{requested}' "
+                f"(expected one of {(*ALIGNMENTS, NATIVE_ALIGNMENT)})"
+            )
+        if cls.native_alignment is None:
+            return None
+        if requested == NATIVE_ALIGNMENT:
+            return cls.native_alignment
+        return requested or DEFAULT_ALIGNMENT
+
+    def _points(self, window_scores: np.ndarray, T: int, window: int) -> np.ndarray:
+        """윈도우 점수 -> point 점수 (이 탐지기의 정렬 규칙 적용)."""
+        return window_scores_to_points(
+            window_scores, T, window, align=self.score_alignment or "end"
+        )
+
     @staticmethod
     def _as_2d(X: np.ndarray) -> np.ndarray:
         X = np.asarray(X, dtype=np.float64)
@@ -62,7 +94,8 @@ class BaseDetector(ABC):
 
     def get_config(self) -> dict:
         """재현용 설정 스냅샷 (results JSON에 기록)."""
-        return {"model": type(self).__name__, "seed": self.seed, **self.params}
+        align = {"score_alignment": self.score_alignment} if self.score_alignment else {}
+        return {"model": type(self).__name__, "seed": self.seed, **align, **self.params}
 
     # --- 영속화 (리뷰 P1: 학습 비용이 큰 모델의 "한 번 학습, 여러 번 스코어" 지원) ---
 

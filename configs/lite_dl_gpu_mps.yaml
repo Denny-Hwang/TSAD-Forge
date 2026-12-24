@@ -7,5 +7,6 @@
 # 결과는 공개 여부를 정하기 전까지 gitignore 대상 디렉터리에 쓴다.
 extends: lite_dl_gpu.yaml
 results_dir: benchmarks/results_mps
+protocol: v0.3 # same settings as the committed CPU rows this campaign is compared with
 defaults:
   device: mps

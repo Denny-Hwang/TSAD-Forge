@@ -46,7 +46,7 @@ def load_skab(experiment: str = "valve1/0", data_dir: str | Path | None = None) 
         meta={
             "name": f"skab/{experiment}",
             "source_url": "https://github.com/waico/SKAB",
-            "license": "AGPL-3.0 repo — 데이터 파일만 사용 (코드 미사용), 상세는 데이터셋 카드 참조",
+            "license": "GPL-3.0 repo — 데이터 파일만 사용 (코드 미사용), 상세는 데이터셋 카드 참조",
             "citation": "Katser & Kozitsin, Skoltech Anomaly Benchmark (SKAB), 2020",
             "sampling": "1 s",
         },

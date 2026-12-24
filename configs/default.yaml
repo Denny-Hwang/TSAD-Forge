@@ -6,6 +6,5 @@ data: synthetic
 data_params: {}
 seed: 0
 normalize: zscore
-threshold: { method: quantile, q: 0.99 }
 legacy_pa: false
 results_dir: benchmarks/results

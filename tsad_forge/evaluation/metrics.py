@@ -1,6 +1,7 @@
 """평가 지표 (CLAUDE.md §4) — 전부 자체 구현, TSB-AD 공식 구현과 수치 일치 테스트로 검증.
 
-주지표: VUS-PR (Paparrizos et al., VLDB 2022).
+주지표: VUS-PR (Paparrizos et al., VLDB 2022). 우연 수준을 뺀 vus_pr_adj를 함께 낸다
+(AutoVUS의 보정식을 고정 버퍼에 적용; Sylligardos et al., arXiv:2611.30385).
 보조: VUS-ROC, R-AUC-PR/ROC(단일 윈도우), AUC-PR/ROC, affiliation-F1, range-F1,
 event-F1, standard-F1. PA-F1은 `legacy_pa=True`일 때만 계산되며 경고가 붙는다
 (Kim et al., AAAI 2022: PA는 random score도 SOTA로 만든다).
@@ -164,6 +165,22 @@ def vus(
     return float(np.mean(aucs)), float(np.mean(aps))
 
 
+def vus_pr_chance(labels: np.ndarray, window_max: int = DEFAULT_SLIDING_WINDOW) -> float:
+    """무작위 점수의 VUS-PR 기댓값: 버퍼를 붙인 라벨의 평균을 버퍼 폭 0..window_max로 평균.
+
+    무작위 점수에서는 모든 임계값의 precision 기댓값이 라벨 질량의 비율과 같다
+    (Sylligardos et al., arXiv:2611.30385의 기준선을 고정 버퍼에 적용한 값). 모의실험 없이
+    라벨만으로 정해지며, 이상 비율과 버퍼 폭이 클수록 커진다.
+    """
+    labels = np.asarray(labels).astype(int)
+    return float(np.mean([_extend_labels(labels, w).mean() for w in range(window_max + 1)]))
+
+
+def chance_adjusted(value, chance):
+    """(value - chance) / (1 - chance): 0 = 무작위, 1 = 완벽, 음수 = 무작위보다 나쁨."""
+    return (value - chance) / (1.0 - chance)
+
+
 # --- 임계값 기반 지표 ---
 
 
@@ -293,7 +310,7 @@ def compute_metrics(
 ) -> dict[str, float]:
     """연속 이상 점수와 이진 라벨로 전체 지표를 계산한다.
 
-    threshold-free: vus_pr(주지표), vus_roc, auc_pr, auc_roc, best_f1(참고용).
+    threshold-free: vus_pr(주지표), vus_pr_adj(우연 보정), vus_roc, auc_pr, auc_roc, best_f1(참고용).
     threshold 지정 시: standard_f1, event_f1, range_f1, affiliation_f1.
     legacy_pa=True일 때만 pa_f1 (UserWarning 경고 필수).
     """
@@ -312,6 +329,10 @@ def compute_metrics(
         vus_roc_v, vus_pr_v = vus(scores, labels, window_max=window)
         out["vus_roc"] = vus_roc_v
         out["vus_pr"] = vus_pr_v  # 주지표
+        chance = vus_pr_chance(labels, window)
+        out["diag_vus_pr_chance"] = chance  # 라벨과 버퍼 폭만으로 정해지는 값 (모델과 무관)
+        if chance < 1.0:
+            out["vus_pr_adj"] = chance_adjusted(vus_pr_v, chance)
         out["best_f1"] = _best_f1(scores, labels)
 
     if threshold is not None:

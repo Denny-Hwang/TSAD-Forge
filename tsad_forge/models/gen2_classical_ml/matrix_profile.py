@@ -17,6 +17,7 @@ from tsad_forge.models.registry import register_model
 @register_model("matrix_profile")
 class MatrixProfileDetector(BaseDetector):
     generation = "gen2"
+    native_alignment = "max"  # v0.3은 discord 보존을 위해 이 모델만 최댓값을 썼다
 
     def __init__(self, seed: int = 0, window: int = 100, **params) -> None:
         super().__init__(seed=seed, window=window, **params)
@@ -34,19 +35,11 @@ class MatrixProfileDetector(BaseDetector):
         X = self._as_2d(X)
         T, D = X.shape
         m = min(self.window, max(T // 4, 4))
-        out = np.zeros(T)
+        best = np.zeros(T - m + 1)
         for d in range(D):
             x = np.ascontiguousarray(X[:, d], dtype=np.float64)
             if np.ptp(x) == 0:  # 상수 채널은 MP 정의 불가
                 continue
             mp = stumpy.stump(x, m=m)[:, 0].astype(np.float64)
-            mp = np.nan_to_num(mp, nan=0.0, posinf=0.0)
-            # 윈도우 점수 -> point: 각 지점을 포함하는 윈도우 중 최대 (discord 보존)
-            point = np.zeros(T)
-            for offset in range(m):
-                seg = mp[: T - m + 1]
-                point[offset : offset + len(seg)] = np.maximum(
-                    point[offset : offset + len(seg)], seg
-                )
-            out = np.maximum(out, point)
-        return out
+            best = np.maximum(best, np.nan_to_num(mp, nan=0.0, posinf=0.0))
+        return self._points(best, T, m)

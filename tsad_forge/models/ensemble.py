@@ -4,7 +4,8 @@ Motivation (our proposal, honestly framed): across TSB-AD and our own lite resul
 no single simple detector wins everywhere, but *different* simple detectors fail on
 *different* entities. Outlier-ensemble theory (Aggarwal & Sathe, 2017) says
 averaging normalized scores of diverse, weakly correlated detectors reduces variance
-without new hyperparameters. This model averages the *rank-transformed* scores of
+without new hyperparameters. In the published Gen0-2 snapshot it does not beat the mean of
+its own members (macro VUS-PR 0.320 vs 0.325), so read it as a reference row. This model averages the *rank-transformed* scores of
 four cheap members spanning three mechanisms:
 
 - sub_pca   (linear subspace reconstruction)
@@ -31,6 +32,7 @@ _MEMBERS = ("sub_pca", "sub_knn", "iforest", "spectral_residual")
 @register_model("ensemble_simple")
 class ForgeEnsemble(BaseDetector):
     generation = "gen0"
+    native_alignment = "end"  # 윈도우 멤버의 정렬로 전달된다
 
     def __init__(self, seed: int = 0, members: tuple[str, ...] = _MEMBERS, **params) -> None:
         super().__init__(seed=seed, members=list(members), **params)
@@ -38,7 +40,10 @@ class ForgeEnsemble(BaseDetector):
 
     def fit(self, X: np.ndarray) -> ForgeEnsemble:
         X = self._as_2d(X)
-        self.models_ = [get_model(name, seed=self.seed) for name in self.members]
+        self.models_ = [
+            get_model(name, seed=self.seed, score_alignment=self.score_alignment)
+            for name in self.members
+        ]
         for m in self.models_:
             m.fit(X)
         self._fitted = True

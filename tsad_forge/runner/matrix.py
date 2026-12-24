@@ -56,12 +56,22 @@ def load_profile(path: str | Path) -> dict:
     """프로파일 YAML 로드. `extends: <path>`로 다른 프로파일을 상속한다.
 
     상속 규칙: 자식의 최상위 키가 부모를 대체하되, `defaults`는 키 단위로 병합한다.
+    `protocol: v0.3`처럼 평가 프로토콜을 고정할 수 있다 (runner/protocols.py). 없으면
+    현재 기본 프로토콜을 쓴다.
     extends 경로는 이 파일 기준 상대 경로 또는 현재 디렉터리 기준 경로.
     """
     import yaml
 
     path = Path(path)
     profile = yaml.safe_load(path.read_text()) or {}
+    if "protocol" in profile:
+        from tsad_forge.runner.protocols import protocol_defaults
+
+        # 프로토콜 < 이 파일의 defaults (명시한 키가 이긴다)
+        profile["defaults"] = {
+            **protocol_defaults(profile.pop("protocol")),
+            **profile.get("defaults", {}),
+        }
     parent = profile.pop("extends", None)
     if parent is None:
         return profile
@@ -70,6 +80,15 @@ def load_profile(path: str | Path) -> dict:
     merged = {**base, **profile}
     merged["defaults"] = {**base.get("defaults", {}), **profile.get("defaults", {})}
     return merged
+
+
+def apply_protocol(profile: dict, name: str | None) -> dict:
+    """프로파일의 평가 프로토콜을 바꾼 사본을 반환한다 (`--protocol`; 프로파일 값보다 우선)."""
+    if name is None:
+        return profile
+    from tsad_forge.runner.protocols import protocol_defaults
+
+    return {**profile, "defaults": {**profile.get("defaults", {}), **protocol_defaults(name)}}
 
 
 def _apply_tuned(profile: dict, model_spec: dict) -> dict:

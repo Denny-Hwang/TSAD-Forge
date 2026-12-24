@@ -6,7 +6,6 @@ results_dir: benchmarks/results
 seeds: [0, 1, 2]
 defaults:
   normalize: zscore
-  threshold: { method: quantile, q: 0.99 }
   sliding_window: 100
 
 models:

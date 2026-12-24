@@ -22,13 +22,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from tsad_forge.runner.environment import git_state  # noqa: E402
 from tsad_forge.runner.matrix import (  # noqa: E402
+    apply_protocol,
     build_jobs,
     expand_combos,
     load_failures,
     load_profile,
     run_matrix,
 )
+from tsad_forge.runner.protocols import DEFAULT_PROTOCOL, PROTOCOLS  # noqa: E402
 
 __all__ = ["expand_combos", "main"]
 
@@ -56,10 +59,18 @@ def main(argv: list[str] | None = None) -> int:
     )
     p.add_argument("--timeout", type=float, default=None, help="per-run timeout in seconds")
     p.add_argument("--isolate", action="store_true", help="one process per run even with --jobs 1")
+    p.add_argument(
+        "--protocol",
+        choices=sorted(PROTOCOLS),
+        default=None,
+        help="evaluation defaults for score alignment and threshold "
+        f"(default: the profile's, else {DEFAULT_PROTOCOL}); v0.3 reproduces the published "
+        "snapshot's settings",
+    )
     p.add_argument("--dry-run", action="store_true", help="list the plan and exit")
     args = p.parse_args(argv)
 
-    profile = load_profile(args.profile)
+    profile = apply_protocol(load_profile(args.profile), args.protocol)
     results_dir = args.results_dir or profile.get("results_dir", "benchmarks/results")
     seeds = [int(s) for s in _csv(args.seeds)] if args.seeds else None
     jobs, empty = build_jobs(
@@ -80,6 +91,13 @@ def main(argv: list[str] | None = None) -> int:
         for (lane, s), n in sorted(status.items()):
             print(f"  {lane:<5} {s:<12} {n}")
         return 0
+
+    if git_state()["dirty"]:
+        print(
+            "WARNING: tracked files have uncommitted changes. Results will be recorded with "
+            "git_dirty=true and cannot be traced to a commit; commit first if you will publish them.",
+            file=sys.stderr,
+        )
 
     summary = run_matrix(
         jobs,

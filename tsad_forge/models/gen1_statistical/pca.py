@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from tsad_forge.models._window import embed_windows, window_scores_to_points
+from tsad_forge.models._window import embed_windows
 from tsad_forge.models.base import BaseDetector
 from tsad_forge.models.registry import register_model
 
@@ -91,6 +91,7 @@ class SubPCADetector(BaseDetector):
     """Sub-PCA: 슬라이딩 윈도우 부분수열의 PCA 재구성 오차 (TSB-AD 강력 baseline 계열)."""
 
     generation = "gen1"
+    native_alignment = "end"
 
     def __init__(self, seed: int = 0, window: int = 50, var_ratio: float = 0.9, **params):
         super().__init__(seed=seed, window=window, var_ratio=var_ratio, **params)
@@ -117,4 +118,4 @@ class SubPCADetector(BaseDetector):
         W = embed_windows(X, w) - self.mean_
         recon = (W @ self.components_.T) @ self.components_
         err = ((W - recon) ** 2).mean(axis=1)
-        return window_scores_to_points(err, len(X), w)
+        return self._points(err, len(X), w)

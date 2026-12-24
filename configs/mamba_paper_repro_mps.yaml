@@ -7,5 +7,6 @@
 # SWaT는 로컬 데이터가 없으면 no_data로 건너뛴다.
 extends: mamba_paper_repro.yaml
 results_dir: benchmarks/results_mps
+protocol: v0.3 # same settings as the committed CPU rows this campaign is compared with
 defaults:
   device: mps
