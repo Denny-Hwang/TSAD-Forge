@@ -1,0 +1,117 @@
+{
+ "series": 854,
+ "runs": 19640,
+ "rows": 1314915,
+ "models": [
+  "cusum",
+  "dummy",
+  "ensemble_simple",
+  "ewma",
+  "hbos",
+  "hotelling_t2",
+  "iforest",
+  "knn",
+  "lof",
+  "matrix_profile",
+  "ocsvm",
+  "online_cusum",
+  "online_ewma",
+  "pca_t2spe",
+  "poly",
+  "sesd",
+  "spectral_residual",
+  "stl_residual",
+  "sub_knn",
+  "sub_pca",
+  "zscore"
+ ],
+ "alignments_per_model": {
+  "cusum": [
+   "any"
+  ],
+  "dummy": [
+   "any"
+  ],
+  "ensemble_simple": [
+   "center",
+   "end",
+   "max",
+   "rebuilt"
+  ],
+  "ewma": [
+   "any"
+  ],
+  "hbos": [
+   "center",
+   "end",
+   "max"
+  ],
+  "hotelling_t2": [
+   "any"
+  ],
+  "iforest": [
+   "center",
+   "end",
+   "max"
+  ],
+  "knn": [
+   "any"
+  ],
+  "lof": [
+   "center",
+   "end",
+   "max"
+  ],
+  "matrix_profile": [
+   "center",
+   "end",
+   "max"
+  ],
+  "ocsvm": [
+   "center",
+   "end",
+   "max"
+  ],
+  "online_cusum": [
+   "any"
+  ],
+  "online_ewma": [
+   "any"
+  ],
+  "pca_t2spe": [
+   "any"
+  ],
+  "poly": [
+   "any"
+  ],
+  "sesd": [
+   "any"
+  ],
+  "spectral_residual": [
+   "any"
+  ],
+  "stl_residual": [
+   "any"
+  ],
+  "sub_knn": [
+   "center",
+   "end",
+   "max"
+  ],
+  "sub_pca": [
+   "center",
+   "end",
+   "max"
+  ],
+  "zscore": [
+   "any"
+  ]
+ },
+ "stored_values_checked": 19640,
+ "stored_max_diff": 8.881784197001252e-16,
+ "direct_checks": 32,
+ "direct_max_diff": 3.3306690738754696e-16,
+ "ensemble_rebuild_max_diff": 0.0,
+ "problems": [],
+ "seconds": 40
+}
