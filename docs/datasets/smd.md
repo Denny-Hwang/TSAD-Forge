@@ -14,6 +14,10 @@
 - **Event-length variance**: anomaly events range from a few steps to thousands of steps
   depending on the machine — reporting only machine averages is misleading. This
   repository stores per-machine results separately.
+- **A label that ends long before the event does** (`machine-3-10`): column 34 drops to 0 at test
+  minute 14,660 and stays there to the end (9,033 minutes), column 35 with it. The label at the
+  onset covers 18 minutes; apart from two later events the rest counts as normal, so a detector
+  that keeps flagging it is penalised ([check](https://github.com/Denny-Hwang/TSAD-Forge/blob/main/reports/frozen_stretches_20261224.md)).
 - **Near-constant channels**: some channels are almost constant — zero-variance handling
   is required during normalization (the loader handles this).
 - **Train cleanliness**: the claim that the train split is anomaly-free rests on the

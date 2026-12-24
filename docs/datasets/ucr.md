@@ -9,6 +9,14 @@
 - **Download**: `tsad-forge download ucr` (zip, ~250 MB)
 - **Loader**: `load_ucr(series=1)` or `load_ucr(series="001_UCR_Anomaly_...txt")`
 
+## Anomalies that are a flat stretch
+
+In series 153, 158, 169, 171, 172 and 248 the labelled anomaly contains the longest run of one
+repeated value in the test span, at least three times any other. In 189 a 92-sample flat run
+starts 4 samples after a 2-sample label. Counting how long a value repeats beats all 20 detectors
+on five of these seven, so a high score there shows sensitivity to flat runs rather than skill on
+subtle anomalies ([check](https://github.com/Denny-Hwang/TSAD-Forge/blob/main/reports/frozen_stretches_20261224.md); training spans not checked).
+
 ## Design intent and caveats
 
 - The archive was built as a critique of flawed benchmarks (trivial anomalies,

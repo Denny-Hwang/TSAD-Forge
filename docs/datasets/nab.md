@@ -21,6 +21,11 @@
   violation of the unsupervised assumption is recorded in the metadata.
 - **Window labels**: labels are wide windows rather than points, which makes
   point-level metrics lenient.
+- **Unlabelled gap in the tweet series**: all ten `realTweets` files read 0 from 2015-03-11 07:02
+  to 09:07, which looks like a collection outage. Only the AMZN labels cover it. Its effect on
+  VUS-PR is at most 0.003 ([check](https://github.com/Denny-Hwang/TSAD-Forge/blob/main/reports/frozen_stretches_20261224.md)).
+- **A flat stretch can be the anomaly**: `art_daily_flatmiddle` is flat by design. In
+  `rogue_agent_key_hold`, half of the values are 0, which may simply mean no typing.
 - Wu & Keogh (TKDE 2021) criticize NAB's label quality itself — interpret with care.
 
 ## Quick EDA (from local data)
