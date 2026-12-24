@@ -15,10 +15,14 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import yaml
 
 from tsad_forge.runner.protocols import DEFAULT_PROTOCOL, PROTOCOLS, protocol_defaults
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -118,6 +122,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     dt.add_argument(
         "--merge-gap", type=int, default=1, help="join alarms at most this many samples apart"
+    )
+    dt.add_argument(
+        "--train-sensitivity",
+        action="store_true",
+        help="repeat on halves and three quarters of the normal span; show which alarms hold",
+    )
+    dt.add_argument(
+        "--compare-train-end",
+        action="append",
+        default=[],
+        metavar="TIMESTAMP",
+        help="also repeat with training that ends here (repeatable; not later than --train-end)",
     )
     dt.add_argument("--seed", type=int, default=0)
     dt.add_argument("--out", type=Path, default=None, help="write segments to .csv or .json")
@@ -392,7 +408,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _detect(args: argparse.Namespace) -> int:
-    from tsad_forge.triage import detect
+    from tsad_forge.triage import SENSITIVITY_COLUMNS, detect
 
     if args.out and args.out.suffix.lower() not in {".csv", ".json"}:
         print(f"unsupported output type: {args.out.suffix} (use .csv or .json)", file=sys.stderr)
@@ -406,6 +422,8 @@ def _detect(args: argparse.Namespace) -> int:
         min_run=args.min_run,
         merge_gap=args.merge_gap,
         seed=args.seed,
+        train_sensitivity=args.train_sensitivity,
+        compare_train_ends=args.compare_train_end,
     )
     print(
         f"{summary['n_segments']} alarm segment(s), {summary['n_check_telemetry']} of them "
@@ -414,7 +432,10 @@ def _detect(args: argparse.Namespace) -> int:
     if summary["frozen_samples_without_alarm"]:
         print(f"{summary['frozen_samples_without_alarm']} frozen sample(s) raised no alarm")
     if len(segments):
-        print(segments.to_string(index=False))
+        shown = [c for c in segments.columns if c not in SENSITIVITY_COLUMNS]
+        print(segments[shown].to_string(index=False))
+    if "train_sensitivity" in summary:
+        _print_sensitivity(segments, summary["train_sensitivity"])
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         if args.out.suffix.lower() == ".json":
@@ -424,6 +445,34 @@ def _detect(args: argparse.Namespace) -> int:
             segments.to_csv(args.out, index=False)
         print(f"written to {args.out}")
     return 0
+
+
+def _print_sensitivity(segments: pd.DataFrame, sens: dict) -> None:
+    import pandas as pd  # 다른 명령의 시작 속도를 위해 여기서 import한다
+
+    counted, total = sens["n_windows_counted"], sens["n_windows"]
+    print(f"\nSame test span, {total} other train window(s) inside the normal span:")
+    columns = ["window", "n_train", "flagged_share", "counted", "alarms_held", "alarms_not_in_list"]
+    print(pd.DataFrame(sens["windows"])[columns].round(3).to_string(index=False))
+    if counted < total:
+        print("not counted: a window that flags most of the test span confirms nothing")
+    if segments.empty:
+        return
+    where = "start" if "start" in segments else "start_index"
+    table = segments[[where, "triage", "windows_held", "rank"]].assign(
+        rank_range=[f"{r.rank_min}-{r.rank_max}" for r in segments.itertuples()]
+    )
+    print("\n" + table.to_string(index=False))
+    if counted:
+        print(
+            f"{sens['n_segments_held_in_all']} of {len(segments)} alarm(s) hold in all "
+            f"{counted} counted window(s)"
+        )
+    if sens["n_pairs"]:
+        print(
+            f"{sens['n_pairs_reordered']} of {sens['n_pairs']} pair(s) of alarms change order "
+            "in at least one window"
+        )
 
 
 if __name__ == "__main__":

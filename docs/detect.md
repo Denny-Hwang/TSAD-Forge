@@ -34,6 +34,60 @@ A channel counts as normally moving when at least half of its steps in the train
 value. Status bits and setpoints are ignored for the frozen check, since they sit still in healthy
 operation too.
 
+## Does the list depend on the training span?
+
+The threshold and the scale of every channel come from the span you call normal. Another choice can
+drop an alarm or reorder the list, so check before you act on the order:
+
+```bash
+tsad-forge detect my_sensors.csv --train-end 2024-03-01 --train-sensitivity
+tsad-forge detect my_sensors.csv --train-end 2024-03-01 \
+    --compare-train-end 2024-02-01 --compare-train-end 2024-02-15
+```
+
+`--train-sensitivity` repeats the run on the first and last half and the first and last three
+quarters of the normal span. `--compare-train-end` (repeatable) trains from the start of the file to
+that date. The test span stays the same, and no window reaches past `--train-end`, so none of them
+trains on data it judges. To compare two dates, pass the later one as `--train-end`.
+
+This is the output for the synthetic pump in the [ch09](learn/ch09_industrial.md) notebook, after
+the usual segment table:
+
+```text
+Same test span, 4 other train window(s) inside the normal span:
+    window  n_train  flagged_share  counted  alarms_held  alarms_not_in_list
+first half      300          0.273     True            5                   3
+ last half      300          0.166     True            5                   0
+ first 3/4      450          0.173     True            4                   1
+  last 3/4      450          0.159     True            5                   0
+
+              start          triage  windows_held  rank rank_range
+2024-01-30 11:00:00    review_asset             3     4        4-5
+2024-02-11 17:00:00    review_asset             4     3        3-4
+2024-02-17 00:00:00    review_asset             4     5        2-5
+2024-02-22 02:00:00 check_telemetry             4     1        1-1
+2024-02-24 14:00:00    review_asset             4     2        2-3
+4 of 5 alarm(s) hold in all 4 counted window(s)
+3 of 10 pair(s) of alarms change order in at least one window
+```
+
+| Column | Meaning |
+|---|---|
+| `windows_held` | counted windows in which at least half of the samples that raised this alarm are flagged again |
+| `rank`, `rank_range` | place by `peak_score` in the list, and the best and worst place over all windows (`rank_min`, `rank_max` in the file output) |
+| `counted` | `False` if the window flags half of the test span or more; it would confirm almost any alarm |
+| `alarms_not_in_list` | alarms this window raises where the list has none |
+
+Here the third alarm, a hot pump, ranks last. It ranks second when training stops before a hot spell
+in the normal span. How urgent it is depends on whether that hot spell was normal, and only someone
+who knows the machine can say.
+
+- An alarm that holds everywhere does not hinge on the training span. It can still be harmless.
+- An alarm that drops out is not false. It is the one to look at after the others.
+- Several `alarms_not_in_list` in a window often mean that its data lack a condition the full span
+  covers.
+- With a detector that draws random numbers, such as `iforest`, part of the change is chance.
+
 ## What it does not tell you
 
 - `triage` is a routing hint, not a diagnosis. `review_asset` does not mean the machine is faulty;
@@ -45,5 +99,9 @@ operation too.
 - A segment is cut where the telemetry stops being live for at least `--min-run` samples, so a fault
   right after a frozen stretch gets its own row. Shorter dropouts stay inside the segment; read the
   fractions, not only the label.
+- A detector that averages over past samples, such as `ewma`, needs a few samples to calm down once
+  live readings return. A short `review_asset` row right after a frozen stretch can be this echo.
+- Window detectors such as `sub_pca` put a window's score at its center, the same default as
+  `tsad-forge run`. An alarm can therefore start up to half a window before the event.
 - If more than 20 % of the test span is flagged, the command warns that the training span probably
   does not cover the operating regime. Fix that first.

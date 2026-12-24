@@ -312,6 +312,93 @@ drifting = np.arange(3000)/300 + rng.normal(scale=0.5, size=3000)
 print("SPOT :", round(spot_threshold(drifting, q=1e-3), 2), "(mistakes the drift for anomaly)")
 print("DSPOT:", round(dspot_threshold(drifting, q=1e-3, depth=100), 2), "(tracks the final drift level)")
 """),
+        md("""
+## A high score is not always an equipment fault
+
+A synthetic pump, one sample per hour, no labels. After the normal span four things happen:
+
+| Hours | What really happens |
+|---|---|
+| 700-723 | a small flow dip |
+| 1000-1029 | **a real fault**: flow drops while the motor draws more current |
+| 1120-1149 | the pump runs hot |
+| 1250-1309 | **the data logger freezes** on one high-load reading and keeps repeating it |
+
+The normal span also holds one harmless hot spell (hours 438-485). It matters further down.
+"""),
+        code("""
+rng = np.random.default_rng(0)
+n = 1500
+flow = 20 + rng.normal(scale=0.5, size=n)
+current = 8 + rng.normal(scale=0.2, size=n)
+temperature = 40 + rng.normal(scale=0.5, size=n)
+temperature[438:486] += 6             # hot spell inside the normal span
+flow[700:724] -= 2                    # small dip
+temperature[840:888] += 5.5           # another harmless hot spell
+flow[1000:1030] -= 6                  # real fault
+current[1000:1030] += 1.5
+temperature[1120:1150] += 7           # runs hot
+flow[1250:1310] = 28.0                # frozen logger under high load
+current[1250:1310] = 11.0
+temperature[1250:1310] = 46.0
+pump = pd.DataFrame({"timestamp": pd.date_range("2024-01-01", periods=n, freq="h"),
+                     "flow": flow, "motor_current": current, "temperature": temperature})
+pump.to_csv("/tmp/pump.csv", index=False)
+"""),
+        code("""
+# Which stretches should someone look at? Everything before --train-end counts as normal.
+from tsad_forge.triage import detect
+segments, summary = detect("/tmp/pump.csv", train_end="2024-01-26")
+segments[["start", "end", "peak_score", "frozen_fraction", "triage", "top_channels"]].round(2)
+"""),
+        code("""
+colors = {"check_telemetry": "tab:orange", "review_asset": "tab:red"}
+fig, axes = plt.subplots(3, 1, figsize=(12, 6), sharex=True)
+for ax, name in zip(axes, ["flow", "motor_current", "temperature"]):
+    ax.plot(pump[name], lw=0.7)
+    ax.axvline(summary["n_train"], color="gray", ls="--")
+    ax.set_ylabel(name)
+    for row in segments.itertuples():
+        ax.axvspan(row.start_index, row.end_index + 1, color=colors[row.triage], alpha=0.3)
+axes[0].set_title("red: review_asset, orange: check_telemetry, dashed: end of the normal span")
+axes[-1].set_xlabel("hour")
+plt.show()
+"""),
+        code("""
+# The highest score belongs to the frozen logger, not to the real fault
+top = segments.loc[segments["peak_score"].idxmax()]
+fault = segments[(segments["start_index"] < 1030) & (segments["end_index"] >= 1000)].iloc[0]
+print(f"highest score {top['peak_score']:.1f}: {top['triage']}, {top['frozen_fraction']:.0%} frozen")
+print(f"real fault    {fault['peak_score']:.1f}: {fault['triage']}, {fault['frozen_fraction']:.0%} frozen")
+assert top["triage"] == "check_telemetry" and fault["triage"] == "review_asset"
+"""),
+        md("""
+Sending a crew to the highest score first would send them to a healthy pump. The score only says
+*unusual*; the repeated readings say *there is nothing here to judge the pump by*. Check the logger
+first. That does not clear the pump either, because nobody measured it during those hours.
+
+The short `review_asset` row right after the frozen stretch is an echo. `ewma` averages over past
+samples, so its score needs a few hours to come down once live readings return.
+"""),
+        md("""
+## Would the list change with other training data?
+
+The threshold and the scale of each channel come from the hours called normal. So repeat the run on
+other windows inside that span. The test hours stay the same, and no window trains on them.
+"""),
+        code("""
+_ = main(["detect", "/tmp/pump.csv", "--train-end", "2024-01-26", "--train-sensitivity"])
+"""),
+        md("""
+- The real fault and the frozen stretch hold in all windows (`windows_held`), so they do not hinge
+  on the choice of normal data.
+- The small dip drops out of one window. Look at it after the others.
+- The hot run ranks last here, but second in a window that never saw the hot spell (`rank_range`).
+  How urgent it looks depends on whether you call the hot spell normal, and the data can't settle
+  that. Ask someone who knows the pump.
+
+Try the date just before the hot spell: `--compare-train-end 2024-01-19`.
+"""),
     ],
     "ch10_reading_benchmarks": [
         md("# ch10 — How to read the benchmark\n\nOpen the results parquet directly."),
