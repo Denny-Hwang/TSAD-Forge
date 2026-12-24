@@ -15,6 +15,11 @@
   본 저장소는 NAB probationary 규약(앞 15%)을 train으로 쓰며, **train에 이상이 포함될 수
   있다** (contamination) — unsupervised 가정 위반 가능성을 meta에 기록.
 - **윈도우 라벨**: 라벨이 점이 아닌 넓은 윈도우 — point-level 지표가 관대해짐.
+- **트윗 시계열의 라벨 없는 공백**: `realTweets` 10개 파일이 모두 2015-03-11 07:02~09:07에
+  0이다. 수집 중단으로 보이며 라벨이 이 구간을 덮는 것은 AMZN뿐이다. VUS-PR에 주는 영향은 최대
+  0.003이다([점검](https://github.com/Denny-Hwang/TSAD-Forge/blob/main/reports/frozen_stretches_20261224.md)).
+- **멈춘 구간이 곧 이상일 수 있음**: `art_daily_flatmiddle`은 일부러 평평하게 만든 시계열이다.
+  `rogue_agent_key_hold`는 값의 절반이 0인데, 입력이 없던 시간일 수 있다.
 - Wu & Keogh (TKDE 2021)는 NAB 라벨 품질 자체를 비판 — 결과 해석 주의.
 
 ## 간단 EDA (로컬 데이터 기준)

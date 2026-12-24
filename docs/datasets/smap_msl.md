@@ -23,6 +23,10 @@
 - **Quasi-binary channels**: 24 of the 25 dimensions are one-hot-like command features.
   Almost all information lives in the single telemetry dimension — the benefit of
   multivariate models can be overestimated here.
+- **Labels on frozen telemetry**: in SMAP A-4, G-1, P-1 and S-1 every column stops changing for
+  73–152 samples inside the label. Wu & Keogh (TKDE 2021) showed for G-1 that similar freezes
+  elsewhere in the channel are unlabelled. A repeated-value rule finds A-4 and P-1 better than any
+  of the 20 detectors ([check](https://github.com/Denny-Hwang/TSAD-Forge/blob/main/reports/frozen_stretches_20261224.md)).
 - **Sparse labels**: 1–3 anomaly events per channel, so event-level metrics have
   high variance.
 - **History of PA inflation**: most prior state-of-the-art claims on this dataset were

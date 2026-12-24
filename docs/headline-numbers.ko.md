@@ -23,6 +23,16 @@ README와 리더보드 페이지에 나오는 모든 수치는 여기서 정의�
 | 지표 행 | 275,540 | 1행 = (run, 지표). 실험 수가 아니다. | `MANIFEST.json` → `counts.metric_rows` |
 | 학습 트랙 | **10**개 챕터 | `docs/learn/ch01`–`ch10`, 챕터마다 영어·한국어 페이지와 노트북 1개. | `docs/learn/`, `notebooks/` |
 
+## 재검토 중: 중복 369개와 시리즈 485개 {#under-review}
+
+485는 **상한**으로 읽는다. 369개를 찾은 중복 검색은 한 값이 수천 번 반복되는 신호에서 검색을
+포기했다. 485개에 남아 있는 TSB-AD 시리즈 28개 중 27개가 독립 엔티티의 사본으로 보인다. 9개는 값이
+같고, 15개는 길이·라벨·값이 바뀌는 시점이 같으며, 3개는 가능성이 높지만 확인하지 못했다. 검색은
+`scripts/check_dataset_overlap.py`에서 고쳤다. 전체 데이터로 다시 실행할 때까지
+`benchmarks/dataset_overlap.json`과 이 페이지의 수치는 바꾸지 않는다. 27개가 모두 확인되면 458개가
+남는다. macro VUS-PR 1·2위(`sub_knn`, `ewma`)는 그대로이고 3~10위의 순서가 바뀐다
+([자세히](https://github.com/Denny-Hwang/TSAD-Forge/blob/main/reports/frozen_stretches_20261224.md)).
+
 ## 일부러 대표 수치로 쓰지 않는 것
 
 - **독립 데이터셋 + TSB-AD 엔티티 합계.** 둘을 더하면 같은 시리즈를 두 번 센다(위의 485 참고).
