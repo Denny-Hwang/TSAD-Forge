@@ -30,7 +30,7 @@ class HBOSDetector(BaseDetector):
         self.dens_ = []
         for j in range(W.shape[1]):
             hist, edges = np.histogram(W[:, j], bins=self.n_bins)
-            dens = hist / max(hist.sum(), 1)
+            dens = hist / max(int(hist.sum()), 1)
             self.edges_.append(edges)
             self.dens_.append(np.maximum(dens, 1e-6))  # 미관측 구간 바닥값
         self._fitted = True
