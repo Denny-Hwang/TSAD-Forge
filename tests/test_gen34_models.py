@@ -1,11 +1,13 @@
 """Gen3-4 DL 모델 스모크 테스트 (M4 DoD) — 소형 config로 CPU에서 빠르게."""
 
 import numpy as np
+import pandas as pd
 import pytest
 
 pytest.importorskip("torch", reason="Gen3-4 모델은 torch 필요 (extras: dl)")
 
 from tsad_forge.models.registry import get_model, list_models  # noqa: E402
+from tsad_forge.triage import SENSITIVITY_COLUMNS, detect  # noqa: E402
 
 GEN3 = ["ae", "lstm_ad", "lstm_p", "vae_donut", "dagmm", "omni_anomaly", "usad"]
 GEN4 = ["gdn", "mtad_gat", "anomaly_transformer", "tranad", "dcdetector", "timesnet"]
@@ -38,6 +40,22 @@ def test_seed_reproducibility(name):
     s1 = get_model(name, seed=0, **SMALL).fit(TRAIN).score(TEST)
     s2 = get_model(name, seed=0, **SMALL).fit(TRAIN).score(TEST)
     np.testing.assert_allclose(s1, s2, rtol=1e-5, err_msg=name)
+
+
+@pytest.mark.parametrize("name", GEN3 + GEN4)
+def test_detect_train_sensitivity(name, tmp_path):
+    """`detect --train-sensitivity`가 학습 구간마다 torch 탐지기를 새로 학습하고, 다시 돌려도 같다."""
+    path = tmp_path / "x.csv"
+    columns = ["a", "b", "c"]
+    pd.DataFrame(np.vstack([TRAIN, TEST]), columns=columns).to_csv(path, index=False)
+    run = lambda: detect(  # noqa: E731
+        path, model=name, model_params=SMALL, train_ratio=300 / 450, train_sensitivity=True
+    )
+    (segments, summary), (again, _) = run(), run()
+    windows = summary["train_sensitivity"]["windows"]
+    assert [w["n_train"] for w in windows] == [150, 150, 225, 225]
+    assert set(SENSITIVITY_COLUMNS) <= set(segments.columns)
+    pd.testing.assert_frame_equal(segments, again, rtol=1e-4)
 
 
 def test_univariate_works():
