@@ -1,6 +1,8 @@
 """`detect`: alarm segments must say whether the telemetry can be trusted."""
 
+import importlib.util
 import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -343,3 +345,39 @@ def test_cli_says_when_no_window_can_confirm_an_alarm(tmp_path, capsys):
         assert main(["detect", str(path), "--train-ratio", "0.5", "--train-sensitivity"]) == 0
     text = capsys.readouterr().out
     assert "not counted" in text and "hold in all" not in text
+
+
+# --- scripts/detect_sensitivity.py (the table in docs/detect.md) ---
+
+
+def _script():
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location(
+        "detect_sensitivity", root / "scripts" / "detect_sensitivity.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return root, module
+
+
+def test_sensitivity_script_uses_the_notebook_data():
+    root, script = _script()
+    notebook = json.loads((root / "notebooks" / "ch09_industrial.ipynb").read_text())
+    cells = ["".join(c["source"]) for c in notebook["cells"] if c["cell_type"] == "code"]
+    (cell,) = [c for c in cells if "pump.to_csv" in c]
+    namespace = {"np": np, "pd": pd}
+    exec(cell.replace('pump.to_csv("/tmp/pump.csv", index=False)', ""), namespace)
+    pd.testing.assert_frame_equal(script.pump(), namespace["pump"])
+
+
+def test_sensitivity_script_separates_window_and_seed_changes(tmp_path):
+    _, script = _script()
+    path = tmp_path / "pump.csv"
+    script.pump().to_csv(path, index=False)
+    row = script.measure("ewma", path)
+    assert row["fault_listed"] and row["frozen_as_telemetry"]
+    assert row["windows"]["n_pairs_reordered"] > 0
+    # ewma draws no random numbers, so another seed changes nothing.
+    assert row["seeds"]["n_pairs_reordered"] == 0
+    assert row["seeds"]["n_segments_held_in_all"] == row["n_alarms"]
+    assert "`ewma` (gen1)" in script.table([row])

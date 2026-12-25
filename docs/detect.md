@@ -88,6 +88,51 @@ who knows the machine can say.
   covers.
 - With a detector that draws random numbers, such as `iforest`, part of the change is chance.
 
+### How far does each detector's list move?
+
+The pump data again, with every detector at its default settings. The seed columns repeat the full
+training span with four other random seeds, so what moves there is chance and not the choice of
+normal data.
+
+| Detector | Flagged | Alarms | Hold in all windows | Hold for all seeds | Pairs reordered: windows | Pairs reordered: seeds |
+|---|---|---|---|---|---|---|
+| `ewma` (gen1) | 15% | 5 | 4 / 5 | 5 / 5 | 3 / 10 | 0 / 10 |
+| `sub_pca` (gen1) | 62% | 29 | - | - | 191 / 406 | 0 / 406 |
+| `iforest` (gen2) | 13% | 8 | 1 / 8 | 4 / 8 | 11 / 28 | 5 / 28 |
+| `sub_knn` (gen2) | 28% | 6 | 6 / 6 | 6 / 6 | 1 / 15 | 0 / 15 |
+| `ae` (gen3) | 37% | 11 | 8 / 11 (of 3 runs) | 7 / 11 | 20 / 55 | 9 / 55 |
+| `dagmm` (gen3) | 4% | 9 | 0 / 9 | 0 / 9 | 28 / 36 | 22 / 36 |
+| `lstm_ad` (gen3) | 14% | 7 | 5 / 7 | 7 / 7 | 2 / 21 | 0 / 21 |
+| `lstm_p` (gen3) | 33% | 7 | 4 / 7 (of 3 runs) | 7 / 7 | 5 / 21 | 0 / 21 |
+| `omni_anomaly` (gen3) | 12% | 8 | 2 / 8 | 5 / 8 | 10 / 28 | 2 / 28 |
+| `usad` (gen3) | 24% | 7 | 4 / 7 | 7 / 7 | 2 / 21 | 0 / 21 |
+| `vae_donut` (gen3) | 33% | 8 | 4 / 8 (of 3 runs) | 6 / 8 | 7 / 28 | 4 / 28 |
+| `anomaly_transformer` (gen4) | 0% | 0 | - | - | - | - |
+| `dcdetector` (gen4) | 38% | 8 | 5 / 8 (of 3 runs) | 5 / 8 | 9 / 28 | 3 / 28 |
+| `gdn` (gen4) | 10% | 9 | 2 / 9 | 6 / 9 | 3 / 36 | 3 / 36 |
+| `mtad_gat` (gen4) | 22% | 10 | 8 / 10 | 10 / 10 | 16 / 45 | 4 / 45 |
+| `timesnet` (gen4) | 23% | 4 | 4 / 4 (of 3 runs) | 4 / 4 | 0 / 6 | 3 / 6 |
+| `tranad` (gen4) | 25% | 6 | 4 / 6 | 5 / 6 | 1 / 15 | 0 / 15 |
+| `mamba_tsad_faithful` (gen5) | 29% | 29 | 2 / 29 | 21 / 29 | 103 / 406 | 102 / 406 |
+| `mamba_tsad_fixed` (gen5) | 11% | 26 | 6 / 26 | 11 / 26 | 105 / 325 | 118 / 325 |
+
+Read "8 / 11" as 8 of the 11 alarms. A dash means there was nothing to compare: no alarms, or every
+repeat flagged at least half of the test span. "(of 3 runs)" means that such repeats were left out.
+
+- For 10 of the 15 PyTorch detectors (gen3 to gen5) another training window reorders more pairs of
+  alarms than another seed does, so the choice of normal data adds to the change that chance makes.
+  For `gdn`, `timesnet` and the two Mamba detectors the numbers are too close to tell them apart.
+- `anomaly_transformer` raises no alarm here, yet flags 3-22 % of the test span with the other four
+  seeds. Do not decide on a single run of such a detector.
+- All detectors except `anomaly_transformer` and `dagmm` list the real fault and mark the frozen
+  stretch as `check_telemetry`. `dagmm` misses both.
+- This is one synthetic series with 600 training hours, few for a deep model. It shows how much a
+  list can move, not which detector is better. For that, see the [leaderboard](leaderboard/full.md).
+- The pretrained adapters (`moment`, `chronos`, `timesfm*`) were not run. They need extra packages
+  and model weights.
+
+Regenerate it with `python scripts/detect_sensitivity.py --models ewma,ae --out DIR --table`.
+
 ## What it does not tell you
 
 - `triage` is a routing hint, not a diagnosis. `review_asset` does not mean the machine is faulty;
