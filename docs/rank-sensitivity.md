@@ -105,7 +105,7 @@ Two sources explain much of this.
 - **Reversal rate.** The share of detector pairs that change order when only one choice changes,
   averaged over all settings of the other choices.
 - **Left out.** One TSB-AD copy of SMD (`076_SMD_id_20`) is dropped for all detectors because `sub_pca`
-  failed on it. It matters only where copies are kept.
+  had failed on it when this study was made. It matters only where copies are kept.
 - **Resampling.** 2,000 bootstrap draws for the pairs, 1,000 for the reversal rates.
 - **Checks.** All 19,640 stored VUS-PR values were computed again; the largest difference was below
   1e-15. The fast VUS equals the library's on a sample of series and in the tests.

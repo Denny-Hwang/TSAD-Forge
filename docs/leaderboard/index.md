@@ -51,7 +51,7 @@ row can be resolved back to its full configuration in `benchmarks/results/*.json
 ## Full benchmark — Gen0–2 (CPU)
 
 Source: protocol v0.4 runs of 2026-12-24 (commit `216f98b`)
-— 21 models × 11 datasets, 19,778 runs, 2 failures. 457 series are evaluated after leaving out 397 TSB-AD copies of standalone entities, so each series is counted once; TSB-AD series from sources without a documented license (667 in the local run) are not used ([definitions](../headline-numbers.md)). **Table and rank-robustness: [full leaderboard](full.md).**
+— 21 models × 11 datasets, 19,780 runs, 0 failures. 457 series are evaluated after leaving out 397 TSB-AD copies of standalone entities, so each series is counted once; TSB-AD series from sources without a documented license (667 in the local run) are not used ([definitions](../headline-numbers.md)). **Table and rank-robustness: [full leaderboard](full.md).**
 
 !!! warning "Gen0–2 only — no verdict on generations"
     The charts below contain no Gen3–5 rows (deep learning, SSM, foundation models wait for the
