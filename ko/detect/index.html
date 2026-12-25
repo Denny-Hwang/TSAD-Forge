@@ -1,0 +1,2011 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Reproducible Benchmarking and Learning Ecosystem for Time-Series Anomaly Detection">
+      
+      
+      
+      
+        <link rel="prev" href="../learn/ch10_reading_benchmarks/">
+      
+      
+        <link rel="next" href="../roadmap/">
+      
+      
+        
+          <link rel="alternate" href="../../detect/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="ko">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Detect (보러 갈 경보 고르기) - TSAD-Forge</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tsad-forge-detect" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../" title="TSAD-Forge" class="md-header__button md-logo" aria-label="TSAD-Forge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TSAD-Forge
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Detect (보러 갈 경보 고르기)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="언어설정">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../detect/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Denny-Hwang/TSAD-Forge" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="TSAD-Forge" class="md-nav__button md-logo" aria-label="TSAD-Forge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    TSAD-Forge
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Denny-Hwang/TSAD-Forge" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    홈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    학습 트랙
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    학습 트랙
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    개요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch01_problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch01 문제 정의
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch02_gen1_statistical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch02 Gen1 통계
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch03_gen2_classical_ml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch03 Gen2 고전 ML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch04_gen3_dl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch04 Gen3 딥러닝
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch05_gen4_graph_transformer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch05 Gen4 Graph/Transformer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch06_gen5_ssm_foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch06 Gen5 SSM/Foundation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch07_evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch07 평가 방법론
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch08_thresholding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch08 임계값
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch09_industrial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch09 산업 적용
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch10_reading_benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch10 벤치마크 읽는 법
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detect (보러 갈 경보 고르기)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detect (보러 갈 경보 고르기)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        점수만으로는 부족한 이유
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        학습 구간을 바꾸면 목록도 바뀌나
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="학습 구간을 바꾸면 목록도 바뀌나">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        탐지기마다 목록이 얼마나 바뀌나
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        알려 주지 않는 것
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    로드맵
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    방법론
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    모델 카탈로그
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../headline-numbers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Headline numbers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rank-sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    순위 민감도
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    연구 아카이브
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/forecasting-benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    예측 벤치마크
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    리더보드
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    리더보드
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leaderboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    차트
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leaderboard/lite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lite 테이블
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leaderboard/full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full table (Gen0–2 CPU)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터셋
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    데이터셋
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    개요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/smap_msl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMAP/MSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/smd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/ucr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/tsb_ad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TSB-AD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/nab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/psm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PSM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/skab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SKAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/mgab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MGAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/mba/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MBA (심전도)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/yahoo_s5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Yahoo S5 (신청)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/swat_wadi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SWaT/WADI (신청)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/secom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SECOM (참고)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        점수만으로는 부족한 이유
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        학습 구간을 바꾸면 목록도 바뀌나
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="학습 구간을 바꾸면 목록도 바뀌나">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        탐지기마다 목록이 얼마나 바뀌나
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        알려 주지 않는 것
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="tsad-forge-detect">어떤 경보를 보러 가야 하나 — <code>tsad-forge detect</code></h1>
+<p><code>tsad-forge run</code>은 탐지기를 채점한다. <code>tsad-forge detect</code>는 그다음 질문에 답한다.
+<strong>어느 구간을 사람이 봐야 하고, 그 구간의 센서 값은 설비를 판단할 만큼 믿을 수 있는가?</strong></p>
+<div class="highlight"><pre><span></span><code>tsad-forge<span class="w"> </span>detect<span class="w"> </span>my_sensors.csv<span class="w"> </span>--train-end<span class="w"> </span><span class="m">2024</span>-03-01<span class="w"> </span>--out<span class="w"> </span>segments.json
+</code></pre></div>
+<p>라벨은 필요 없다. <code>--train-end</code> 이전 구간(또는 파일 앞쪽 <code>--train-ratio</code> 비율)을 정상 운전으로
+가정한다. 임계값은 그 구간 점수의 split-conformal 분위수다(<code>--alpha</code>, 기본 1 %,
+<a href="../learn/ch08_thresholding/">ch08</a> 참고).</p>
+<h2 id="_1">점수만으로는 부족한 이유</h2>
+<p>이상 점수는 그 구간이 얼마나 드문지를 잰다. 설비 고장과, 부하 운전 중 마지막 값을 계속 반복하는
+데이터 수집기를 구분하지 못한다. 둘 다 정상에서 멀고, 멈춘 쪽은 정상으로 돌아오지 않아 점수가 더
+높게 나오기도 한다. 결측도 채점 전에 보간되므로 같은 문제가 있다.</p>
+<p>그래서 구간마다 보간 전 원래 값에서 얻은 근거를 함께 낸다.</p>
+<table>
+<thead>
+<tr>
+<th>열</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start</code>, <code>end</code>, <code>start_index</code>, <code>end_index</code></td>
+<td>구간의 첫 샘플과 마지막 샘플(양 끝 포함, <code>start</code>/<code>end</code>는 timestamp 열이 있을 때)</td>
+</tr>
+<tr>
+<td><code>peak_score</code></td>
+<td>구간 안 최고 점수</td>
+</tr>
+<tr>
+<td><code>frozen_fraction</code></td>
+<td>평소 움직이던 채널의 절반 이상이 <code>--min-run</code> 샘플 넘게 같은 값을 반복한 샘플의 비율</td>
+</tr>
+<tr>
+<td><code>missing_fraction</code></td>
+<td>채널 절반 이상에 값이 없는 샘플의 비율</td>
+</tr>
+<tr>
+<td><code>triage</code></td>
+<td>구간의 절반 이상이 멈췄거나 비었으면 <code>check_telemetry</code>, 아니면 <code>review_asset</code></td>
+</tr>
+<tr>
+<td><code>top_channels</code></td>
+<td>정상 평균에서 가장 멀리 벗어난 채널 최대 3개(학습 구간 표준편차 기준)</td>
+</tr>
+</tbody>
+</table>
+<p>학습 구간에서 값이 바뀐 스텝이 절반 이상인 채널만 평소 움직이는 채널로 본다. 상태 비트와 설정값은
+정상 운전에서도 오래 멈춰 있으므로 멈춤 판정에서 뺀다.</p>
+<h2 id="_2">학습 구간을 바꾸면 목록도 바뀌나</h2>
+<p>임계값과 채널별 눈금은 정상이라고 정한 구간에서 나온다. 그 구간을 다르게 잡으면 경보가 빠지거나
+순서가 바뀔 수 있으므로, 순서를 믿고 움직이기 전에 확인한다.</p>
+<div class="highlight"><pre><span></span><code>tsad-forge<span class="w"> </span>detect<span class="w"> </span>my_sensors.csv<span class="w"> </span>--train-end<span class="w"> </span><span class="m">2024</span>-03-01<span class="w"> </span>--train-sensitivity
+tsad-forge<span class="w"> </span>detect<span class="w"> </span>my_sensors.csv<span class="w"> </span>--train-end<span class="w"> </span><span class="m">2024</span>-03-01<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--compare-train-end<span class="w"> </span><span class="m">2024</span>-02-01<span class="w"> </span>--compare-train-end<span class="w"> </span><span class="m">2024</span>-02-15
+</code></pre></div>
+<p><code>--train-sensitivity</code>는 정상 구간의 앞 절반, 뒤 절반, 앞 3/4, 뒤 3/4로 각각 다시 학습한다.
+<code>--compare-train-end</code>(여러 번 쓸 수 있음)는 파일 시작부터 그 날짜까지로 학습한다. 시험 구간은 그대로
+두고 어느 학습 구간도 <code>--train-end</code>를 넘지 않으므로, 판정할 데이터로 학습하는 일은 없다. 두 날짜를
+비교하려면 늦은 쪽을 <code>--train-end</code>로 준다.</p>
+<p>아래는 <a href="../learn/ch09_industrial/">ch09</a> 노트북의 합성 펌프 데이터에서, 평소의 구간 표 다음에 나오는
+출력이다.</p>
+<div class="highlight"><pre><span></span><code>Same test span, 4 other train window(s) inside the normal span:
+    window  n_train  flagged_share  counted  alarms_held  alarms_not_in_list
+first half      300          0.273     True            5                   3
+ last half      300          0.166     True            5                   0
+ first 3/4      450          0.173     True            4                   1
+  last 3/4      450          0.159     True            5                   0
+
+              start          triage  windows_held  rank rank_range
+2024-01-30 11:00:00    review_asset             3     4        4-5
+2024-02-11 17:00:00    review_asset             4     3        3-4
+2024-02-17 00:00:00    review_asset             4     5        2-5
+2024-02-22 02:00:00 check_telemetry             4     1        1-1
+2024-02-24 14:00:00    review_asset             4     2        2-3
+4 of 5 alarm(s) hold in all 4 counted window(s)
+3 of 10 pair(s) of alarms change order in at least one window
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>열</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>windows_held</code></td>
+<td>이 경보를 낸 샘플의 절반 이상이 다시 표시된 학습 구간의 수(<code>counted</code>인 것만)</td>
+</tr>
+<tr>
+<td><code>rank</code>, <code>rank_range</code></td>
+<td>목록에서 <code>peak_score</code> 순위, 그리고 모든 학습 구간에서 가장 높았던 순위와 가장 낮았던 순위(파일 출력에서는 <code>rank_min</code>, <code>rank_max</code>)</td>
+</tr>
+<tr>
+<td><code>counted</code></td>
+<td>시험 구간의 절반 이상을 표시하면 <code>False</code>. 거의 모든 경보를 확인해 주는 셈이라 세지 않는다</td>
+</tr>
+<tr>
+<td><code>alarms_not_in_list</code></td>
+<td>목록에는 없는데 이 학습 구간에서만 난 경보의 수</td>
+</tr>
+</tbody>
+</table>
+<p>여기서 세 번째 경보(펌프 과열)는 맨 끝 순위다. 정상 구간 안의 더운 시기 전까지만 학습하면 2위가
+된다. 얼마나 급한지는 그 더운 시기를 정상으로 볼지에 달렸고, 설비를 아는 사람만 답할 수 있다.</p>
+<ul>
+<li>모든 구간에서 유지된 경보는 학습 구간 선택에 좌우되지 않는다. 그래도 고장이 아닐 수는 있다.</li>
+<li>빠진 경보가 거짓이라는 뜻은 아니다. 다른 경보를 본 다음에 볼 경보다.</li>
+<li>어떤 학습 구간에서 <code>alarms_not_in_list</code>가 여럿이면, 전체 구간에는 있는 운전 조건이 그 구간에는
+  빠진 경우가 많다.</li>
+<li><code>iforest</code>처럼 난수를 쓰는 탐지기에서는 변화의 일부가 우연이다.</li>
+</ul>
+<h3 id="_3">탐지기마다 목록이 얼마나 바뀌나</h3>
+<p>같은 펌프 데이터에서 모든 탐지기를 기본 설정으로 돌렸다. 시드 열은 전체 학습 구간을 그대로 두고
+난수 시드만 네 번 바꾼 결과다. 거기서 생긴 변화는 정상 데이터를 어떻게 골랐는지가 아니라 우연이다.</p>
+<table>
+<thead>
+<tr>
+<th>탐지기</th>
+<th>표시 비율</th>
+<th>경보</th>
+<th>모든 학습 구간에서 유지</th>
+<th>모든 시드에서 유지</th>
+<th>순서가 바뀐 쌍: 학습 구간</th>
+<th>순서가 바뀐 쌍: 시드</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ewma</code> (gen1)</td>
+<td>15%</td>
+<td>5</td>
+<td>4 / 5</td>
+<td>5 / 5</td>
+<td>3 / 10</td>
+<td>0 / 10</td>
+</tr>
+<tr>
+<td><code>sub_pca</code> (gen1)</td>
+<td>62%</td>
+<td>29</td>
+<td>-</td>
+<td>-</td>
+<td>191 / 406</td>
+<td>0 / 406</td>
+</tr>
+<tr>
+<td><code>iforest</code> (gen2)</td>
+<td>13%</td>
+<td>8</td>
+<td>1 / 8</td>
+<td>4 / 8</td>
+<td>11 / 28</td>
+<td>5 / 28</td>
+</tr>
+<tr>
+<td><code>sub_knn</code> (gen2)</td>
+<td>28%</td>
+<td>6</td>
+<td>6 / 6</td>
+<td>6 / 6</td>
+<td>1 / 15</td>
+<td>0 / 15</td>
+</tr>
+<tr>
+<td><code>ae</code> (gen3)</td>
+<td>37%</td>
+<td>11</td>
+<td>8 / 11 (3회 기준)</td>
+<td>7 / 11</td>
+<td>20 / 55</td>
+<td>9 / 55</td>
+</tr>
+<tr>
+<td><code>dagmm</code> (gen3)</td>
+<td>4%</td>
+<td>9</td>
+<td>0 / 9</td>
+<td>0 / 9</td>
+<td>28 / 36</td>
+<td>22 / 36</td>
+</tr>
+<tr>
+<td><code>lstm_ad</code> (gen3)</td>
+<td>14%</td>
+<td>7</td>
+<td>5 / 7</td>
+<td>7 / 7</td>
+<td>2 / 21</td>
+<td>0 / 21</td>
+</tr>
+<tr>
+<td><code>lstm_p</code> (gen3)</td>
+<td>33%</td>
+<td>7</td>
+<td>4 / 7 (3회 기준)</td>
+<td>7 / 7</td>
+<td>5 / 21</td>
+<td>0 / 21</td>
+</tr>
+<tr>
+<td><code>omni_anomaly</code> (gen3)</td>
+<td>12%</td>
+<td>8</td>
+<td>2 / 8</td>
+<td>5 / 8</td>
+<td>10 / 28</td>
+<td>2 / 28</td>
+</tr>
+<tr>
+<td><code>usad</code> (gen3)</td>
+<td>24%</td>
+<td>7</td>
+<td>4 / 7</td>
+<td>7 / 7</td>
+<td>2 / 21</td>
+<td>0 / 21</td>
+</tr>
+<tr>
+<td><code>vae_donut</code> (gen3)</td>
+<td>33%</td>
+<td>8</td>
+<td>4 / 8 (3회 기준)</td>
+<td>6 / 8</td>
+<td>7 / 28</td>
+<td>4 / 28</td>
+</tr>
+<tr>
+<td><code>anomaly_transformer</code> (gen4)</td>
+<td>0%</td>
+<td>0</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>dcdetector</code> (gen4)</td>
+<td>38%</td>
+<td>8</td>
+<td>5 / 8 (3회 기준)</td>
+<td>5 / 8</td>
+<td>9 / 28</td>
+<td>3 / 28</td>
+</tr>
+<tr>
+<td><code>gdn</code> (gen4)</td>
+<td>10%</td>
+<td>9</td>
+<td>2 / 9</td>
+<td>6 / 9</td>
+<td>3 / 36</td>
+<td>3 / 36</td>
+</tr>
+<tr>
+<td><code>mtad_gat</code> (gen4)</td>
+<td>22%</td>
+<td>10</td>
+<td>8 / 10</td>
+<td>10 / 10</td>
+<td>16 / 45</td>
+<td>4 / 45</td>
+</tr>
+<tr>
+<td><code>timesnet</code> (gen4)</td>
+<td>23%</td>
+<td>4</td>
+<td>4 / 4 (3회 기준)</td>
+<td>4 / 4</td>
+<td>0 / 6</td>
+<td>3 / 6</td>
+</tr>
+<tr>
+<td><code>tranad</code> (gen4)</td>
+<td>25%</td>
+<td>6</td>
+<td>4 / 6</td>
+<td>5 / 6</td>
+<td>1 / 15</td>
+<td>0 / 15</td>
+</tr>
+<tr>
+<td><code>mamba_tsad_faithful</code> (gen5)</td>
+<td>29%</td>
+<td>29</td>
+<td>2 / 29</td>
+<td>21 / 29</td>
+<td>103 / 406</td>
+<td>102 / 406</td>
+</tr>
+<tr>
+<td><code>mamba_tsad_fixed</code> (gen5)</td>
+<td>11%</td>
+<td>26</td>
+<td>6 / 26</td>
+<td>11 / 26</td>
+<td>105 / 325</td>
+<td>118 / 325</td>
+</tr>
+</tbody>
+</table>
+<p>"8 / 11"은 경보 11개 중 8개라는 뜻이다. "-"는 비교할 것이 없었다는 뜻이다. 경보가 없거나, 다시
+돌린 결과가 모두 시험 구간의 절반 이상을 표시한 경우다. "(3회 기준)"은 그런 결과를 빼고 셌다는
+뜻이다.</p>
+<ul>
+<li>PyTorch 탐지기(gen3~gen5) 15개 중 10개는 시드를 바꿀 때보다 학습 구간을 바꿀 때 순서가 바뀐 쌍이 더
+  많다. 우연에 더해 정상 데이터를 어떻게 골랐는지도 목록을 바꾼다는 뜻이다. <code>gdn</code>, <code>timesnet</code>, Mamba
+  두 개는 두 수가 비슷해서 구분할 수 없다.</li>
+<li><code>anomaly_transformer</code>는 여기서 경보를 내지 않았지만, 다른 시드 네 개로는 시험 구간의 3~22 %를
+  표시했다. 이런 탐지기는 한 번 돌린 결과로 판단하지 않는다.</li>
+<li><code>anomaly_transformer</code>와 <code>dagmm</code>을 뺀 모든 탐지기가 실제 고장을 목록에 올리고 멈춘 구간을
+  <code>check_telemetry</code>로 표시했다. <code>dagmm</code>은 둘 다 놓쳤다.</li>
+<li>학습 구간이 600시간인 합성 시계열 하나의 결과이고, 딥러닝 모델에는 짧은 길이다. 목록이 얼마나
+  바뀔 수 있는지를 보여 줄 뿐, 어느 탐지기가 나은지는 알려 주지 않는다. 그 비교는
+  <a href="../leaderboard/full/">리더보드</a>를 본다.</li>
+<li>사전학습 모델 어댑터(<code>moment</code>, <code>chronos</code>, <code>timesfm*</code>)는 돌리지 않았다. 추가 패키지와 모델 가중치가
+  필요하다.</li>
+</ul>
+<p>다시 만들려면 <code>python scripts/detect_sensitivity.py --models ewma,ae --out DIR --table</code>을 실행한다.</p>
+<h2 id="_4">알려 주지 않는 것</h2>
+<ul>
+<li><code>triage</code>는 누구에게 보낼지에 대한 힌트이지 진단이 아니다. <code>review_asset</code>이 고장을 뜻하지는
+  않는다. 새 레시피나 운전 조건도 여기에 들어온다(<a href="../learn/ch09_industrial/">ch09</a>).</li>
+<li><code>check_telemetry</code>는 설비가 정상이라는 뜻이 아니다. 이 구간에는 판단할 실측값이 부족하다는 뜻이다.</li>
+<li>수집기가 정상처럼 보이는 값에서 멈추면 경보가 나지 않는다. 요약의
+  <code>frozen_samples_without_alarm</code>이 그런 샘플 수다.</li>
+<li>센서 값이 <code>--min-run</code> 샘플 이상 멈추거나 비면 그 경계에서 구간을 나눈다. 멈춘 구간 바로 뒤의
+  고장은 따로 한 줄로 나온다. 더 짧은 끊김은 구간 안에 남으므로 라벨만 보지 말고 비율을 함께 본다.</li>
+<li><code>ewma</code>처럼 지난 샘플을 평균하는 탐지기는 실제 값이 돌아온 뒤에도 몇 샘플 동안 점수가 높다. 멈춘
+  구간 바로 뒤의 짧은 <code>review_asset</code> 줄은 이 잔향일 수 있다.</li>
+<li><code>sub_pca</code> 같은 윈도 탐지기는 윈도 점수를 가운데 지점에 둔다. <code>tsad-forge run</code>의 기본값과 같다.
+  그래서 경보가 사건보다 최대 윈도 절반만큼 먼저 시작할 수 있다.</li>
+<li>시험 구간의 20 % 넘게 표시되면 학습 구간이 운전 조건을 담지 못했다는 경고가 나온다. 그것부터
+  고친다.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

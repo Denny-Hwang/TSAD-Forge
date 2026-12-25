@@ -1,0 +1,2118 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Reproducible Benchmarking and Learning Ecosystem for Time-Series Anomaly Detection">
+      
+      
+      
+      
+        <link rel="prev" href="../headline-numbers/">
+      
+      
+        <link rel="next" href="../archive/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../ko/rank-sensitivity/" hreflang="ko">
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Rank sensitivity - TSAD-Forge</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rank-sensitivity" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="TSAD-Forge" class="md-header__button md-logo" aria-label="TSAD-Forge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TSAD-Forge
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Rank sensitivity
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../ko/rank-sensitivity/" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Denny-Hwang/TSAD-Forge" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="TSAD-Forge" class="md-nav__button md-logo" aria-label="TSAD-Forge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    TSAD-Forge
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Denny-Hwang/TSAD-Forge" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learn
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learn
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch01_problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch01 Problem definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch02_gen1_statistical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch02 Gen1 Statistical
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch03_gen2_classical_ml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch03 Gen2 Classical ML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch04_gen3_dl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch04 Gen3 Deep Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch05_gen4_graph_transformer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch05 Gen4 Graph/Transformer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch06_gen5_ssm_foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch06 Gen5 SSM/Foundation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch07_evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch07 Evaluation methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch08_thresholding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch08 Thresholding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch09_industrial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch09 Industrial practice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/ch10_reading_benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch10 Reading benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../detect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detect (which alarms to visit)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../headline-numbers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Headline numbers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rank sensitivity
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rank sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-conclusions-hold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which conclusions hold
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-choice-matters-most" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which choice matters most
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-choice-at-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One choice at a time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-read-the-leaderboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to read the leaderboard
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ensemble-ties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tie rule of ensemble_simple
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related work
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research archive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/forecasting-benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forecasting benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Leaderboard
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Leaderboard
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leaderboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Charts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leaderboard/lite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lite table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leaderboard/full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full table (Gen0–2 CPU)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datasets
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Datasets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/smap_msl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMAP/MSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/smd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/ucr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/tsb_ad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TSB-AD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/nab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/psm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PSM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/skab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SKAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/mgab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MGAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/mba/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MBA (ECG)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/yahoo_s5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Yahoo S5 (apply)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/swat_wadi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SWaT/WADI (apply)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/secom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SECOM (reference)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-conclusions-hold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which conclusions hold
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-choice-matters-most" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which choice matters most
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-choice-at-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One choice at a time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-read-the-leaderboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to read the leaderboard
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ensemble-ties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tie rule of ensemble_simple
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related work
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="rank-sensitivity">How far does the ranking depend on evaluation choices?</h1>
+<p><strong>At the top, only the 1st place of <code>sub_knn</code> survives every reasonable change of the evaluation.</strong>
+From 2nd place on, the order depends on how scores are aligned, how datasets are averaged and where
+the labels sit. We ranked the 21 Gen 0–2 detectors again under 3,360 evaluation settings; no detector
+was re-run.</p>
+<p>Metric: VUS-PR. Data: the 457 series of the primary leaderboard (9 source datasets; 853 when TSB-AD
+copies are kept). Seeds: 1, except <code>iforest</code> (3). Default setting: the
+<a href="../leaderboard/full/">v0.4 leaderboard</a>.</p>
+<p><img alt="Rank range of each detector over 3,360 evaluation settings" src="../assets/rank_sensitivity_ranges.svg" /></p>
+<p>With the right setting, 11 of the 21 detectors reach the top 3. In a narrow grid of 576 settings,
+without the choices most open to dispute, 8 still do.</p>
+<h2 id="which-conclusions-hold">Which conclusions hold</h2>
+<p>Share of settings in which the conclusion is true:</p>
+<table>
+<thead>
+<tr>
+<th>Conclusion</th>
+<th style="text-align: right;">All 3,360</th>
+<th style="text-align: right;">Narrow 576</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sub_knn</code> beats <code>matrix_profile</code></td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td>holds</td>
+</tr>
+<tr>
+<td><code>hbos</code> beats <code>iforest</code></td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td>holds</td>
+</tr>
+<tr>
+<td><code>sub_knn</code> is 1st</td>
+<td style="text-align: right;">99.9%</td>
+<td style="text-align: right;">100%</td>
+<td>holds</td>
+</tr>
+<tr>
+<td>every detector beats random scores (<code>dummy</code>)</td>
+<td style="text-align: right;">98.8%</td>
+<td style="text-align: right;">100%</td>
+<td>holds</td>
+</tr>
+<tr>
+<td><code>iforest</code> is outside the top 10</td>
+<td style="text-align: right;">97.5%</td>
+<td style="text-align: right;">99.8%</td>
+<td>holds</td>
+</tr>
+<tr>
+<td>the last four are <code>online_cusum</code>, <code>online_ewma</code>, <code>spectral_residual</code>, <code>dummy</code></td>
+<td style="text-align: right;">73.0%</td>
+<td style="text-align: right;">91.0%</td>
+<td>mostly holds</td>
+</tr>
+<tr>
+<td><code>sub_pca</code> beats <code>ewma</code></td>
+<td style="text-align: right;">67.6%</td>
+<td style="text-align: right;">82.6%</td>
+<td>depends</td>
+</tr>
+<tr>
+<td><code>sub_pca</code> is in the top 3</td>
+<td style="text-align: right;">52.0%</td>
+<td style="text-align: right;">55.6%</td>
+<td>depends</td>
+</tr>
+<tr>
+<td><code>ewma</code> beats <code>matrix_profile</code></td>
+<td style="text-align: right;">51.7%</td>
+<td style="text-align: right;">44.8%</td>
+<td>reverses</td>
+</tr>
+<tr>
+<td><code>ewma</code> beats <code>lof</code></td>
+<td style="text-align: right;">46.1%</td>
+<td style="text-align: right;">28.2%</td>
+<td>reverses</td>
+</tr>
+<tr>
+<td><code>matrix_profile</code> is outside the top 10</td>
+<td style="text-align: right;">37.9%</td>
+<td style="text-align: right;">34.5%</td>
+<td>reverses</td>
+</tr>
+<tr>
+<td><code>ewma</code> is in the top 3</td>
+<td style="text-align: right;">33.6%</td>
+<td style="text-align: right;">19.3%</td>
+<td>reverses</td>
+</tr>
+<tr>
+<td>the top 3 are <code>sub_knn</code>, <code>sub_pca</code>, <code>ewma</code></td>
+<td style="text-align: right;">15.7%</td>
+<td style="text-align: right;">9.4%</td>
+<td>reverses</td>
+</tr>
+</tbody>
+</table>
+<p>A clear statistical difference is not the same as a conclusion that holds. In the default setting a
+bootstrap over series separates 177 of the 210 detector pairs. Of these, 66 keep their order in fewer
+than 95% of all settings, and 56 in fewer than 95% of the narrow grid.</p>
+<h2 id="which-choice-matters-most">Which choice matters most</h2>
+<p><img alt="Share of detector pairs that change order when one choice changes" src="../assets/rank_sensitivity_choices.svg" /></p>
+<p>Aggregation, label shift, TSB-AD copies and score alignment each reverse more than twice as many pairs
+as drawing the series again within each source (2.7%). Drawing the nine source datasets again reverses
+10.4%, so having only nine sources is as large an uncertainty. When all choices vary together, 15.7% of
+the pairs differ from the default order on average (Kendall τ 0.69).</p>
+<h2 id="one-choice-at-a-time">One choice at a time</h2>
+<p>Default: <code>center</code> alignment, automatic buffer per series, no chance correction, macro mean over
+sources, UCR variants merged, TSB-AD copies dropped, true labels.</p>
+<table>
+<thead>
+<tr>
+<th>Changed choice</th>
+<th>Top 3</th>
+<th style="text-align: right;">Pairs reversed (of 210)</th>
+<th>Largest move</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none (default)</td>
+<td>sub_knn, sub_pca, ewma</td>
+<td style="text-align: right;">–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>alignment: end</td>
+<td>sub_knn, ewma, knn</td>
+<td style="text-align: right;">5</td>
+<td>sub_pca 2 → 6</td>
+</tr>
+<tr>
+<td>alignment: max</td>
+<td>sub_knn, sub_pca, lof</td>
+<td style="text-align: right;">14</td>
+<td>matrix_profile 17 → 12</td>
+</tr>
+<tr>
+<td>buffer: none</td>
+<td>sub_knn, sub_pca, knn</td>
+<td style="text-align: right;">16</td>
+<td>ensemble_simple 11 → 7</td>
+</tr>
+<tr>
+<td>buffer: half the automatic width</td>
+<td>sub_knn, sub_pca, knn</td>
+<td style="text-align: right;">7</td>
+<td>cusum 14 → 16</td>
+</tr>
+<tr>
+<td>buffer: twice the automatic width</td>
+<td>sub_knn, sub_pca, ewma</td>
+<td style="text-align: right;">1</td>
+<td>cusum 14 → 13</td>
+</tr>
+<tr>
+<td>buffer: fixed 100</td>
+<td>sub_knn, sub_pca, knn</td>
+<td style="text-align: right;">9</td>
+<td>cusum 14 → 16</td>
+</tr>
+<tr>
+<td>chance correction</td>
+<td>sub_knn, sub_pca, knn</td>
+<td style="text-align: right;">20</td>
+<td>ensemble_simple 11 → 4</td>
+</tr>
+<tr>
+<td>macro mean without PSM and MBA (one series each)</td>
+<td>sub_knn, ewma, sub_pca</td>
+<td style="text-align: right;">9</td>
+<td>cusum 14 → 12</td>
+</tr>
+<tr>
+<td>pooled mean</td>
+<td>sub_knn, sub_pca, lof</td>
+<td style="text-align: right;">28</td>
+<td>matrix_profile 17 → 5</td>
+</tr>
+<tr>
+<td>mean rank</td>
+<td>sub_knn, lof, sub_pca</td>
+<td style="text-align: right;">41</td>
+<td>matrix_profile 17 → 6</td>
+</tr>
+<tr>
+<td>UCR variants counted separately</td>
+<td>sub_knn, sub_pca, ewma</td>
+<td style="text-align: right;">0</td>
+<td>–</td>
+</tr>
+<tr>
+<td>TSB-AD copies kept</td>
+<td>sub_knn, sub_pca, stl_residual</td>
+<td style="text-align: right;">17</td>
+<td>stl_residual 9 → 3</td>
+</tr>
+<tr>
+<td>labels moved by ±25 (3 draws)</td>
+<td>sub_knn, sub_pca, ewma</td>
+<td style="text-align: right;">3</td>
+<td>cusum 14 → 13</td>
+</tr>
+<tr>
+<td>labels moved by ±100 (3 draws)</td>
+<td>only the 1st is the same</td>
+<td style="text-align: right;">21–28</td>
+<td>cusum 14 → 2 in one draw</td>
+</tr>
+</tbody>
+</table>
+<p>Two sources explain much of this.</p>
+<ul>
+<li><strong>UCR and <code>matrix_profile</code>.</strong> <code>matrix_profile</code> is strong only on UCR and MGAB. UCR weighs little in
+  the macro mean (17th) and a lot in the pooled mean (5th). Even on UCR it beats <code>sub_knn</code> only under
+  <code>center</code> alignment: 0.276 against 0.266, but 0.183 against 0.215 under <code>end</code> and 0.321 against 0.365
+  under <code>max</code>.</li>
+<li><strong>SKAB and <code>ewma</code>.</strong> Without SKAB, <code>ewma</code> falls from 3rd to 8th and <code>lof</code> from 7th to 11th
+  (Kendall τ 0.76). Leaving out any other source keeps τ at 0.91 or higher.</li>
+</ul>
+<h2 id="how-to-read-the-leaderboard">How to read the leaderboard</h2>
+<ol>
+<li>Quote a rank with its range: <code>ewma</code> is 3rd, with a 90% range of 2 to 11.</li>
+<li>"<code>sub_knn</code> is 1st; the order after it depends on the evaluation" is supported. "<code>matrix_profile</code> is
+   one of the weakest detectors" is not.</li>
+<li>Show macro, pooled and mean-rank order side by side, because aggregation matters most.</li>
+</ol>
+<h2 id="method">Method</h2>
+<p><code>scripts/score_multiverse.py</code> scores the stored raw scores again under every setting, and
+<code>scripts/rank_sensitivity.py</code> ranks the detectors and draws the figures.</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Levels</th>
+<th>Narrow grid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>score alignment</td>
+<td>end, center, max</td>
+<td>all</td>
+</tr>
+<tr>
+<td>largest VUS buffer</td>
+<td>0, half, automatic, double, fixed 100</td>
+<td>without 0</td>
+</tr>
+<tr>
+<td>chance correction</td>
+<td>none, (score − chance) / (1 − chance)</td>
+<td>both</td>
+</tr>
+<tr>
+<td>aggregation</td>
+<td>macro, macro without PSM and MBA, pooled, mean rank</td>
+<td>without the second</td>
+</tr>
+<tr>
+<td>UCR variants</td>
+<td>merged, separate</td>
+<td>both</td>
+</tr>
+<tr>
+<td>TSB-AD copies</td>
+<td>dropped, kept</td>
+<td>dropped only</td>
+</tr>
+<tr>
+<td>labels</td>
+<td>true; every event moved by ±25 or ±100 samples, 3 draws each</td>
+<td>without ±100</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Weights.</strong> Each level of a choice counts the same; the three draws of a label shift share one level.</li>
+<li><strong>Reversal rate.</strong> The share of detector pairs that change order when only one choice changes,
+  averaged over all settings of the other choices.</li>
+<li><strong>Left out.</strong> One TSB-AD copy of SMD (<code>076_SMD_id_20</code>) is dropped for all detectors because <code>sub_pca</code>
+  had failed on it when this study was made. It matters only where copies are kept.</li>
+<li><strong>Resampling.</strong> 2,000 bootstrap draws for the pairs, 1,000 for the reversal rates.</li>
+<li><strong>Checks.</strong> All 19,640 stored VUS-PR values were computed again; the largest difference was below
+  1e-15. The fast VUS equals the library's on a sample of series and in the tests.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>scripts/score_multiverse.py<span class="w"> </span>--results-dir<span class="w"> </span>benchmarks/results_full_v04<span class="w"> </span>--out<span class="w"> </span>benchmarks/results_multiverse
+python<span class="w"> </span>scripts/rank_sensitivity.py<span class="w"> </span>--scores<span class="w"> </span>benchmarks/results_multiverse<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--specs<span class="w"> </span>benchmarks/rank_sensitivity_specs.parquet<span class="w"> </span>--figures<span class="w"> </span>docs/assets
+</code></pre></div>
+<p><code>benchmarks/rank_sensitivity.json</code> holds every number on this page, including all 210 pairs, and
+<code>benchmarks/rank_sensitivity_specs.parquet</code> the ranks in each of the 3,360 settings. The v0.4 raw scores
+are not published yet. The published v0.3 scores can be scored the same way, except for two alignments of
+<code>matrix_profile</code>, which was stored after its maximum was taken.</p>
+<h2 id="ensemble-ties">Tie rule of <code>ensemble_simple</code></h2>
+<p>This study found that <code>ensemble_simple</code> gave different scores on different computers. It ranks the
+scores of its four members, and tied scores were ordered by <code>numpy.argsort</code>, whose default sort is not
+stable. Rebuilding the stored scores on Linux changed VUS-PR by more than 0.001 on 30 of the 457 series,
+by up to 0.41 on one SMAP channel.</p>
+<p>Model version 2 gives tied scores their average rank. With the same member scores, macro VUS-PR moves
+from 0.352 to 0.353 and the rank stays 11th; 36 of the 457 series change by more than 0.001, by up to
+0.29. The published leaderboard and this page still use version 1.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li><strong>Shares are not probabilities.</strong> They depend on the settings we chose and their weights, which is why
+  the narrow grid is shown as well. The list of settings is ours, not yet derived from a survey of
+  published practice.</li>
+<li><strong>Classical detectors only.</strong> There are no v0.4 results for Gen 3–5.</li>
+<li><strong>Mean alignment is missing.</strong> Averaging all windows that cover a point is common in earlier
+  benchmarks. On the published v0.3 scores it gives macro VUS-PR 0.472 for <code>sub_knn</code> and 0.427 for
+  <code>sub_pca</code>; <code>matrix_profile</code> is not measured.</li>
+<li><strong>The label shift is an assumption.</strong> ±100 samples may be too much for series with short events. We
+  did not measure real label errors.</li>
+<li><strong>Two sources have one series.</strong> PSM and MBA do not vary in the bootstrap, so 177 clear pairs is
+  probably too many.</li>
+<li><strong>Default hyperparameters.</strong> The effect of tuning on the ranking is not measured.</li>
+</ul>
+<h2 id="related-work">Related work</h2>
+<p>We found no study that combines the choices specific to time series (alignment, buffer, label shift,
+copies) and tests ranking conclusions against them. This was a search, not a systematic review.</p>
+<table>
+<thead>
+<tr>
+<th>Work</th>
+<th>What it does</th>
+<th>What is left open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.04613">Why Ranking Anomaly Detection Algorithms Isn't as Reliable</a></td>
+<td>how datasets, metrics, hyperparameters and seeds move rankings</td>
+<td>choices specific to time series</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.02136">MIRTO</a></td>
+<td>reversal rates over 15,552 evaluation settings in brain MRI</td>
+<td>the same frame for time series</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.09874">Disjoint or Overlapping?</a></td>
+<td>window overlap changes the ranking of reconstruction models</td>
+<td>end, center and max alignment with VUS-PR</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.30385">AutoVUS</a></td>
+<td>the buffer raises chance scores; a correction</td>
+<td>what the correction does to conclusions</td>
+</tr>
+<tr>
+<td><a href="https://www.paparrizos.org/papers/BoniolVLDBJ25.pdf">VUS (VLDB Journal 2025)</a></td>
+<td>robustness of the metric to lag</td>
+<td>robustness of ranking conclusions</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2305.11921">Multiple Comparison Matrix</a></td>
+<td>mean ranks change with the set of methods compared</td>
+<td>the effect of sources and aggregation</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
