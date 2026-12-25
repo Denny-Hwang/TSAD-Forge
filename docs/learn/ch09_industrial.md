@@ -20,6 +20,17 @@ statistically anomalous, but not faults. Mitigations:
 2. drift-adaptive thresholds like DSPOT (ch08)
 3. separate changepoint detection from anomaly detection — SKAB labels both
 
+## A high score is not always an equipment fault
+
+A data logger that keeps repeating one reading looks at least as unusual as a real fault, and it can
+score higher. In the notebook's synthetic pump the frozen logger gets the highest score (48) and the
+real fault a lower one (36). Going by the score alone would send the crew to a healthy pump.
+
+- Check the raw readings first. [`tsad-forge detect`](../detect.md) marks alarms made of repeated or
+  missing readings as `check_telemetry`.
+- Check whether the order survives another choice of normal data (`--train-sensitivity`). In the
+  notebook the hot-pump alarm moves from last place to second when training leaves out one hot spell.
+
 ## Sparse labels, irregular sampling, cold start
 
 - **Sparse labels**: select models with threshold-free metrics (VUS), then set the
