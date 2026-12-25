@@ -14,14 +14,21 @@ four cheap members spanning three mechanisms:
 - spectral_residual (frequency-domain saliency)
 
 Rank transform makes members' score scales comparable without distribution
-assumptions. Members run with their default configs; total cost stays close to the
-slowest member. Classified under gen0 ("baselines") — it is a reference point, not
-a novelty claim; any model on the leaderboard should at least beat it.
+assumptions. Tied scores share their average rank (model version 2). Version 1 left the
+order of ties to ``numpy.argsort``, whose default sort is not stable and differs between
+platforms, so members with long constant stretches gave other results on another machine.
+
+Members run with their default configs; total cost stays close to the slowest member.
+Classified under gen0 ("baselines") — it is a reference point, not a novelty claim; any
+model on the leaderboard should at least beat it.
 """
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 import numpy as np
+from scipy.stats import rankdata
 
 from tsad_forge.models.base import BaseDetector
 from tsad_forge.models.registry import get_model, register_model
@@ -29,10 +36,25 @@ from tsad_forge.models.registry import get_model, register_model
 _MEMBERS = ("sub_pca", "sub_knn", "iforest", "spectral_residual")
 
 
+def rank_consensus(scores: Sequence[np.ndarray], version: int = 2) -> np.ndarray:
+    """Mean over members of each point's rank in [0, 1]; tied scores share their average rank.
+
+    ``version=1`` is the old tie rule, kept only to re-score runs stored by model version 1.
+    """
+    last = max(len(scores[0]) - 1, 1)
+    if version == 1:
+        return np.sum([s.argsort().argsort() / last for s in scores], axis=0) / len(scores)
+    # half-integers, so the sum is exact and equal consensus values stay equal
+    return np.sum([rankdata(s, method="average") - 1 for s in scores], axis=0) / (
+        last * len(scores)
+    )
+
+
 @register_model("ensemble_simple")
 class ForgeEnsemble(BaseDetector):
     generation = "gen0"
     native_alignment = "end"  # 윈도우 멤버의 정렬로 전달된다
+    model_version = 2  # 2: 동점은 평균 순위 (1은 플랫폼마다 다른 argsort 순서를 따랐다)
 
     def __init__(self, seed: int = 0, members: tuple[str, ...] = _MEMBERS, **params) -> None:
         super().__init__(seed=seed, members=list(members), **params)
@@ -52,10 +74,4 @@ class ForgeEnsemble(BaseDetector):
     def score(self, X: np.ndarray) -> np.ndarray:
         self._check_fitted()
         X = self._as_2d(X)
-        T = len(X)
-        ranks = np.zeros(T)
-        for m in self.models_:
-            s = m.score(X)
-            order = s.argsort().argsort().astype(np.float64)  # rank transform
-            ranks += order / max(T - 1, 1)
-        return ranks / len(self.models_)
+        return rank_consensus([m.score(X) for m in self.models_])

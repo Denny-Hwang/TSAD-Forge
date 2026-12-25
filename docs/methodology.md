@@ -252,7 +252,8 @@ silently replaced, and no data of unclear terms is used:
    runs the orderings differ (e.g. `lof` is 3rd pooled, 7th macro and 11th chance-adjusted;
    `matrix_profile` is 5th pooled, 17th macro and 18th chance-adjusted), so a
    bare rank without its aggregation is not reported. `sub_knn` is 1st under every aggregation
-   and every leave-one-out.
+   and every leave-one-out. [Rank sensitivity](rank-sensitivity.md) combines these choices with
+   alignment, buffer and label shifts and shows which conclusions survive.
 4. **TSB-AD stays a separate track, as a license-verified subset.** The TSB-AD-U/M series of
    verified sources (no deduplication) are reported per variant. This is a small subset of the
    archive, so it is **not** comparable with the TSB-AD paper's numbers.
@@ -287,7 +288,8 @@ The tolerance built into VUS keeps the ranking more stable than a plain AUC-PR d
 ±100-sample shift still reorders mid-table detectors, while the top two on this subset
 (`matrix_profile`, `sub_knn`) keep their places. Absolute scores fall a lot (e.g. `matrix_profile`
 0.329 → 0.166 at ±100), so compare scores only under the same labels. Limits: UCR only, one
-event per series, 60 series; it says nothing about datasets with many short events.
+event per series, 60 series; it says nothing about datasets with many short events. The
+[rank-sensitivity study](rank-sensitivity.md) moves the labels of all 457 series.
 
 ## Known limitations
 

@@ -25,6 +25,7 @@ nav:
   - Methodology: methodology.md
   - Model catalog: models.md
   - Headline numbers: headline-numbers.md
+  - Rank sensitivity: rank-sensitivity.md
   - Research archive: archive.md
   - Forecasting benchmarks: benchmarks/forecasting-benchmarks.md
   - Leaderboard:
@@ -79,6 +80,7 @@ plugins:
             Detect (which alarms to visit): Detect (보러 갈 경보 고르기)
             Roadmap: 로드맵
             Methodology: 방법론
+            Rank sensitivity: 순위 민감도
             Forecasting benchmarks: 예측 벤치마크
             'MBA (ECG)': MBA (심전도)
             Charts: 차트

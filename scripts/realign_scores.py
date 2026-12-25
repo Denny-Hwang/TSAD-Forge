@@ -32,7 +32,7 @@ import pandas as pd
 
 from tsad_forge.evaluation.metrics import vus
 from tsad_forge.models._window import window_scores_to_points
-from tsad_forge.models.ensemble import _MEMBERS
+from tsad_forge.models.ensemble import _MEMBERS, rank_consensus
 from tsad_forge.models.registry import get_model_class
 from tsad_forge.runner.aggregation import (
     drop_duplicated_entities,
@@ -81,12 +81,12 @@ def rescore_entity(runs: list[dict], scores_dir: Path, align: str) -> list[dict]
         else:
             scores, labels = load(j)
             if model == "ensemble_simple":
-                ranks = np.zeros(len(scores))
+                members = []
                 for name in _MEMBERS:
                     m = by_key[(name, j["seed"] if (name, j["seed"]) in by_key else 0)]
-                    s = _realign(load(m)[0], name, m["config"].get("model_params") or {}, align)
-                    ranks += s.argsort().argsort() / max(len(s) - 1, 1)
-                scores = ranks / len(_MEMBERS)
+                    p = m["config"].get("model_params") or {}
+                    members.append(_realign(load(m)[0], name, p, align))
+                scores = rank_consensus(members, int(j["config"].get("model_version", 1)))
             else:
                 scores = _realign(scores, model, params, align)
             w = int(j["metrics"]["diag_vus_window"])
