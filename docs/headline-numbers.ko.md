@@ -16,7 +16,7 @@ README와 리더보드 페이지에 나오는 모든 수치는 여기서 정의�
 | full 실행의 탐지기 | **21**개 | Gen 0–2만(`configs/full.yaml`의 CPU 부분). Gen 3–5는 없다. | `MANIFEST.json` → `counts.models` |
 | 데이터셋 로더 | **14**개 | 등록된 실데이터 로더. 이 중 3개(SWaT, WADI, Yahoo S5)는 접근 제한이라 로컬 파일에서만 로드한다. 합성 생성기는 세지 않는다. | `tsad-forge list datasets` |
 | full 실행의 데이터셋 | **11**개 | 실행이 1건 이상인 데이터셋: TSB-AD-U, TSB-AD-M, UCR, NAB, SMAP, MSL, SMD, SKAB, MGAB, PSM, MBA. | `MANIFEST.json` → `counts.datasets` |
-| 실행(run) | **19,778**건, 실패 2 | 1 run = (탐지기, 엔티티, 시드) 1건. 결정적 탐지기는 시드 0만, IForest는 시드 0–2. 로컬 full 실행은 35,257건이었고, 라이선스가 문서화되지 않은 원천의 15,479건은 쓰지 않는다(라이선스 게이트). 실패 2건은 SMD 머신 하나의 TSB-AD 사본(`076_SMD_id_20`)에서 `sub_pca`와 `ensemble_simple`이 낸 "SVD did not converge"다. 독립 데이터셋의 같은 머신은 실행되었으므로 순위에 빠진 값은 없다. | `MANIFEST.json` → `counts.runs`, `counts.failures` |
+| 실행(run) | **19,780**건, 실패 0 | 1 run = (탐지기, 엔티티, 시드) 1건. 결정적 탐지기는 시드 0만, IForest는 시드 0–2. 로컬 full 실행은 35,259건이었고, 라이선스가 문서화되지 않은 원천의 15,479건은 쓰지 않는다(라이선스 게이트). 이 중 SMD 머신 하나의 TSB-AD 사본(`076_SMD_id_20`)을 쓴 `sub_pca`와 `ensemble_simple` 2건은 처음에 "SVD did not converge"로 실패했고, 다른 SVD 루틴으로 다시 푸는 수정을 넣어 2026-12-25에 다시 실행했다(실행 기록의 커밋 `5d29ee4`는 벤치마크 커밋 `216f98b`에 그 수정 `1a3c135`만 더한 로컬 커밋이다). 이 시리즈는 순위에서 빼는 사본이라 본 표의 순위와 평균은 바뀌지 않았다. | `MANIFEST.json` → `counts.runs`, `counts.failures` |
 | 실행이 있는 엔티티 | **860**개 | 1 엔티티 = 데이터셋의 시리즈·채널 묶음·머신·파일 하나. | `results.parquet`의 (dataset, channel) 고유 쌍 |
 | VUS-PR이 정의된 엔티티 | **854**개 | 6개는 test 구간에 이상 샘플이 없어(NAB "이상 없음" 시리즈, 이상이 train에 있는 TSB-AD 시리즈 등) VUS-PR이 정의되지 않으므로 모든 순위에서 제외한다. | 지표 `vus_pr` 행 |
 | 제외: 라이선스 게이트 | **667**개 | 로컬 실행에서 VUS-PR이 정의된 1,521개 중, 이 저장소에 라이선스가 문서화되지 않은 원천의 TSB-AD 시리즈(YAHOO 254, WSD 111, Exathlon 59, SVDB 51, OPPORTUNITY 37, GHL 25, MITDB 21, ... SWaT 3). 각 라이선스가 확인될 때까지 제외한다. | `tsad_forge/runner/aggregation.py`의 `LICENSE_VERIFIED_TSB_SOURCES` |
@@ -24,7 +24,7 @@ README와 리더보드 페이지에 나오는 모든 수치는 여기서 정의�
 | **평가 시리즈**(대표 수치) | **457**개 | 854 − 397 (로컬 실행 기준 1,521 − 667 − 397). | `tsad-forge viz --profile full --overlap-file benchmarks/dataset_overlap.json` |
 | 독립 단위 | **349**개 | 457개 시리즈에서 같은 기록의 UCR 사본(원본, `DISTORTED`, `NOISE`)을 하나로 평균한 수. UCR 250개는 독립 단위 142개다. v0.4부터 모든 평균, 순위, 구간, 검정에 쓴다. | `tsad_forge/data/ucr_families.json`; `--no-variant-families`는 457개로 센다 |
 | 원천 데이터셋 | **9**개 | macro 평균에 쓰는 그룹: UCR, SMD, NAB, SMAP, MSL, MGAB, SKAB, PSM, MBA. PSM과 MBA는 시리즈가 각각 1개다. | `tsad_forge/runner/aggregation.py` |
-| 지표 행 | 334,570 | 1행 = (run, 지표). 실험 수가 아니다. | `MANIFEST.json` → `counts.metric_rows` |
+| 지표 행 | 334,604 | 1행 = (run, 지표). 실험 수가 아니다. | `MANIFEST.json` → `counts.metric_rows` |
 | 학습 트랙 | **10**개 챕터 | `docs/learn/ch01`–`ch10`, 챕터마다 영어·한국어 페이지와 노트북 1개. | `docs/learn/`, `notebooks/` |
 
 ## v0.3에서 바뀐 점 {#from-v03}

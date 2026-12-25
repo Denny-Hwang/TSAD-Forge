@@ -20,7 +20,7 @@ Detectors from 1930s control charts to 2020s foundation models, one evaluation p
 
 | Detectors | Datasets | Full-profile runs¹ | Evaluated series¹ | Learning track |
 | :---: | :---: | :---: | :---: | :---: |
-| **40+**, Gen 0–5 | **14** loaders (3 access-restricted) | **19,778**, 2 failed | **457** from 9 source datasets | **10** chapters + notebooks, EN/KO |
+| **40+**, Gen 0–5 | **14** loaders (3 access-restricted) | **19,780**, 0 failed | **457** from 9 source datasets | **10** chapters + notebooks, EN/KO |
 
 <sub>¹ Protocol v0.4, 2026-12-24: Gen 0–2 only, 21 detectors, CPU. Of 854 entities with a defined VUS-PR, 397 TSB-AD copies of standalone entities are left out (a further 667 TSB-AD series from sources without a documented license are not used at all). Definitions and counting rules: [headline numbers](docs/headline-numbers.md).</sub>
 
