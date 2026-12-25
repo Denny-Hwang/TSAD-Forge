@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from tsad_forge.models._linalg import economy_svd
 from tsad_forge.models._window import embed_windows
 from tsad_forge.models.base import BaseDetector
 from tsad_forge.models.registry import register_model
@@ -55,7 +56,7 @@ class PCAT2SPEDetector(BaseDetector):
         self.std_ = X.std(axis=0)
         self.std_[self.std_ == 0] = 1.0
         Z = (X - self.mean_) / self.std_
-        U, S, Vt = np.linalg.svd(Z, full_matrices=False)
+        S, Vt = economy_svd(Z)
         var = S**2
         ratio = np.cumsum(var) / var.sum() if var.sum() > 0 else np.ones_like(var)
         k = int(np.searchsorted(ratio, self.var_ratio) + 1)
@@ -103,7 +104,7 @@ class SubPCADetector(BaseDetector):
         W = embed_windows(X, min(self.window, len(X)))
         self.mean_ = W.mean(axis=0)
         Zc = W - self.mean_
-        U, S, Vt = np.linalg.svd(Zc, full_matrices=False)
+        S, Vt = economy_svd(Zc)
         var = S**2
         ratio = np.cumsum(var) / var.sum() if var.sum() > 0 else np.ones_like(var)
         k = int(np.searchsorted(ratio, self.var_ratio) + 1)
