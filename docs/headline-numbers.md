@@ -66,6 +66,8 @@ The v0.4 protocol moves `sub_pca` up and `matrix_profile` down (one score alignm
 - **Anything about newer generations beating older ones.** The full runs have no Gen 3–5 rows.
 - **Per-model scores without an aggregation.** A rank depends on how entities are pooled; the
   [rank-robustness table](leaderboard/full.md) lists the spread.
+- **The places after the 1st.** They depend on the evaluation: the current top 3 are together in the
+  top 3 in 15.7% of 3,360 settings ([rank sensitivity](rank-sensitivity.md)).
 
 ## Refreshing
 
